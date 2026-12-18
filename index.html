@@ -306,6 +306,20 @@ dialog .actions{margin-top:24px}
 .subject:hover{box-shadow:inset 0 0 0 1px var(--mint-line)}
 .subjectLine .cardline{text-align:left}
 .subjectLine .icon{color:var(--deep)}
+.subjectLine .cardline{min-width:0;flex:1}
+.subjectLine .cardline span{white-space:normal;overflow-wrap:anywhere}
+.subjectLine .compact{font-size:14px;padding:8px 12px;margin-left:4px;min-height:38px}
+.libraryHead{display:flex;margin:15px 0 6px;color:var(--deep)}
+#syncNote{display:block;margin-bottom:10px;color:var(--muted)}
+#libraryView .hint{margin-top:14px}
+.publishSteps{display:grid;gap:12px;font-size:14px;overflow-wrap:anywhere}
+.publishSteps>*{min-width:0}
+.publishSteps details{border-radius:12px;padding:12px;background:var(--faint)}
+.publishSteps summary{cursor:pointer;color:var(--deep);font-weight:650}
+.publishSteps ol{max-height:30vh;overflow:auto;padding-left:24px}
+.publishSteps li{margin-bottom:10px}
+.publishSteps small{color:var(--muted);text-align:center}
+.publishSteps details .publishSteps{margin-top:12px}
 .tools{gap:9px}
 nav{gap:29px}
 nav button{white-space:nowrap}
@@ -4101,7 +4115,7 @@ function savePrefs(){
 }
 const subjects=()=>[
   {id:'ktpl',name:'Kinh tế và Pháp luật 12',short:'KTPL 12'},
-  {id:'hoa',name:'Hóa học 12',short:'Hóa 12'},...prefs.custom
+  {id:'hoa',name:'Hóa học 12',short:'Hóa 12'},...library,...prefs.custom
 ];
 const keyFor=id=>id==='hoa'?'hoalab-hk1-v1':'onlab-'+id+'-v1';
 let cards=[],active,back=false,writing=false,draft='',undoState=null;
@@ -4124,7 +4138,7 @@ function openSubject(id){
   subject=active.id;
   prefs.selected=subject;
   savePrefs();
-  bank=subject==='hoa'?questions:subject==='ktpl'?ktpl.quiz:customQuestions(active.pairs);
+  bank=subject==='hoa'?questions:subject==='ktpl'?ktpl.quiz:customQuestions(active.pairs,active.shared);
   allIds=bank.map(x=>x.id);
   cards=makeCards();
   storeKey=keyFor(subject);
@@ -4172,7 +4186,7 @@ function shell(){
   $('#saveCount').textContent=(isCards?memory().saved:state.saved).length||'';
   if(isCards){
     $('#total').textContent=cards.length+' thẻ học';
-    $('#types').textContent=subject==='ktpl'?'13 câu tự luận':subject==='hoa'?'3 dạng bài':'Tự biên soạn';
+    $('#types').textContent=subject==='ktpl'?'13 câu tự luận':subject==='hoa'?'3 dạng bài':active.shared?'Thư viện chung':'Tự biên soạn';
   }
   updateClock();
 }
@@ -4350,14 +4364,15 @@ function openList(saved=false){
   };
 }
 function editSubject(id){
-  const deck=subjects().find(s=>s.id===id);
+  const deck=prefs.custom.find(s=>s.id===id);
   const raw=deck?deck.pairs.map(p=>p.join(' | ')).join('\n'):'';
   show(deck?'Thêm thẻ vào môn':'Thêm môn học',
     `<label for="newName">Tên môn</label><input id="newName" maxlength="55" placeholder="Ví dụ: Lịch sử 12" value="${esc(deck?.name||'')}">
     <label for="newCards">Danh sách thẻ</label>
     <p class="hint">Mỗi dòng là một thẻ. Dùng dấu | hoặc phím Tab để tách câu hỏi và đáp án. Dán hai cột từ Excel cũng được. Có 4 đáp án khác nhau trở lên, trang sẽ tạo thêm đề trắc nghiệm từ các thẻ.</p>
     <textarea id="newCards" rows="6" placeholder="Ngày Quốc khánh Việt Nam? | 2/9/1945&#10;Chiến thắng Điện Biên Phủ vào ngày nào? | 7/5/1954">${esc(raw)}</textarea>
-    <p id="formError" role="alert"></p>`,button('subjects','Quay lại','outline')+button('create',deck?'Lưu thay đổi':'Tạo môn','primary','Check','data-value="'+(id||'')+'"'));
+    <p id="formError" role="alert"></p>`,button('subjects','Quay lại','outline')+button('create',deck?'Lưu thay đổi':'Tạo môn','primary','Check','data-value="'+(id||'')+'"')+
+    (publicLink?button('publishDraft','Lưu và đăng cho lớp','soft wide','BookOpen','data-value="'+(id||'')+'"'):''));
 }
 function createSubject(id){
   const name=$('#newName').value.trim();
@@ -4365,24 +4380,21 @@ function createSubject(id){
   const pairs=rows.map(row=>row.split(/\s*[|\t]\s*/).map(s=>s.trim()));
   const fail=message=>$('#formError').textContent=message;
   if(!name || !rows.length)return fail('Hãy nhập tên môn và ít nhất một thẻ.');
-  if(subjects().some(s=>s.id!==id && s.name.toLowerCase()===name.toLowerCase()))return fail('Tên môn đã có. Hãy chọn tên khác.');
+  if(subjects().some(s=>s.id!==id && s.id!==classId(id) && s.name.toLowerCase()===name.toLowerCase()))return fail('Tên môn đã có. Hãy chọn tên khác.');
   const bad=pairs.findIndex(p=>p.length!==2 || !p.every(Boolean));
   if(bad!==-1)return fail('Kiểm tra dòng '+(bad+1)+'. Cần một câu hỏi và một đáp án, ngăn bởi dấu | hoặc Tab.');
   if(pairs.length>2000)return fail('Mỗi môn hỗ trợ tối đa 2.000 thẻ.');
   const old=prefs.custom.find(d=>d.id===id);
-  const deck={id:id||'user'+Date.now(),name,pairs};
+  const deck={id:id||'user'+Date.now(),name,short:name,pairs};
   if(old){
     if(!old.pairs.every((p,i)=>p.every((s,k)=>pairs[i]?.[k]===s)))return fail('Để giữ tiến độ, hãy giữ nguyên các dòng cũ và thêm thẻ mới ở cuối danh sách.');
     Object.assign(old,deck);
   }else prefs.custom.push(deck);
-  if(savePrefs())openSubject(deck.id);
+  if(savePrefs()){openSubject(deck.id);return deck}
 }
 Object.assign(handlers,{
-  subjects(){
-    const rows=subjects().map(s=>`<div class="subjectLine"><button class="cardline" data-act="switch" data-value="${s.id}">${icon(s.id==='hoa'?'FlaskConical':'BookOpen')}<span>${esc(s.name)}<small>${s.id==='ktpl'?'127 thẻ · 108 câu chấm điểm':s.id==='hoa'?'50 thẻ · 50 câu chấm điểm':s.pairs.length+' thẻ cá nhân'}</small></span>${icon(s.id===subject?'CircleCheck':'ChevronRight')}</button>${s.pairs?'<button class="square" data-act="edit" aria-label="Thêm thẻ" data-value="'+s.id+'">'+icon('PenLine')+'</button>':''}</div>`).join('');
-    show('Môn học',rows,button('edit','Thêm môn học','primary wide','BookOpen'));
-  },
-  switch({value}){if(subject===value)return dialog.close();openSubject(value)},
+  subjects(){showLibrary();if(publicLink)refreshLibrary()},
+  switch({value}){if(subject===value&&(!active.shared||active===library.find(s=>s.id===value)))return dialog.close();openSubject(value)},
   edit({value}){editSubject(value)},
   create({value}){createSubject(value)},
   theme(){state.dark=!state.dark;prefs.dark=state.dark;savePrefs();setTheme();persist()},
@@ -4455,7 +4467,8 @@ document.addEventListener('input',e=>{if(e.target.id==='draft')draft=e.target.va
 function collectData(){
   persist();
   const sessions=subjects().map(x=>[x.id,JSON.parse(localStorage.getItem(keyFor(x.id))||'null')]).filter(x=>x[1]);
-  return JSON.stringify({version:1,prefs,sessions});
+  const shared=library.filter(d=>sessions.some(([id])=>id===d.id)).map(d=>[d.id,d.pairs.length,customQuestions(d.pairs).length]);
+  return JSON.stringify({version:1,prefs,sessions,shared});
 }
 function checkBackup(data){
   const requireOk=ok=>{if(!ok)throw Error('Bản sao không hợp lệ')};
@@ -4467,9 +4480,14 @@ function checkBackup(data){
     requireOk(obj.pairs.every(p=>Array.isArray(p)&&p.length===2&&p.every(s=>typeof s==='string'&&s.length)));
     obj.short=obj.name;sizes.set(obj.id,obj.pairs.length);
   }
+  const sharedSizes=new Map();
+  for(const [id,n,q] of data.shared||[]){
+    requireOk(/^class\d{1,18}$/.test(id)&&uint(n)&&n>0&&n<=2000&&(q===0||q===n));
+    sizes.set(id,n);sharedSizes.set(id,q);
+  }
   requireOk(sizes.has(data.prefs.selected));
   for(const [id,s] of data.sessions){
-    const count=sizes.get(id),qcount=id==='hoa'?50:id==='ktpl'?108:customQuestions(data.prefs.custom.find(x=>x.id===id).pairs).length;
+    const count=sizes.get(id),qcount=id==='hoa'?50:id==='ktpl'?108:sharedSizes.get(id)??customQuestions(data.prefs.custom.find(x=>x.id===id).pairs).length;
     const valid=(list,size)=>Array.isArray(list)&&new Set(list).size===list.length&&list.every(x=>uint(x)&&x>=1&&x<=size);
     requireOk(count&&valid(s.saved,qcount)&&Array.isArray(s.history));
     for(const r of [s.run,...(s.main?[s.main]:[]),...s.history]){
@@ -4554,15 +4572,14 @@ $('#backup').addEventListener('change',async e=>{
       button('close','Hủy','outline')+button('restore','Xác nhận nhập'));
   }catch{pendingBackup=null;show('Không đọc được tệp','<p>Hãy chọn tệp JSON được xuất từ ÔnLab.</p>')}
 });
-openSubject(prefs.selected);
 
 // A personal deck can supply its own distractors. The first four distinct
 // answers stay in the same order when more cards are appended.
-function customQuestions(pairs){
+function customQuestions(pairs,shared=false){
   const options=[...new Set(pairs.map(p=>p[1]))].slice(0,4);
   if(options.length<4)return [];
   return pairs.map(([question,answer],i)=>({
-    id:i+1,type:0,topic:'Thẻ cá nhân',text:esc(question),key:'A',
+    id:i+1,type:0,topic:shared?'Thư viện chung':'Thẻ cá nhân',text:esc(question),key:'A',
     items:[answer,...options.filter(x=>x!==answer).slice(0,3)].map(esc),
     why:esc(answer)
   }));
@@ -4607,6 +4624,185 @@ Object.assign(handlers,{
 function quickIds(){
   const topic=$('#quickTopic').value,type=$('#quickType').value;
   return bank.filter(q=>(!topic||topic===q.topic)&&(!type||q.type===Number(type))).map(q=>q.id);
+}
+
+</script>
+  <script>
+'use strict';
+// Shared decks are read-only. Neither student data nor credentials go to GitHub.
+const repoURL='https://github.com/sleepyptg/onlab';
+const cacheKey='onlab-shared-v1';
+const classId=id=>String(id||'').replace(/^user/,'class');
+const filePattern=/^onlab-(class\d{1,18})-(\d{13})(?:[ ._-]*\(\d+\))?\.json$/;
+let library=[],syncing=false,lastCheck=0,syncError=false;
+function readDeck(file,data){
+  const match=file.match(filePattern);
+  if(!match || data.version!==1 || data.id!==match[1] || data.revision!==Number(match[2])
+    || typeof data.name!=='string'||!data.name.trim()||data.name.length>55
+    ||!Array.isArray(data.pairs)||!data.pairs.length||data.pairs.length>2000
+    ||!data.pairs.every(p=>Array.isArray(p)&&p.length===2&&p.every(s=>typeof s==='string'&&s.trim())))throw Error('Invalid deck');
+  return {file,version:1,id:data.id,revision:data.revision,name:data.name,pairs:data.pairs,shared:true};
+}
+function latestFiles(files){
+  const latest=new Map();
+  for(const file of files){
+    const match=typeof file==='string'&&file.match(filePattern);
+    if(!match)continue;
+    const [,id,rev]=match;
+    if(!latest.has(id)||latest.get(id).rev<rev)latest.set(id,{id,file,rev});
+  }
+  return [...latest.values()].sort((a,b)=>b.rev.localeCompare(a.rev));
+}
+function extendsDeck(newer,old){
+  return old.pairs.every(([q,a],i)=>newer.pairs[i]?.[0]===q&&newer.pairs[i]?.[1]===a);
+}
+function readCache(){
+  if(!publicLink)return [];
+  try{
+    return JSON.parse(localStorage.getItem(cacheKey)||'[]').map(d=>readDeck(d.file,d));
+  }catch{return []}
+}
+async function fetchJSON(url){
+  const response=await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000)});
+  if(!response.ok)throw Error('Could not load library');
+  return response.json();
+}
+async function refreshLibrary(force=false){
+  if(!publicLink||syncing||(!force&&Date.now()-lastCheck<15000))return;
+  syncing=true;
+  lastCheck=Date.now();
+  syncNote();
+  let changed=false;
+  try{
+    const index=await fetchJSON('library.json?v='+(force?Date.now():Math.floor(lastCheck/30000)));
+    if(index.version!==1||!Array.isArray(index.files)||!index.files.includes('info.json'))throw Error('Invalid index');
+    const files=latestFiles(index.files);
+    const next=[];
+    syncError=false;
+    for(const {file,id} of files){
+      const old=library.find(d=>d.id===id);
+      if(old?.file===file){next.push(old);continue}
+      try{
+        const deck=readDeck(file,await fetchJSON('decks/'+encodeURIComponent(file)));
+        if(old&&!extendsDeck(deck,old))throw Error('Incompatible revision');
+        next.push(deck);
+      }catch{syncError=true;if(old)next.push(old)}
+    }
+    changed=next.length!==library.length||next.some((d,i)=>d!==library[i]);
+    if(changed){
+      const additions=next.filter(d=>!library.includes(d));
+      library=next;
+      try{localStorage.setItem(cacheKey,JSON.stringify(library))}catch{}
+      if(additions.length&&!dialog.open)notify('Thư viện chung vừa cập nhật. Mở danh sách môn để xem.');
+    }
+  }catch{syncError=true}
+  finally{
+    syncing=false;
+    if(changed&&dialog.open&&document.getElementById('libraryView'))showLibrary();
+    syncNote();
+  }
+}
+function syncNote(){
+  const el=document.getElementById('syncNote');
+  if(el)el.textContent=syncing?'Đang cập nhật…':syncError?'Chưa tải đủ đề. Thử lại sau.':lastCheck?'Đã kiểm tra lúc '+new Date(lastCheck).toLocaleTimeString('vi-VN'):'';
+}
+function libraryRow(d){
+  const personal=d.id.startsWith('user');
+  const count=d.id==='ktpl'?'127 thẻ · 108 câu chấm điểm':d.id==='hoa'?'50 thẻ · 50 câu chấm điểm':
+    d.pairs.length+' thẻ'+(personal?' cá nhân':customQuestions(d.pairs).length?' · Có trắc nghiệm':' · Học thẻ');
+  const attr='data-value="'+d.id+'"';
+  return `<div class="subjectLine">
+    <button class="cardline" data-act="switch" ${attr}>${icon(d.id==='hoa'?'FlaskConical':'BookOpen')}<span>${esc(d.name)}<small>${count}</small></span>${icon(d.id===subject?'CircleCheck':'ChevronRight')}</button>
+    ${personal?'<button class="square" data-act="edit" aria-label="Thêm thẻ" '+attr+'>'+icon('PenLine')+'</button>':''}
+    ${personal&&publicLink?button('publishDeck','Đăng','soft compact','',attr):''}
+    ${d.shared?'<button class="square" title="Mở bản cá nhân để thêm thẻ" aria-label="Mở bản cá nhân để thêm thẻ" data-act="copyShared" '+attr+'>'+icon('PenLine')+'</button>':''}
+    </div>`;
+}
+function showLibrary(){
+  const common=subjects().filter(d=>!d.id.startsWith('user')).map(libraryRow).join('');
+  const personal=prefs.custom.map(libraryRow).join('');
+  const head=publicLink?`<div class="row libraryHead"><strong>Thư viện chung</strong><button class="textbtn" data-act="syncDecks">${icon('RefreshCw')} Cập nhật</button></div><small id="syncNote" role="status"></small>`:'';
+  show('Môn học',`<div id="libraryView">${head}${common}
+    ${personal?'<strong class="libraryHead">Môn cá nhân</strong>'+personal:''}
+    ${publicLink?'<p class="hint">Môn tự tạo chỉ lưu trên trình duyệt này. Người có quyền ghi trên GitHub có thể đăng đề vào thư viện chung.</p>':''}
+    </div>`,button('edit','Thêm môn học','primary wide','BookOpen'));
+  if(publicLink)syncNote();
+}
+
+// Use the signed-in GitHub editor or upload screen. Commit remains an explicit owner action.
+function publication(d,now=Date.now()){
+  const id=classId(d.id);
+  const old=library.find(s=>s.id===id);
+  if(old&&!extendsDeck(d,old))throw Error('Bản chung đã có thay đổi. Hãy bổ sung đủ các thẻ cũ trước khi đăng tiếp.');
+  const revision=Math.max(now,(old?.revision||0)+1);
+  const file=`onlab-${id}-${revision}.json`;
+  const payload={version:1,id,revision,name:d.name,pairs:d.pairs.map(([q,a])=>[q,a])};
+  readDeck(file,payload);
+  const json=JSON.stringify(payload,null,2);
+  const editor=repoURL+'/new/main/decks?filename='+file;
+  const filled=editor+'&value='+encodeURIComponent(JSON.stringify(payload));
+  return {file,json,editor,filled:filled.length<=1900?filled:''};
+}
+let outgoing;
+function publishDialog(d){
+  if(!publicLink||!d)return;
+  try{outgoing=publication(d)}
+  catch(err){return show('Chưa thể đăng','<p>'+esc(err.message)+'</p>',button('subjects','Quay lại'))}
+  const {file,filled}=outgoing;
+  const launch=(href,label,style)=>`<a class="btn ${style} wide" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label} ${icon('ArrowUpRight')}</a>`;
+  const upload=`<div class="publishSteps">
+    <p>1. Tải tệp đề bên dưới. Giữ nguyên tên tệp.</p>
+    ${button('downloadDeck','Tải tệp đề','soft wide','Files')}
+    <p>2. Mở GitHub, nhấn <b>choose your files</b> và chọn đúng tệp vừa tải.</p>
+    ${launch(repoURL+'/upload/main/decks','Tải lên GitHub','primary')}
+    <small>${esc(file)}</small></div>`;
+  show('Đăng cho lớp',`<div class="publishSteps">
+    <strong>${esc(d.name)} · ${d.pairs.length} thẻ</strong>
+    <p>Tên môn, câu hỏi và đáp án sẽ công khai. Tiến độ và môn khác vẫn ở máy bạn.</p>
+    <details><summary>Xem lại nội dung</summary><ol>${d.pairs.map(([q,a])=>'<li>'+esc(q)+'<br><b>'+esc(a)+'</b></li>').join('')}</ol></details>
+    <p>Đăng nhập GitHub bằng tài khoản có quyền ghi vào <b>sleepyptg/onlab</b>.</p>
+    ${filled?`${launch(filled,'Mở đề trên GitHub','primary')}
+      <p>Nếu tên tệp và nội dung đã điền đủ, bạn có thể xác nhận ngay. Nếu ô soạn thảo trống, dùng cách tải tệp bên dưới.</p>
+      <details><summary>Đăng bằng tệp</summary>${upload}</details>`:upload}
+    <p>Chọn nhánh <b>main</b> rồi nhấn <b>Commit changes</b> để xác nhận. Quay lại ÔnLab, mở danh sách môn và nhấn <b>Cập nhật</b>. GitHub có thể cần vài phút.</p>
+    </div>`,button('subjects','Về danh sách môn','outline wide'));
+}
+Object.assign(handlers,{
+  syncDecks(){refreshLibrary(true)},
+  publishDraft({value}){
+    const d=createSubject(value);
+    if(d?.pairs)publishDialog(d);
+  },
+  publishDeck({value}){publishDialog(prefs.custom.find(s=>s.id===value))},
+  downloadDeck(){
+    if(!outgoing)return;
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([outgoing.json],{type:'application/json'}));
+    link.download=outgoing.file;
+    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  },
+  copyShared({value}){
+    const deck=library.find(s=>s.id===value);
+    if(!deck)return;
+    const id=deck.id.replace(/^class/,'user');
+    const draft=prefs.custom.find(s=>s.id===id);
+    if(!draft){
+      prefs.custom.push({id,name:deck.name,pairs:structuredClone(deck.pairs)});
+      if(!savePrefs()){prefs.custom.pop();return}
+    }else if(extendsDeck(deck,draft)&&deck.pairs.length>draft.pairs.length){
+      draft.pairs=structuredClone(deck.pairs);
+      savePrefs();
+    }
+    editSubject(id);
+  }
+});
+library=readCache();
+openSubject(prefs.selected);
+if(publicLink&&typeof fetch==='function'){
+  refreshLibrary();
+  setInterval(()=>{if(!document.hidden)refreshLibrary()},45000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLibrary()});
+  window.addEventListener('online',()=>refreshLibrary(true));
 }
 
 </script>
