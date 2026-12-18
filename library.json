@@ -1,0 +1,5 @@
+---
+layout: null
+---
+{% assign files = site.static_files | where_exp: "file", "file.path contains '/decks/'" | map: "name" %}
+{"version":1,"files":{{ files | jsonify }}}
