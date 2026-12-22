@@ -495,6 +495,8 @@ dialog #formError{color:var(--red);font-size:14px}
   [data-mode=quiz] .meta{gap:6px}
 }
 
+
+.reading{font-size:1rem;font-weight:400;line-height:1.6;margin-bottom:1em;border-bottom:1px solid currentColor;padding-bottom:1em;letter-spacing:normal}
 </style>
 </head>
 <body>
@@ -3682,6 +3684,1097 @@ const ktpl={
 
 </script>
   <script>
+const english = [
+  {
+    "id": 1,
+    "topic": "Từ vựng",
+    "text": "In the past, many Hanoians travelled by __________ or on foot.",
+    "type": 0,
+    "key": "A",
+    "why": "bicycle",
+    "items": [
+      "bicycle",
+      "plane",
+      "ship",
+      "helicopter"
+    ]
+  },
+  {
+    "id": 2,
+    "topic": "Từ vựng",
+    "text": "More people want to live in __________ areas to get better services nowadays.",
+    "type": 0,
+    "key": "C",
+    "why": "urban",
+    "items": [
+      "ocean",
+      "rural",
+      "urban",
+      "desert"
+    ]
+  },
+  {
+    "id": 3,
+    "topic": "Từ vựng",
+    "text": "The pictures remind older residents of their __________.",
+    "type": 0,
+    "key": "B",
+    "why": "childhood",
+    "items": [
+      "homework",
+      "childhood",
+      "exams",
+      "lessons"
+    ]
+  },
+  {
+    "id": 4,
+    "topic": "Từ vựng",
+    "text": "Ha Noi’s __________ is famous for its 36 old streets.",
+    "type": 0,
+    "key": "D",
+    "why": "Old Quarter",
+    "items": [
+      "airport",
+      "stadium",
+      "hospital",
+      "Old Quarter"
+    ]
+  },
+  {
+    "id": 5,
+    "topic": "Từ vựng",
+    "text": "In old Ha Noi, __________ ran on tracks along city streets.",
+    "type": 0,
+    "key": "C",
+    "why": "trams",
+    "items": [
+      "ships",
+      "planes",
+      "trams",
+      "taxis"
+    ]
+  },
+  {
+    "id": 6,
+    "topic": "Từ vựng",
+    "text": "Buses often arrive late during __________ hour.",
+    "type": 0,
+    "key": "C",
+    "why": "Rush hour nghĩa là giờ cao điểm. Đáp án suy ra vì đề để trống phần đánh dấu.",
+    "items": [
+      "rest",
+      "study",
+      "rush",
+      "play"
+    ]
+  },
+  {
+    "id": 7,
+    "topic": "Từ vựng",
+    "text": "Urbanisation in Malaysia began in the early __________.",
+    "type": 0,
+    "key": "B",
+    "why": "1970s",
+    "items": [
+      "1770s",
+      "1970s",
+      "1870s",
+      "2010s"
+    ]
+  },
+  {
+    "id": 8,
+    "topic": "Từ vựng",
+    "text": "Sydney and Melbourne are the two biggest __________ in Australia.",
+    "type": 0,
+    "key": "B",
+    "why": "cities",
+    "items": [
+      "villages",
+      "cities",
+      "rivers",
+      "mountains"
+    ]
+  },
+  {
+    "id": 9,
+    "topic": "Từ vựng",
+    "text": "In the past, Hanoians lived and worked in __________ buildings.",
+    "type": 0,
+    "key": "D",
+    "why": "low-rise",
+    "items": [
+      "high-rise",
+      "underground",
+      "floating",
+      "low-rise"
+    ]
+  },
+  {
+    "id": 10,
+    "topic": "Từ vựng",
+    "text": "Nam says the cost of __________ is going up.",
+    "type": 0,
+    "key": "A",
+    "why": "living",
+    "items": [
+      "living",
+      "reading",
+      "singing",
+      "sleeping"
+    ]
+  },
+  {
+    "id": 11,
+    "topic": "Từ vựng",
+    "text": "The new buses make travel easier for local __________.",
+    "type": 0,
+    "key": "B",
+    "why": "residents",
+    "items": [
+      "buildings",
+      "residents",
+      "roads",
+      "shops"
+    ]
+  },
+  {
+    "id": 12,
+    "topic": "Từ vựng",
+    "text": "The exhibition helps younger __________ learn about old Ha Noi.",
+    "type": 0,
+    "key": "B",
+    "why": "generations",
+    "items": [
+      "buildings",
+      "generations",
+      "streets",
+      "vehicles"
+    ]
+  },
+  {
+    "id": 13,
+    "topic": "Từ vựng",
+    "text": "Australia encouraged immigrants to live in __________ urban areas near the sea.",
+    "type": 0,
+    "key": "A",
+    "why": "coastal",
+    "items": [
+      "coastal",
+      "desert",
+      "mountain",
+      "inland"
+    ]
+  },
+  {
+    "id": 14,
+    "topic": "Từ vựng",
+    "text": "Air pollution is a major __________ for people living in urban areas.",
+    "type": 0,
+    "key": "A",
+    "why": "Concern",
+    "items": [
+      "Concern",
+      "gift",
+      "hobby",
+      "celebration"
+    ]
+  },
+  {
+    "id": 15,
+    "topic": "Từ vựng",
+    "text": "More people looking for work in big cities can lead to higher __________ rates.",
+    "type": 0,
+    "key": "A",
+    "why": "unemployment",
+    "items": [
+      "unemployment",
+      "birth",
+      "exchange",
+      "interest"
+    ]
+  },
+  {
+    "id": 16,
+    "topic": "Từ vựng",
+    "text": "Old Ha Noi had French __________ buildings dating from the period of French rule.",
+    "type": 0,
+    "key": "B",
+    "why": "colonial",
+    "items": [
+      "wooden",
+      "colonial",
+      "modern",
+      "floating"
+    ]
+  },
+  {
+    "id": 17,
+    "topic": "Từ vựng",
+    "text": "In the Old Quarter, each street was known for a particular trade or __________.",
+    "type": 0,
+    "key": "D",
+    "why": "craft",
+    "items": [
+      "river",
+      "park",
+      "mountain",
+      "craft"
+    ]
+  },
+  {
+    "id": 18,
+    "topic": "Từ vựng",
+    "text": "The number of people living in cities continues to _________.",
+    "type": 0,
+    "key": "A",
+    "why": "increase",
+    "items": [
+      "increase",
+      "sleep",
+      "forget",
+      "relax"
+    ]
+  },
+  {
+    "id": 19,
+    "topic": "Từ vựng",
+    "text": "In 1954, Ha Noi had a _________ of about 530,000 people.",
+    "type": 0,
+    "key": "A",
+    "why": "population",
+    "items": [
+      "population",
+      "pollution",
+      "tradition",
+      "transport"
+    ]
+  },
+  {
+    "id": 20,
+    "topic": "Từ vựng",
+    "text": "Thanks to the new buses, getting around is becoming more __________ for local residents..",
+    "type": 0,
+    "key": "B",
+    "why": "convenient",
+    "items": [
+      "difficult",
+      "convenient",
+      "dangerous",
+      "expensive"
+    ]
+  },
+  {
+    "id": 21,
+    "topic": "Ngữ pháp",
+    "text": "This is the first time I __________ a cultural festival.",
+    "type": 0,
+    "key": "C",
+    "why": "have attended",
+    "items": [
+      "attended",
+      "attend",
+      "have attended",
+      "had attended"
+    ]
+  },
+  {
+    "id": 22,
+    "topic": "Ngữ pháp",
+    "text": "Since joining the environmental club, we __________ a lot about reducing our carbon footprint.",
+    "type": 0,
+    "key": "B",
+    "why": "have learnt",
+    "items": [
+      "learnt",
+      "have learnt",
+      "had learnt",
+      "are learnt"
+    ]
+  },
+  {
+    "id": 23,
+    "topic": "Ngữ pháp",
+    "text": "My brother __________ in this company since 2020.",
+    "type": 0,
+    "key": "B",
+    "why": "has worked",
+    "items": [
+      "worked",
+      "has worked",
+      "works",
+      "had worked"
+    ]
+  },
+  {
+    "id": 24,
+    "topic": "Ngữ pháp",
+    "text": "The number of people living in urban areas __________ in recent years.(những năm gần đây)",
+    "type": 0,
+    "key": "A",
+    "why": "has increased",
+    "items": [
+      "has increased",
+      "have increased",
+      "increases",
+      "had increased"
+    ]
+  },
+  {
+    "id": 25,
+    "topic": "Ngữ pháp",
+    "text": "The city __________ a lot since my last visit.",
+    "type": 0,
+    "key": "A",
+    "why": "has changed",
+    "items": [
+      "has changed",
+      "changes",
+      "have changed",
+      "had changed"
+    ]
+  },
+  {
+    "id": 26,
+    "topic": "Ngữ pháp",
+    "text": "She __________ many books about famous people since she was ten.",
+    "type": 0,
+    "key": "C",
+    "why": "has read",
+    "items": [
+      "reads",
+      "had read",
+      "has read",
+      "have read"
+    ]
+  },
+  {
+    "id": 27,
+    "topic": "Ngữ pháp",
+    "text": "The city __________ several new hospitals over the past five years.",
+    "type": 0,
+    "key": "C",
+    "why": "has built",
+    "items": [
+      "built",
+      "builds",
+      "has built",
+      "have built"
+    ]
+  },
+  {
+    "id": 28,
+    "topic": "Ngữ pháp",
+    "text": "We have lived in this city __________ more than ten years.",
+    "type": 0,
+    "key": "D",
+    "why": "for",
+    "items": [
+      "since",
+      "during",
+      "ago",
+      "for"
+    ]
+  },
+  {
+    "id": 29,
+    "topic": "Ngữ pháp",
+    "text": "His company __________ many new workers since January.",
+    "type": 0,
+    "key": "B",
+    "why": "has employed",
+    "items": [
+      "employed",
+      "has employed",
+      "employs",
+      "have employed"
+    ]
+  },
+  {
+    "id": 30,
+    "topic": "Ngữ pháp",
+    "text": "My hometown has become more modern since I __________ it five years ago.",
+    "type": 0,
+    "key": "C",
+    "why": "left",
+    "items": [
+      "leave",
+      "have left",
+      "left",
+      "had left"
+    ]
+  },
+  {
+    "id": 31,
+    "topic": "Ngữ pháp",
+    "text": "As more people move to urban areas, cities are becoming __________ crowded.",
+    "type": 0,
+    "key": "B",
+    "why": "more and more",
+    "items": [
+      "most and most",
+      "more and more",
+      "much and much",
+      "many and many"
+    ]
+  },
+  {
+    "id": 32,
+    "topic": "Ngữ pháp",
+    "text": "The more you learn about other cultures, __________ you understand them.",
+    "type": 0,
+    "key": "D",
+    "why": "the better",
+    "items": [
+      "better",
+      "the best",
+      "the good",
+      "the better"
+    ]
+  },
+  {
+    "id": 33,
+    "topic": "Ngữ pháp",
+    "text": "Housing prices in big cities are getting __________.",
+    "type": 0,
+    "key": "A",
+    "why": "higher and higher",
+    "items": [
+      "higher and higher",
+      "more and more high",
+      "higher and highest",
+      "highest and highest"
+    ]
+  },
+  {
+    "id": 34,
+    "topic": "Ngữ pháp",
+    "text": "The harder you work, __________ successful you will become.",
+    "type": 0,
+    "key": "C",
+    "why": "the more",
+    "items": [
+      "more",
+      "the most",
+      "the more",
+      "most"
+    ]
+  },
+  {
+    "id": 35,
+    "topic": "Ngữ pháp",
+    "text": "Thanks to modern technology, our lives are becoming __________.",
+    "type": 0,
+    "key": "D",
+    "why": "easier and easier",
+    "items": [
+      "more easy and more easy",
+      "easier and easiest",
+      "easiest and easiest",
+      "easier and easier"
+    ]
+  },
+  {
+    "id": 36,
+    "topic": "Ngữ pháp",
+    "text": "The more trees we plant, __________ our environment becomes.",
+    "type": 0,
+    "key": "B",
+    "why": "the greener",
+    "items": [
+      "greener",
+      "the greener",
+      "the greenest",
+      "the green"
+    ]
+  },
+  {
+    "id": 37,
+    "topic": "Ngữ pháp",
+    "text": "Finding a good job is becoming __________ difficult.",
+    "type": 0,
+    "key": "A",
+    "why": "more and more",
+    "items": [
+      "more and more",
+      "most and most",
+      "many and many",
+      "more and most"
+    ]
+  },
+  {
+    "id": 38,
+    "topic": "Ngữ pháp",
+    "text": "Because of rising living costs, __________ people can afford to buy houses in big cities.",
+    "type": 0,
+    "key": "A",
+    "why": "fewer and fewer",
+    "items": [
+      "fewer and fewer",
+      "less and few",
+      "fewest and fewest",
+      "fewer and fewest"
+    ]
+  },
+  {
+    "id": 39,
+    "topic": "Ngữ pháp",
+    "text": "Traditional Vietnamese food is becoming __________ popular with foreign tourists.",
+    "type": 0,
+    "key": "C",
+    "why": "more and more",
+    "items": [
+      "most and most",
+      "many and many",
+      "more and more",
+      "more and most"
+    ]
+  },
+  {
+    "id": 40,
+    "topic": "Ngữ pháp",
+    "text": "The more English you practise, __________ you will speak it.",
+    "type": 0,
+    "key": "B",
+    "why": "the more fluently",
+    "items": [
+      "the most fluently",
+      "the more fluently",
+      "more fluently",
+      "the more fluent"
+    ]
+  },
+  {
+    "id": 41,
+    "topic": "Hiện tại hoàn thành",
+    "text": "My aunt ________ (work) as a nurse since 2018.",
+    "type": 2,
+    "key": "has worked",
+    "why": "Hiện tại hoàn thành",
+    "word": true
+  },
+  {
+    "id": 42,
+    "topic": "Hiện tại hoàn thành",
+    "text": "We ________ (visit) three museums so far this year.",
+    "type": 2,
+    "key": "have visited",
+    "why": "Hiện tại hoàn thành",
+    "word": true
+  },
+  {
+    "id": 43,
+    "topic": "Hiện tại hoàn thành",
+    "text": "Our class ________ (collect) many used bottles since Monday.",
+    "type": 2,
+    "key": "has collected",
+    "why": "Hiện tại hoàn thành",
+    "word": true
+  },
+  {
+    "id": 44,
+    "topic": "Hiện tại hoàn thành",
+    "text": "The town ________ (change) a lot over the past ten years.",
+    "type": 2,
+    "key": "has changed",
+    "why": "Hiện tại hoàn thành",
+    "word": true
+  },
+  {
+    "id": 45,
+    "topic": "Hiện tại hoàn thành",
+    "text": "They ________ (not finish) their job applications yet.",
+    "type": 2,
+    "key": "have not finished",
+    "why": "Hiện tại hoàn thành",
+    "word": true
+  },
+  {
+    "id": 46,
+    "topic": "Hiện tại hoàn thành",
+    "text": "I ________ (read) two books about national heroes so far.",
+    "type": 2,
+    "key": "have read",
+    "why": "Hiện tại hoàn thành",
+    "word": true
+  },
+  {
+    "id": 47,
+    "topic": "Hiện tại hoàn thành",
+    "text": "She ________ (never / try) Korean food before.",
+    "type": 2,
+    "key": "has never tried",
+    "why": "Hiện tại hoàn thành",
+    "word": true
+  },
+  {
+    "id": 48,
+    "topic": "Hiện tại hoàn thành",
+    "text": "My parents ________ (use) reusable shopping bags for five years.",
+    "type": 2,
+    "key": "have used",
+    "why": "Hiện tại hoàn thành",
+    "word": true
+  },
+  {
+    "id": 49,
+    "topic": "Hiện tại hoàn thành",
+    "text": "Many new shops ________ (open) in this area since January.",
+    "type": 2,
+    "key": "have opened",
+    "why": "Hiện tại hoàn thành",
+    "word": true
+  },
+  {
+    "id": 50,
+    "topic": "Hiện tại hoàn thành",
+    "text": "He ________ (not find) a part-time job yet.",
+    "type": 2,
+    "key": "has not found",
+    "why": "Hiện tại hoàn thành",
+    "word": true
+  },
+  {
+    "id": 51,
+    "topic": "Hiện tại hoàn thành",
+    "text": "This is the first time I ________ (meet) a famous writer.",
+    "type": 2,
+    "key": "have met",
+    "why": "Hiện tại hoàn thành",
+    "word": true
+  },
+  {
+    "id": 52,
+    "topic": "Hiện tại hoàn thành",
+    "text": "The students ________ (learn) a lot about other cultures since the course began.",
+    "type": 2,
+    "key": "have learned",
+    "why": "Hiện tại hoàn thành",
+    "word": true
+  },
+  {
+    "id": 53,
+    "topic": "So sánh kép",
+    "text": "As the city grows, its streets are becoming ________ (busy).",
+    "type": 2,
+    "key": "busier and busier",
+    "why": "So sánh kép",
+    "word": true
+  },
+  {
+    "id": 54,
+    "topic": "So sánh kép",
+    "text": "Traditional festivals are becoming ________ (popular) with tourists.",
+    "type": 2,
+    "key": "more and more popular",
+    "why": "So sánh kép",
+    "word": true
+  },
+  {
+    "id": 55,
+    "topic": "So sánh kép",
+    "text": "Thanks to recycling, our school is getting ________ (clean).",
+    "type": 2,
+    "key": "cleaner and cleaner",
+    "why": "So sánh kép",
+    "word": true
+  },
+  {
+    "id": 56,
+    "topic": "So sánh kép",
+    "text": "Housing prices in big cities are getting ________ (high).",
+    "type": 2,
+    "key": "higher and higher",
+    "why": "So sánh kép",
+    "word": true
+  },
+  {
+    "id": 57,
+    "topic": "So sánh kép",
+    "text": "With more people looking for jobs, finding work is becoming ________ (difficult).",
+    "type": 2,
+    "key": "more and more difficult",
+    "why": "So sánh kép",
+    "word": true
+  },
+  {
+    "id": 58,
+    "topic": "So sánh kép",
+    "text": "Young people are becoming ________ (interested) in the lives of national heroes.",
+    "type": 2,
+    "key": "more and more interested",
+    "why": "So sánh kép",
+    "word": true
+  },
+  {
+    "id": 59,
+    "topic": "So sánh kép",
+    "text": "The harder you work, ________ (successful) you will become.",
+    "type": 2,
+    "key": "the more successful",
+    "why": "So sánh kép",
+    "word": true
+  },
+  {
+    "id": 60,
+    "topic": "So sánh kép",
+    "text": "The more cultural events we attend, ________ (much) we learn about other cultures.",
+    "type": 2,
+    "key": "the more",
+    "why": "So sánh kép",
+    "word": true
+  },
+  {
+    "id": 61,
+    "topic": "So sánh kép",
+    "text": "The more experience you have, ________ (easy) it is to find a job.",
+    "type": 2,
+    "key": "the easier",
+    "why": "So sánh kép",
+    "word": true
+  },
+  {
+    "id": 62,
+    "topic": "So sánh kép",
+    "text": "The more carefully we use water, ________ (little) water we waste.",
+    "type": 2,
+    "key": "the less",
+    "why": "So sánh kép",
+    "word": true
+  },
+  {
+    "id": 63,
+    "topic": "So sánh kép",
+    "text": "The more books you read, ________ (much) knowledge you gain.",
+    "type": 2,
+    "key": "the more",
+    "why": "So sánh kép",
+    "word": true
+  },
+  {
+    "id": 64,
+    "topic": "So sánh kép",
+    "text": "The more you travel, ________ (well/good) you understand other cultures.",
+    "type": 2,
+    "key": "the better",
+    "why": "So sánh kép",
+    "word": true
+  },
+  {
+    "id": 65,
+    "topic": "Mạo từ",
+    "text": "My brother hopes to become ________ doctor in the future.",
+    "type": 2,
+    "key": "a",
+    "why": "Mạo từ",
+    "word": true
+  },
+  {
+    "id": 66,
+    "topic": "Mạo từ",
+    "text": "She wants to be ________ engineer when she grows up.",
+    "type": 2,
+    "key": "an",
+    "why": "Mạo từ",
+    "word": true
+  },
+  {
+    "id": 67,
+    "topic": "Mạo từ",
+    "text": "He bought a biography yesterday. ________ biography is about a famous scientist.",
+    "type": 2,
+    "key": "The",
+    "why": "Mạo từ",
+    "word": true
+  },
+  {
+    "id": 68,
+    "topic": "Mạo từ",
+    "text": "My sister works as ________ teacher at a local school.",
+    "type": 2,
+    "key": "a",
+    "why": "Mạo từ",
+    "word": true
+  },
+  {
+    "id": 69,
+    "topic": "Mạo từ",
+    "text": "It was ________ interesting story about a national hero.",
+    "type": 2,
+    "key": "an",
+    "why": "Mạo từ",
+    "word": true
+  },
+  {
+    "id": 70,
+    "topic": "Mạo từ",
+    "text": "This is ________ most popular dish at the festival.",
+    "type": 2,
+    "key": "the",
+    "why": "Mạo từ",
+    "word": true
+  },
+  {
+    "id": 71,
+    "topic": "Mạo từ",
+    "text": "I saw a traditional dance at the festival. ________ dance was beautiful.",
+    "type": 2,
+    "key": "The",
+    "why": "Mạo từ",
+    "word": true
+  },
+  {
+    "id": 72,
+    "topic": "Mạo từ",
+    "text": "My friend is from ________ Asian country.",
+    "type": 2,
+    "key": "an",
+    "why": "Mạo từ",
+    "word": true
+  },
+  {
+    "id": 73,
+    "topic": "Mạo từ",
+    "text": "We used ________ reusable bag instead of a plastic one.",
+    "type": 2,
+    "key": "a",
+    "why": "Mạo từ",
+    "word": true
+  },
+  {
+    "id": 74,
+    "topic": "Mạo từ",
+    "text": "Students planted a tree yesterday. ________ tree is near the school gate.",
+    "type": 2,
+    "key": "The",
+    "why": "Mạo từ",
+    "word": true
+  },
+  {
+    "id": 75,
+    "topic": "Sắp xếp câu",
+    "text": "a. Tom: Yes, I tried sushi last weekend.<br>b. Tom: Yes, it was delicious.<br>c. Hoa: Did you enjoy it?<br>d. Hoa: Have you ever tried Japanese food?",
+    "type": 0,
+    "key": "D",
+    "why": "d – a – c – b",
+    "items": [
+      "a – d – b – c",
+      "d – c – a – b",
+      "d – b – c – a",
+      "d – a – c – b"
+    ]
+  },
+  {
+    "id": 76,
+    "topic": "Sắp xếp câu",
+    "text": "a. An: I'm sorting them for recycling.<br>b. Lucy: All right. I'll put them in there now.<br>c. Lucy: Can I help you sort them?<br>d. An: Of course. Please put the plastic bottles in this box.<br>e. Lucy: What are you doing with those old bottles?",
+    "type": 0,
+    "key": "C",
+    "why": "e – a – c – d – b",
+    "items": [
+      "c – a – e – d – b",
+      "e – c – a – d – b",
+      "e – a – c – d – b",
+      "e – d – c – a – d"
+    ]
+  },
+  {
+    "id": 77,
+    "topic": "Sắp xếp câu",
+    "text": "a. Mai: Why have you chosen that job?<br>b. Nam: Because I enjoy working with children.<br>c. Mai: What kind of job would you like to do?<br>d. Nam: I'd like to become a teacher.",
+    "type": 0,
+    "key": "A",
+    "why": "c – d – a – b",
+    "items": [
+      "c – d – a – b",
+      "d – c – b – a",
+      "c – b – a – d",
+      "c – a – d – b"
+    ]
+  },
+  {
+    "id": 78,
+    "topic": "Sắp xếp câu",
+    "text": "a. Of all the dishes I tried, Korean noodles were my favourite.<br>b. At the festival, I tried dishes from several countries.<br>c. Dear Anna, I'd like to tell you about the food festival I attended yesterday.<br>d. Best wishes, Mai.<br>e. I'd love to take you to the festival next year so you can try them, too.",
+    "type": 0,
+    "key": "D",
+    "why": "c – b – a – e – d",
+    "items": [
+      "c – b – e – a – d",
+      "b – c – a – e – d",
+      "c – b – a – d – e",
+      "c – b – a – e – d"
+    ]
+  },
+  {
+    "id": 79,
+    "topic": "Sắp xếp câu",
+    "text": "a. Dear Anna, I'm happy to tell you that I have found a part-time job.<br>b. The manager invited me for an interview two days later.<br>c. After the interview, she offered me the job, and I start on Monday.<br>d. Best wishes, Lucy.<br>e. I applied for a job at a local bookshop last week.",
+    "type": 0,
+    "key": "A",
+    "why": "a – e – b – c – d",
+    "items": [
+      "a – e – b – c – d",
+      "e – a – b – c – d",
+      "a – e – c – b – d",
+      "a – b – e – c – d"
+    ]
+  },
+  {
+    "id": 80,
+    "topic": "Đọc điền từ",
+    "text": "Choose the best answer for blank (1).",
+    "type": 0,
+    "key": "A",
+    "why": "from",
+    "items": [
+      "from",
+      "at",
+      "on",
+      "for"
+    ],
+    "passage": "In recent years, many people have moved <mark>(1) ______</mark> rural areas to big cities to find better jobs and improve their lives. Cities often offer more opportunities for work and education. They also have better hospitals, schools and other public services.<br><br>However, rapid urbanisation can cause some problems. During rush hour, traffic (2) __________ is a common problem because there are too many vehicles on the roads. Housing prices are also increasing, making it difficult for many families to find an (3) __________ place to live.<br><br>To deal with these problems, local authorities should improve public transport and build more houses for people on low incomes. People can also help by using buses instead of private cars, especially (4) __________ they travel to work or school. Urbanisation brings not only new opportunities (5) __________ also new challenges. With careful planning, cities can become better places to live."
+  },
+  {
+    "id": 81,
+    "topic": "Đọc điền từ",
+    "text": "Choose the best answer for blank (2).",
+    "type": 0,
+    "key": "C",
+    "why": "congestion",
+    "items": [
+      "education",
+      "pollution",
+      "congestion",
+      "population"
+    ],
+    "passage": "In recent years, many people have moved (1) __________ rural areas to big cities to find better jobs and improve their lives. Cities often offer more opportunities for work and education. They also have better hospitals, schools and other public services.<br><br>However, rapid urbanisation can cause some problems. During rush hour, traffic <mark>(2) ______</mark> is a common problem because there are too many vehicles on the roads. Housing prices are also increasing, making it difficult for many families to find an (3) __________ place to live.<br><br>To deal with these problems, local authorities should improve public transport and build more houses for people on low incomes. People can also help by using buses instead of private cars, especially (4) __________ they travel to work or school. Urbanisation brings not only new opportunities (5) __________ also new challenges. With careful planning, cities can become better places to live."
+  },
+  {
+    "id": 82,
+    "topic": "Đọc điền từ",
+    "text": "Choose the best answer for blank (3).",
+    "type": 0,
+    "key": "B",
+    "why": "affordable",
+    "items": [
+      "afford",
+      "affordable",
+      "affordably",
+      "affordability"
+    ],
+    "passage": "In recent years, many people have moved (1) __________ rural areas to big cities to find better jobs and improve their lives. Cities often offer more opportunities for work and education. They also have better hospitals, schools and other public services.<br><br>However, rapid urbanisation can cause some problems. During rush hour, traffic (2) __________ is a common problem because there are too many vehicles on the roads. Housing prices are also increasing, making it difficult for many families to find an <mark>(3) ______</mark> place to live.<br><br>To deal with these problems, local authorities should improve public transport and build more houses for people on low incomes. People can also help by using buses instead of private cars, especially (4) __________ they travel to work or school. Urbanisation brings not only new opportunities (5) __________ also new challenges. With careful planning, cities can become better places to live."
+  },
+  {
+    "id": 83,
+    "topic": "Đọc điền từ",
+    "text": "Choose the best answer for blank (4).",
+    "type": 0,
+    "key": "D",
+    "why": "when",
+    "items": [
+      "which",
+      "whose",
+      "who",
+      "when"
+    ],
+    "passage": "In recent years, many people have moved (1) __________ rural areas to big cities to find better jobs and improve their lives. Cities often offer more opportunities for work and education. They also have better hospitals, schools and other public services.<br><br>However, rapid urbanisation can cause some problems. During rush hour, traffic (2) __________ is a common problem because there are too many vehicles on the roads. Housing prices are also increasing, making it difficult for many families to find an (3) __________ place to live.<br><br>To deal with these problems, local authorities should improve public transport and build more houses for people on low incomes. People can also help by using buses instead of private cars, especially <mark>(4) ______</mark> they travel to work or school. Urbanisation brings not only new opportunities (5) __________ also new challenges. With careful planning, cities can become better places to live."
+  },
+  {
+    "id": 84,
+    "topic": "Đọc điền từ",
+    "text": "Choose the best answer for blank (5).",
+    "type": 0,
+    "key": "A",
+    "why": "but",
+    "items": [
+      "but",
+      "so",
+      "or",
+      "because"
+    ],
+    "passage": "In recent years, many people have moved (1) __________ rural areas to big cities to find better jobs and improve their lives. Cities often offer more opportunities for work and education. They also have better hospitals, schools and other public services.<br><br>However, rapid urbanisation can cause some problems. During rush hour, traffic (2) __________ is a common problem because there are too many vehicles on the roads. Housing prices are also increasing, making it difficult for many families to find an (3) __________ place to live.<br><br>To deal with these problems, local authorities should improve public transport and build more houses for people on low incomes. People can also help by using buses instead of private cars, especially (4) __________ they travel to work or school. Urbanisation brings not only new opportunities <mark>(5) ______</mark> also new challenges. With careful planning, cities can become better places to live."
+  },
+  {
+    "id": 85,
+    "topic": "Đọc hiểu",
+    "text": "Which best serves as the title for the passage?",
+    "type": 0,
+    "key": "A",
+    "why": "The benefits of part-time jobs for students",
+    "items": [
+      "The benefits of part-time jobs for students",
+      "How to open a bookshop",
+      "The problems of working full-time",
+      "Popular school subjects"
+    ],
+    "passage": "Many students choose to take a part-time job during the summer holidays. Besides earning some money, they can learn useful skills and gain work experience. However, it is important to find a job that suits their interests and does not affect their studies.<br><br>Working as a shop assistant in a bookshop is a good option for students who enjoy reading. Their duties often include putting books on shelves and helping customers find the books they want. Shop assistants can also talk to customers and give <b>them</b> advice about what to read. Part-time workers may work only a few hours a day.<br><br>Students can also work as waiters in local restaurants. This job can be difficult at first because workers have to remember many orders. On-the-job training helps new workers become more confident. Some restaurant employers also offer free meals to staff during their shifts.<br><br>These part-time jobs can be very <b>rewarding</b>. Students learn how to communicate with different people and manage their time. They also learn the importance of being on time and working well with others. These useful skills can help them in their future careers."
+  },
+  {
+    "id": 86,
+    "topic": "Đọc hiểu",
+    "text": "The word them in paragraph 2 refers to ______.",
+    "type": 0,
+    "key": "D",
+    "why": "customers",
+    "items": [
+      "books",
+      "shelves",
+      "duties",
+      "customers"
+    ],
+    "passage": "Many students choose to take a part-time job during the summer holidays. Besides earning some money, they can learn useful skills and gain work experience. However, it is important to find a job that suits their interests and does not affect their studies.<br><br>Working as a shop assistant in a bookshop is a good option for students who enjoy reading. Their duties often include putting books on shelves and helping customers find the books they want. Shop assistants can also talk to customers and give <b>them</b> advice about what to read. Part-time workers may work only a few hours a day.<br><br>Students can also work as waiters in local restaurants. This job can be difficult at first because workers have to remember many orders. On-the-job training helps new workers become more confident. Some restaurant employers also offer free meals to staff during their shifts.<br><br>These part-time jobs can be very <b>rewarding</b>. Students learn how to communicate with different people and manage their time. They also learn the importance of being on time and working well with others. These useful skills can help them in their future careers."
+  },
+  {
+    "id": 87,
+    "topic": "Đọc hiểu",
+    "text": "According to paragraph 3, some restaurants ______.",
+    "type": 0,
+    "key": "B",
+    "why": "offer free meals to staff",
+    "items": [
+      "sell books to customers",
+      "offer free meals to staff",
+      "ask waiters to cook every meal",
+      "provide no training"
+    ],
+    "passage": "Many students choose to take a part-time job during the summer holidays. Besides earning some money, they can learn useful skills and gain work experience. However, it is important to find a job that suits their interests and does not affect their studies.<br><br>Working as a shop assistant in a bookshop is a good option for students who enjoy reading. Their duties often include putting books on shelves and helping customers find the books they want. Shop assistants can also talk to customers and give <b>them</b> advice about what to read. Part-time workers may work only a few hours a day.<br><br>Students can also work as waiters in local restaurants. This job can be difficult at first because workers have to remember many orders. On-the-job training helps new workers become more confident. Some restaurant employers also offer free meals to staff during their shifts.<br><br>These part-time jobs can be very <b>rewarding</b>. Students learn how to communicate with different people and manage their time. They also learn the importance of being on time and working well with others. These useful skills can help them in their future careers."
+  },
+  {
+    "id": 88,
+    "topic": "Đọc hiểu",
+    "text": "The word rewarding in paragraph 4 is closest in meaning to ______.",
+    "type": 0,
+    "key": "C",
+    "why": "satisfying",
+    "items": [
+      "boring",
+      "stressful",
+      "satisfying",
+      "useless"
+    ],
+    "passage": "Many students choose to take a part-time job during the summer holidays. Besides earning some money, they can learn useful skills and gain work experience. However, it is important to find a job that suits their interests and does not affect their studies.<br><br>Working as a shop assistant in a bookshop is a good option for students who enjoy reading. Their duties often include putting books on shelves and helping customers find the books they want. Shop assistants can also talk to customers and give <b>them</b> advice about what to read. Part-time workers may work only a few hours a day.<br><br>Students can also work as waiters in local restaurants. This job can be difficult at first because workers have to remember many orders. On-the-job training helps new workers become more confident. Some restaurant employers also offer free meals to staff during their shifts.<br><br>These part-time jobs can be very <b>rewarding</b>. Students learn how to communicate with different people and manage their time. They also learn the importance of being on time and working well with others. These useful skills can help them in their future careers."
+  },
+  {
+    "id": 89,
+    "topic": "Đọc hiểu",
+    "text": "Which of the following is NOT stated in the passage?",
+    "type": 0,
+    "key": "D",
+    "why": "Students receive weekly bonuses.",
+    "items": [
+      "Shop assistants help customers find books.",
+      "Waiters need to remember orders.",
+      "Students can learn useful skills.",
+      "Students receive weekly bonuses."
+    ],
+    "passage": "Many students choose to take a part-time job during the summer holidays. Besides earning some money, they can learn useful skills and gain work experience. However, it is important to find a job that suits their interests and does not affect their studies.<br><br>Working as a shop assistant in a bookshop is a good option for students who enjoy reading. Their duties often include putting books on shelves and helping customers find the books they want. Shop assistants can also talk to customers and give <b>them</b> advice about what to read. Part-time workers may work only a few hours a day.<br><br>Students can also work as waiters in local restaurants. This job can be difficult at first because workers have to remember many orders. On-the-job training helps new workers become more confident. Some restaurant employers also offer free meals to staff during their shifts.<br><br>These part-time jobs can be very <b>rewarding</b>. Students learn how to communicate with different people and manage their time. They also learn the importance of being on time and working well with others. These useful skills can help them in their future careers."
+  }
+];
+
+</script>
+  <script>
 'use strict';
 const $ = selector => document.querySelector(selector);
 const icon = name => '<svg class="icon" aria-hidden="true"><use href="#i'+name+'"/></svg>';
@@ -3741,12 +4834,19 @@ function numeric(raw){
 function complete(q,a){
   if(q.type===0) return typeof a==='string' && /^[A-D]$/.test(a);
   if(q.type===1) return q.items.every((_,i)=>typeof a?.[i]==='boolean');
+  if(q.word)return typeof a==='string' && !!a.trim();
   return Number.isFinite(numeric(a));
 }
 function correct(q,a){
   if(!complete(q,a)) return false;
   if(q.type===0) return a===q.key;
   if(q.type===1) return q.key.every((k,i)=>k===a[i]);
+  if(q.word){
+    const value=a.trim().toLowerCase().replace(/’/g,"'").replace(/\s+/g,' ')
+      .replace(/^hasn't /,'has not ').replace(/^haven't /,'have not ')
+      .replace(/\blearnt\b/,'learned');
+    return value===q.key.toLowerCase();
+  }
   return numeric(q.key)===numeric(a);
 }
 function stats(s){
@@ -3793,6 +4893,7 @@ function questionHTML(q){
     const tag=r&&col?'td':'th';
     return '<'+tag+'>'+cell+'</'+tag+'>';
   }).join('')+'</tr>').join('')+'</table></div>' : '';
+  if(q.passage)return '<div class="reading">'+q.passage+'</div>'+q.text;
   return q.text.replace('{img}',image).replace('{table}',table);
 }
 function presentation(q){
@@ -3828,7 +4929,7 @@ function renderAnswers(q){
     }).join('');
     return '<div class="statement" role="group" aria-label="Ý '+('abcd'[i])+'"><span><b>'+('abcd'[i])+')</b> '+item+'</span><div>'+controls+'</div></div>';
   }).join('');
-  return '<div><label for="response">Câu trả lời của bạn</label><input type="text" id="response" inputmode="decimal" autocomplete="off" placeholder="'+(fixed?'Chưa trả lời':'Nhập đáp án…')+'" maxlength="24" '+(fixed?'readonly':'')+'><p id="inputHelp" class="hint" '+(fixed?'hidden':'')+'>Nhập số, có thể dùng dấu phẩy hoặc dấu chấm thập phân.</p></div>';
+  return '<div><label for="response">Câu trả lời của bạn</label><input type="text" id="response" inputmode="'+(q.word?'text':'decimal')+'" spellcheck="false" autocapitalize="off"  autocomplete="off" placeholder="'+(fixed?'Chưa trả lời':'Nhập đáp án…')+'" maxlength="24" '+(fixed?'readonly':'')+'><p id="inputHelp" class="hint" '+(fixed?'hidden':'')+'>Nhập số, có thể dùng dấu phẩy hoặc dấu chấm thập phân.</p></div>';
 }
 function renderQuestion(){
   const q=current(), s=run(), fixed=locked(q);
@@ -3853,7 +4954,7 @@ function updateInput(){
   if(!check) return;
   check.disabled=!complete(q,value);
   const invalid=!!value?.trim() && check.disabled;
-  $('#inputHelp').textContent=invalid?'Vui lòng nhập một số hợp lệ, không kèm đơn vị.':'Nhập số, có thể dùng dấu phẩy hoặc dấu chấm thập phân.';
+  $('#inputHelp').textContent=q.word?'Điền từ hoặc cụm từ còn thiếu. Có thể viết hoa hoặc viết thường.':invalid?'Vui lòng nhập một số hợp lệ, không kèm đơn vị.':'Nhập số, có thể dùng dấu phẩy hoặc dấu chấm thập phân.';
   $('#inputHelp').classList.toggle('negative',invalid);
 }
 function renderSide(){
@@ -4115,7 +5216,7 @@ function savePrefs(){
 }
 const subjects=()=>[
   {id:'ktpl',name:'Kinh tế và Pháp luật 12',short:'KTPL 12'},
-  {id:'hoa',name:'Hóa học 12',short:'Hóa 12'},...library,...prefs.custom
+  {id:'hoa',name:'Hóa học 12',short:'Hóa 12'},{id:'anh',name:'Tiếng Anh 12 · Không chọn',short:'Anh 12'},...library,...prefs.custom
 ];
 const keyFor=id=>id==='hoa'?'hoalab-hk1-v1':'onlab-'+id+'-v1';
 let cards=[],active,back=false,writing=false,draft='',undoState=null;
@@ -4125,6 +5226,10 @@ const frontCard=()=>cardAt(memory().queue[0]);
 const kinds=['Kiến thức','Tự luận','Tình huống'];
 function makeCards(){
   if(subject==='ktpl')return ktpl.cards;
+  if(subject==='anh')return english.map(q=>({
+    id:q.id,kind:0,label:'Câu '+q.id,topic:q.topic,front:q.text,
+    parts:[q.word?q.key:q.key+'. '+q.why]
+  }));
   if(subject==='hoa')return questions.map(q=>({
     id:q.id,kind:0,label:'Câu '+q.id,topic:q.topic,front:q.text,
     parts:q.type===1?q.why.map((w,i)=>'abcd'[i]+') '+(q.key[i]?'Đúng':'Sai')+'. '+w):
@@ -4138,7 +5243,7 @@ function openSubject(id){
   subject=active.id;
   prefs.selected=subject;
   savePrefs();
-  bank=subject==='hoa'?questions:subject==='ktpl'?ktpl.quiz:customQuestions(active.pairs,active.shared);
+  bank=subject==='anh'?english:subject==='hoa'?questions:subject==='ktpl'?ktpl.quiz:customQuestions(active.pairs,active.shared);
   allIds=bank.map(x=>x.id);
   cards=makeCards();
   storeKey=keyFor(subject);
@@ -4153,7 +5258,7 @@ function openSubject(id){
       primary.deckSize=bank.length;
     }
   }
-  state.mode=bank.length?(state.mode||(subject==='hoa'?'quiz':'cards')):'cards';
+  state.mode=bank.length?(state.mode||(['hoa','anh'].includes(subject)?'quiz':'cards')):'cards';
   state.study??={kind:0,topic:'',queue:[],records:{},saved:[],logs:[],seconds:0,filter:'all',size:10};
   state.dark=prefs.dark??state.dark;
   review=null;
@@ -4186,7 +5291,7 @@ function shell(){
   $('#saveCount').textContent=(isCards?memory().saved:state.saved).length||'';
   if(isCards){
     $('#total').textContent=cards.length+' thẻ học';
-    $('#types').textContent=subject==='ktpl'?'13 câu tự luận':subject==='hoa'?'3 dạng bài':active.shared?'Thư viện chung':'Tự biên soạn';
+    $('#types').textContent=subject==='ktpl'?'13 câu tự luận':subject==='hoa'?'3 dạng bài':subject==='anh'?'8 chủ đề':active.shared?'Thư viện chung':'Tự biên soạn';
   }
   updateClock();
 }
@@ -4264,7 +5369,7 @@ function newSession(changes={},random=false,ids=null){
   focusCard();
 }
 function cardText(c){
-  if(subject!=='hoa')return esc(c.front);
+  if(subject!=='hoa'&&subject!=='anh')return esc(c.front);
   const q=byId(c.id);
   return questionHTML(q)+(q.items?'<div class="chemChoices">'+q.items.map((item,i)=>'<p>'+(q.type===1?'abcd':letters)[i]+'. '+item+'</p>').join('')+'</div>':'');
 }
@@ -4474,7 +5579,7 @@ function checkBackup(data){
   const requireOk=ok=>{if(!ok)throw Error('Bản sao không hợp lệ')};
   const uint=n=>Number.isSafeInteger(n)&&n>=0;
   requireOk(data.version===1 && Array.isArray(data.prefs.custom)&&Array.isArray(data.sessions)&&data.sessions.length);
-  const sizes=new Map([['hoa',50],['ktpl',127]]);
+  const sizes=new Map([['anh',english.length],['hoa',50],['ktpl',127]]);
   for(const obj of data.prefs.custom){
     requireOk(/^user\d+$/.test(obj.id)&&typeof obj.name==='string'&&obj.name.length<=55&&Array.isArray(obj.pairs)&&obj.pairs.length&&obj.pairs.length<=2000);
     requireOk(obj.pairs.every(p=>Array.isArray(p)&&p.length===2&&p.every(s=>typeof s==='string'&&s.length)));
@@ -4487,7 +5592,7 @@ function checkBackup(data){
   }
   requireOk(sizes.has(data.prefs.selected));
   for(const [id,s] of data.sessions){
-    const count=sizes.get(id),qcount=id==='hoa'?50:id==='ktpl'?108:sharedSizes.get(id)??customQuestions(data.prefs.custom.find(x=>x.id===id).pairs).length;
+    const count=sizes.get(id),qcount=id==='anh'?english.length:id==='hoa'?50:id==='ktpl'?108:sharedSizes.get(id)??customQuestions(data.prefs.custom.find(x=>x.id===id).pairs).length;
     const valid=(list,size)=>Array.isArray(list)&&new Set(list).size===list.length&&list.every(x=>uint(x)&&x>=1&&x<=size);
     requireOk(count&&valid(s.saved,qcount)&&Array.isArray(s.history));
     for(const r of [s.run,...(s.main?[s.main]:[]),...s.history]){
@@ -4708,7 +5813,7 @@ function syncNote(){
 }
 function libraryRow(d){
   const personal=d.id.startsWith('user');
-  const count=d.id==='ktpl'?'127 thẻ · 108 câu chấm điểm':d.id==='hoa'?'50 thẻ · 50 câu chấm điểm':
+  const count=d.id==='anh'?english.length+' thẻ · 55 trắc nghiệm · 34 điền từ':d.id==='ktpl'?'127 thẻ · 108 câu chấm điểm':d.id==='hoa'?'50 thẻ · 50 câu chấm điểm':
     d.pairs.length+' thẻ'+(personal?' cá nhân':customQuestions(d.pairs).length?' · Có trắc nghiệm':' · Học thẻ');
   const attr='data-value="'+d.id+'"';
   return `<div class="subjectLine">
