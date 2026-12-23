@@ -393,11 +393,11 @@ kbd{font:500 12px Inter;display:inline-block;background:var(--faint);padding:2px
 dialog #formError{color:var(--red);font-size:14px}
 .tips{flex-direction:column;align-items:start;gap:10px;font-size:14px;background:var(--faint);padding:16px;margin:13px 0;border-radius:12px}
 #matches{margin-top:14px}
-[data-subject=ktpl] #side .numbers{max-height:clamp(210px,38vh,440px);overflow-y:auto;padding:3px 3px 5px;scrollbar-width:thin}
-[data-subject=ktpl] #side .num{min-height:33px}
-[data-subject=ktpl] .qinfo{flex-wrap:wrap;gap:8px}
-[data-subject=ktpl] .qinfo .topicName{flex:1}
-[data-subject=ktpl] .question.long{font-weight:610}
+:is([data-subject=ktpl],[data-subject=su]) #side .numbers{max-height:clamp(210px,38vh,440px);overflow-y:auto;padding:3px 3px 5px;scrollbar-width:thin}
+:is([data-subject=ktpl],[data-subject=su]) #side .num{min-height:33px}
+:is([data-subject=ktpl],[data-subject=su]) .qinfo{flex-wrap:wrap;gap:8px}
+:is([data-subject=ktpl],[data-subject=su]) .qinfo .topicName{flex:1}
+:is([data-subject=ktpl],[data-subject=su]) .question.long{font-weight:610}
 @media(min-width:801px) and (max-height:730px){
   .studySide{padding:15px 22px}.studySide .track{margin-bottom:12px}.sessionLine{margin-top:6px}
   .studyFilters{padding-top:12px}select{margin:5px 0 12px;min-height:39px;padding:8px}
@@ -406,7 +406,7 @@ dialog #formError{color:var(--red);font-size:14px}
   .recall:not(.prose,.revealed){min-height:219px}
   .flip{min-height:47px}
   .cardfoot{margin-top:10px}
-  [data-subject=ktpl] #side .numbers{max-height:208px}
+  :is([data-subject=ktpl],[data-subject=su]) #side .numbers{max-height:208px}
 }
 @media(max-width:1100px){
   .bar{gap:26px}nav{gap:19px}.identity{gap:10px}.tools{gap:5px}
@@ -432,7 +432,7 @@ dialog #formError{color:var(--red);font-size:14px}
   .ratebar{gap:7px}.ratebar button{font-size:14px}
   .ratebar small{font-size:11px}
   .ratebar button{min-height:63px}
-  [data-subject=ktpl] #side .numbers{max-height:340px}
+  :is([data-subject=ktpl],[data-subject=su]) #side .numbers{max-height:340px}
 }
 @media(max-width:600px){
   .identity{gap:8px}.subject{padding:7px;font-size:12px;gap:4px}.subject span{max-width:70px}
@@ -442,7 +442,7 @@ dialog #formError{color:var(--red);font-size:14px}
   .timer{padding:0 5px;font-size:13px}#pause{width:29px;height:29px}
   nav{gap:7px}nav button{font-size:13px}
   .hero>div{max-width:68%}h1{font-size:clamp(18px,5vw,24px)}
-  [data-subject=ktpl] h1{max-width:11em}
+  :is([data-subject=ktpl],[data-subject=su]) h1{max-width:11em}
   .hero{padding:0 12px}
   .cardBody{padding:17px 15px 10px}
   .mini{margin:13px 15px 0}
@@ -459,9 +459,9 @@ dialog #formError{color:var(--red);font-size:14px}
   .studySide .track{margin-bottom:16px}
   .ratebar{margin-top:14px;gap:6px}.ratebar button{font-size:13px}.ratebar small{font-size:10px}
   .btn.wide{min-height:46px}
-  [data-subject=ktpl] .qinfo{font-size:12px}
-  [data-subject=ktpl] #side .numbers{grid-template-columns:repeat(7,1fr)}
-  [data-subject=ktpl] .save span{display:none}
+  :is([data-subject=ktpl],[data-subject=su]) .qinfo{font-size:12px}
+  :is([data-subject=ktpl],[data-subject=su]) #side .numbers{grid-template-columns:repeat(7,1fr)}
+  :is([data-subject=ktpl],[data-subject=su]) .save span{display:none}
 }
 @media(max-width:410px){
   .brand img{width:24px;margin-right:3px}.brand{letter-spacing:-1px}
@@ -3684,6 +3684,2340 @@ const ktpl={
 
 </script>
   <script>
+const history12 = [
+  {
+    "id": 1,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "Hội Quốc liên.",
+      "Liên minh châu Âu.",
+      "khối Đồng minh.",
+      "khối Hiệp ước."
+    ],
+    "text": "Câu 1. Tổ chức quốc tế được xem như tiền thân của Liên hợp quốc là",
+    "key": "A",
+    "why": "Hội Quốc liên."
+  },
+  {
+    "id": 2,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "Thành lập Ban Thư kí Liên hợp quốc.",
+      "Thành lập tổ chức Hội Quốc liên.",
+      "Thành lập tổ chức Liên hợp quốc.",
+      "Duy trì và mở rộng Hội Quốc liên."
+    ],
+    "text": "Câu 2. Nhằm duy trì hoà bình và an ninh thế giới sau CT, Hội nghị I-an-ta (2-1945) có quyết định quan trọng nào?",
+    "key": "C",
+    "why": "Thành lập tổ chức Liên hợp quốc."
+  },
+  {
+    "id": 3,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "Tiêu diệt tận gốc phát xít Nhật.",
+      "Xét xử tội phạm chiến tranh thế giới.",
+      "Kết thúc chiến tranh Triều Tiên.",
+      "Hiến chương Liên hợp quốc."
+    ],
+    "text": "Câu 3. Từ cuối tháng 4 đến cuối tháng 6-1945, 50 nước họp tại Xan Phran-xi-xcô (Mỹ) thông qua nội dung nào sau đây?",
+    "key": "D",
+    "why": "Hiến chương Liên hợp quốc."
+  },
+  {
+    "id": 4,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "được bổ sung, hoàn chỉnh.",
+      "chính thức được công bố.",
+      "chính thức có hiệu lực.",
+      "được chính thức thông qua."
+    ],
+    "text": "Câu 4. Ngày 24-10-1945, sau khi Quốc hội các nước thành viên phê chuẩn, bản Hiến chương của Liên hợp quốc",
+    "key": "C",
+    "why": "chính thức có hiệu lực."
+  },
+  {
+    "id": 5,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "Liên Xô.",
+      "Thái Lan.",
+      "Lào.",
+      "Nhật Bản."
+    ],
+    "text": "Câu 5. Quốc gia có vai trò quan trọng trong quá trình hình thành Liên hợp quốc là",
+    "key": "A",
+    "why": "Liên Xô."
+  },
+  {
+    "id": 6,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "Chống chiến tranh.",
+      "Quyền tự do ngôn luận.",
+      "Chống bạo lực gia đình.",
+      "Chất lượng giáo dục."
+    ],
+    "text": "Câu 6. Đâu là một trong những nội dung của mục tiêu, hành động mang tính toàn cầu đến nay của Liên hợp quốc?",
+    "key": "D",
+    "why": "Chất lượng giáo dục."
+  },
+  {
+    "id": 7,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "Mỹ.",
+      "Thái Lan.",
+      "Lào.",
+      "Nhật Bản."
+    ],
+    "text": "Câu 7. Quốc gia có vai trò quan trọng trong quá trình hình thành Liên hợp quốc là",
+    "key": "A",
+    "why": "Mỹ."
+  },
+  {
+    "id": 8,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "Liên Xô, Trung Quốc, Đức.",
+      "Liên Xô, Mỹ, Anh.",
+      "Liên Xô, Mỹ, Đức.",
+      "Mỹ, Anh, Pháp."
+    ],
+    "text": "Câu 8. Quá trình hình thành Liên hợp quốc gắn liền với vai trò quan trọng của các quốc gia nào?",
+    "key": "B",
+    "why": "Liên Xô, Mỹ, Anh."
+  },
+  {
+    "id": 9,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "Tuyên bố Liên hợp quốc.",
+      "Hiệp ước Maxtrich.",
+      "Hiệp ước Rôma.",
+      "Hiệp định Muynich."
+    ],
+    "text": "Câu 9. Ngày 1/1/1942, tại Oa-sinh-tơn (Mỹ), đại diện của 26 nước đã ký văn kiện nào sau đây?",
+    "key": "A",
+    "why": "Tuyên bố Liên hợp quốc."
+  },
+  {
+    "id": 10,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "Hnghị Tam cường Ianta.",
+      "Hnghị Xan Phranxixcô.",
+      "Hnghị Bàn Môn Điếm.",
+      "Hnghị Vécxai - Oasinhtơn."
+    ],
+    "text": "Câu 10. Năm 1945, bản Hiến chương Liên hợp quốc được thông qua tại",
+    "key": "B",
+    "why": "Hnghị Xan Phranxixcô."
+  },
+  {
+    "id": 11,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "quyết tâm thành lập Liên hợp quốc.",
+      "nhanh chóng đánh bại phát xít Đức.",
+      "nguyên tắc phân chia nước Đức",
+      "thành lập quân đội giữ gìn hòa bình."
+    ],
+    "text": "Câu 11. Tại Hội nghị Tê-hê-ran (I-ran), nguyên thủ 3 nước Liên Xô, Mĩ, Anh khẳng định",
+    "key": "A",
+    "why": "quyết tâm thành lập Liên hợp quốc."
+  },
+  {
+    "id": 12,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "chiến tranh lạnh.",
+      "khủng hoảng kinh tế.",
+      "phân hóa giàu nghèo.",
+      "chiến tranh thế giới."
+    ],
+    "text": "Câu 12. Tổ chức LHQ được thành lập trong bối cảnh nhân dân thế giới ý thức sâu sắc về hậu quả tàn khốc của",
+    "key": "D",
+    "why": "chiến tranh thế giới."
+  },
+  {
+    "id": 13,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "Anh, Pháp, Mĩ.",
+      "Anh, Pháp, Liên Xô.",
+      "Anh, Pháp, Đức.",
+      "Anh, Mĩ, Liên Xô."
+    ],
+    "text": "Câu 13. Tại hội nghị I-an-ta (2 -1945), nguyên thủ của những quốc gia nào đã ra quyết định về việc thành lập LHQ?",
+    "key": "D",
+    "why": "Anh, Mĩ, Liên Xô."
+  },
+  {
+    "id": 14,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "Phân chia nước Đức thành bốn khu vực chiếm đóng của Đồng minh.",
+      "Phân công quân đội Đồng minh giải giáp quân Nhật ở Đông Dương.",
+      "Thành lập tổ chức Liên hợp quốc để duy trì hòa bình, an ninh thế giới.",
+      "Phân chia phạm vi ảnh hưởng ở châu Phi, châu Úc giữa các nước Đồng minh."
+    ],
+    "text": "Câu 14. Nội dung nào sau đây là một trong những quyết định quan trọng của Hội nghị I–an–ta (2/1945)?",
+    "key": "C",
+    "why": "Thành lập tổ chức Liên hợp quốc để duy trì hòa bình, an ninh thế giới."
+  },
+  {
+    "id": 15,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "Hội Quốc Liên.",
+      "Liên hợp quốc.",
+      "Liên minh châu Âu.",
+      "Ngân hàng thế giới."
+    ],
+    "text": "Câu 15. Các nước Đminh đã tlập tổ chức nào để phù hợp với khát vọng được sống trong hòa bình của ndân thế giới?",
+    "key": "B",
+    "why": "Liên hợp quốc."
+  },
+  {
+    "id": 16,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "Phân chia lại thuộc địa của các nước.",
+      "Tổ chức lại thế giới sau chiến tranh.",
+      "Thiết lập trật tự thế giới mới hai cực.",
+      "Phục hồi và phát triển kinh tế thế giới."
+    ],
+    "text": "Câu 16. Đầu năm 1945, đâu là vấn đề cấp bách đặt ra cho các nước Đồng minh chống phát xít?",
+    "key": "B",
+    "why": "Tổ chức lại thế giới sau chiến tranh."
+  },
+  {
+    "id": 17,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "Đẩy mạnh xu thế khu vực hóa và toàn cầu hóa ktế.",
+      "Thành lập tổ chức Hội Quốc liên để ngăn chặn CT.",
+      "Tiêu diệt hoàn toàn chủ nghĩa pxít và tổ chức lại TG.",
+      "Thủ tiêu tất cả hình thức của chế độ phân biệt chủng tộc."
+    ],
+    "text": "Câu 17. Yêu cầu bức thiết nào được đặt ra cho các nước Đồng minh khi cuộc CTTGII bước vào giai đoạn cuối?",
+    "key": "C",
+    "why": "Tiêu diệt hoàn toàn chủ nghĩa pxít và tổ chức lại TG."
+  },
+  {
+    "id": 18,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "giúp đỡ các nước Đông Âu xây dựng cơ sở vật chất của chủ nghĩa xã hội.",
+      "liên minh giữa Liên Xô và Mĩ để thiết lập trật tự thế giới mới sau chiến tranh.",
+      "thành lập một ủy ban giúp đỡ các nước phát xít khắc phục hậu quả chiến tranh.",
+      "thành lập một tổ chức quốc tế nhằm duy trì hòa bình và trật tự thế giới mới."
+    ],
+    "text": "Câu 18. Trong giai đoạn cuối của Chiến tranh thế giới thứ hai, một trong những vấn đề cấp bách đặt ra là",
+    "key": "D",
+    "why": "thành lập một tổ chức quốc tế nhằm duy trì hòa bình và trật tự thế giới mới."
+  },
+  {
+    "id": 19,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "bước vào gđoạn quyết liệt.",
+      "bước vào gđoạn kết thúc.",
+      "bắt đầu lan ra kvực c/Á.",
+      "bắt dầu lan ra kvực c/Phi."
+    ],
+    "text": "Câu 19. Bản Hiến chương Liên hợp quốc đã được thông qua khi cuộc chiến tranh thế giới thứ hai",
+    "key": "B",
+    "why": "bước vào gđoạn kết thúc."
+  },
+  {
+    "id": 20,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "Bảo vệ hòa bình, an ninh toàn thế giới.",
+      "Chống biến đổi khí hậu trên toàn cầu.",
+      "Nâng cao đời sống tinh thần con người.",
+      "Thúc đẩy khoa học công nghệ phát triển."
+    ],
+    "text": "Câu 20. Tổ chức Liên hợp quốc được thành lập năm 1945 nhằm đáp ứng nhu cầu nào sau đây của toàn thể nhân loại?",
+    "key": "A",
+    "why": "Bảo vệ hòa bình, an ninh toàn thế giới."
+  },
+  {
+    "id": 21,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "Phù hợp với khát vọng hòa bình chung của nhân dân thế giới.",
+      "Quá trình hình thành trải qua nhiều hội nghị quốc tế khác nhau.",
+      "Các cường quốc Đồng minh giữ vai trò chủ đạo trong việc thành lập.",
+      "Quá trình thành lập lâu dài và chịu ảnh hưởng của chiến tranh lạnh."
+    ],
+    "text": "Câu 21. Nhận xét nào sau đây phản ánh không đúng về sự thành lập tổ chức Liên hợp quốc?",
+    "key": "D",
+    "why": "Quá trình thành lập lâu dài và chịu ảnh hưởng của chiến tranh lạnh."
+  },
+  {
+    "id": 22,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "Là kết quả cũng những thỏa thuận giữa Liên Xô và Anh.",
+      "Phù hợp với khát vọng hòa bình chung của nhân dân thế giới.",
+      "Các nước phát xít giữ vai trò chủ đạo trong việc thành lập.",
+      "Quá trình thành lập lâu dài và chịu ảnh hưởng của Chiến tranh lạnh."
+    ],
+    "text": "Câu 22. Nhận xét nào sau đây phản ánh đúng về sự thành lập tổ chức Liên hợp quốc?",
+    "key": "B",
+    "why": "Phù hợp với khát vọng hòa bình chung của nhân dân thế giới."
+  },
+  {
+    "id": 23,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "duy trì hòa bình an ninh quốc tế.",
+      "thúc đẩy quan hệ hữu nghị giữa các dân tộc.",
+      "giải quyết các vấn đề về an ninh kinh tế xã hội.",
+      "đảm bảo quyền con người, không phân biệt chủng tộc."
+    ],
+    "text": "Câu 23. Mục tiêu nào sau đây của Liên hợp quốc là cơ sở cho các mục tiêu khác",
+    "key": "A",
+    "why": "duy trì hòa bình an ninh quốc tế."
+  },
+  {
+    "id": 24,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "Cân bằng quyền lực các nước.",
+      "Xoá bỏ chế độ thực dân kiểu cũ.",
+      "Duy trì hòa bình, an ninh thế giới.",
+      "Thực hiện quyền tự do hàng hải."
+    ],
+    "text": "Câu 24. Đâu là một trong những mục tiêu của tổ chức Liên hợp quốc?",
+    "key": "C",
+    "why": "Duy trì hòa bình, an ninh thế giới."
+  },
+  {
+    "id": 25,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 0,
+    "items": [
+      "Hiến chương.",
+      "Hiến pháp.",
+      "Hiệp định.",
+      "Tuyên ngôn."
+    ],
+    "text": "Câu 25. Mục tiêu và nguyên tắc hoạt động của Liên hợp quốc được quy định bởi văn kiện quan trọng nào?",
+    "key": "A",
+    "why": "Hiến chương."
+  },
+  {
+    "id": 26,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 0,
+    "items": [
+      "Thông điệp Tổng thống Tơ-ru-man (3-1947).",
+      "Sự ra đời của kế hoạch Mác-san (6-1947).",
+      "Hội đồng tương trợ kinh tế ra đời (1-1949).",
+      "Thành lập Tổ chức quân sự NATO (4-1949)."
+    ],
+    "text": "Câu 1. Sự kiện nào được xem là khởi đầu cho chính sách chống Liên Xô của Mỹ, gây nên cuộc chiến tranh lạnh?",
+    "key": "A",
+    "why": "Thông điệp Tổng thống Tơ-ru-man (3-1947)."
+  },
+  {
+    "id": 27,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 0,
+    "items": [
+      "Vừa mới kết thúc.",
+      "Bùng nổ và lan rộng.",
+      "Giai đoạn sắp kết thúc.",
+      "Đang diễn ra ác liệt."
+    ],
+    "text": "Câu 2. Hội nghị I-an-ta (tháng 2-1945) diễn ra trong giai đoạn nào của Chiến tranh thế giới thứ hai?",
+    "key": "C",
+    "why": "Giai đoạn sắp kết thúc."
+  },
+  {
+    "id": 28,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 0,
+    "items": [
+      "Thành lập tổ chức quốc tế là Liên hợp quốc.",
+      "Thống nhất tiêu diệt tận gốc chủ nghĩa phát xít.",
+      "Hình thành trật tự thế giới mới sau chiến tranh.",
+      "Phân chia phạm vi ảnh hưởng của Liên Xô, Mỹ."
+    ],
+    "text": "Câu 3. Quyết định nào sau đây không phải là của Hội nghị I-an-ta (tháng 2-1945)?",
+    "key": "C",
+    "why": "Hình thành trật tự thế giới mới sau chiến tranh."
+  },
+  {
+    "id": 29,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 0,
+    "items": [
+      "chấm dứt tình trạng nội chiến ở Trung Quốc, Áo và Phần Lan.",
+      "thủ tiêu chủ nghĩa thực dân và chủ nghĩa phân biệt chủng tộc.",
+      "xây dựng nước Đức trở thành quốc gia thống nhất và dân chủ.",
+      "tiêu diệt tận gốc phát xít Đức và chủ nghĩa quân phiệt Nhật Bản."
+    ],
+    "text": "Câu 4. Mục tiêu chung được các cường quốc thỏa thuận trong Hội nghị I-an-ta là",
+    "key": "D",
+    "why": "tiêu diệt tận gốc phát xít Đức và chủ nghĩa quân phiệt Nhật Bản."
+  },
+  {
+    "id": 30,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 0,
+    "items": [
+      "Anh, Pháp, Mỹ sẽ tham gia CT chống Nhật ở châu Âu.",
+      "Anh,Liên Xô sẽ tiêu diệt lực lượng quân Nhật tại TQuốc.",
+      "Liên Xô sẽ tham gia chiến tranh chống Nhật ở châu Á.",
+      "Liên Xô không tham gia chiến tranh chống Nhật ở châu Á."
+    ],
+    "text": "Câu 5. Để tiêu diệt quân phiệt Nhật Bản và nhanh chóng kết thúc CT, Hội nghị I-an-ta (tháng 2-1945) đã quyết định",
+    "key": "C",
+    "why": "Liên Xô sẽ tham gia chiến tranh chống Nhật ở châu Á."
+  },
+  {
+    "id": 31,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 0,
+    "items": [
+      "Tây Âu.",
+      "Đông Âu.",
+      "Nhật Bản.",
+      "Triều Tiên."
+    ],
+    "text": "Câu 6. Một trong những khu vực được Hội nghị I-an-ta (2-1945) quy định thuộc phạm vi ảnh hưởng của Liên Xô là",
+    "key": "B",
+    "why": "Đông Âu."
+  },
+  {
+    "id": 32,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 0,
+    "items": [
+      "Tây Âu.",
+      "Đông Âu.",
+      "Mông Cổ",
+      "Trung Đông."
+    ],
+    "text": "Câu 7. Một trong những khu vực được Hội nghị I-an-ta (tháng 2 – 1945) quy định thuộc phạm vi ảnh hưởng của Mỹ là",
+    "key": "A",
+    "why": "Tây Âu."
+  },
+  {
+    "id": 33,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 0,
+    "items": [
+      "Vĩ tuyến 38.",
+      "Sông Áp Lục.",
+      "Vĩ tuyến 17",
+      "Cảng Icheon."
+    ],
+    "text": "Câu 8. Đâu là ranh giới phân chia phạm vi chiếm đóng Triều Tiên của Mỹ và LXô được Hội nghị I-an-ta (tháng 2 – 1945) quy định?",
+    "key": "A",
+    "why": "Vĩ tuyến 38."
+  },
+  {
+    "id": 34,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 0,
+    "items": [
+      "đơn cực.",
+      "I-an-ta.",
+      "Vec-xai.",
+      "đa cực."
+    ],
+    "text": "Câu 9. Trật tự thế giới mới được hình thành sau Chiến tranh thế giới thứ hai(1939-1945) là",
+    "key": "B",
+    "why": "I-an-ta."
+  },
+  {
+    "id": 35,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 0,
+    "items": [
+      "Anh.",
+      "Pháp.",
+      "Mỹ.",
+      "Đức."
+    ],
+    "text": "Câu 10. Quốc gia đứng đầu khối tư bản chủ nghĩa sau Chiến tranh thế giới thứ hai (1939-1945) là",
+    "key": "C",
+    "why": "Mỹ."
+  },
+  {
+    "id": 36,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 0,
+    "items": [
+      "Trung Quốc.",
+      "Việt Nam.",
+      "Triều Tiên.",
+      "Liên Xô."
+    ],
+    "text": "Câu 11. Quốc gia đứng đầu khối xã hội chủ nghĩa sau Chiến tranh thế giới hai (1939-1945) là",
+    "key": "D",
+    "why": "Liên Xô."
+  },
+  {
+    "id": 37,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 0,
+    "items": [
+      "Liên Xô, Mỹ, Pháp.",
+      "Liên Xô, Mỹ, Anh.",
+      "Trung Quốc, Mỹ, Anh.",
+      "Liên Xô, Anh, Pháp."
+    ],
+    "text": "Câu 12. Những quốc gia nào sau đây tham dự Hội nghị I-an-ta (tháng 2 – 1945)",
+    "key": "B",
+    "why": "Liên Xô, Mỹ, Anh."
+  },
+  {
+    "id": 38,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 0,
+    "items": [
+      "nửa sau những năm 80.",
+      "nửa sau những năm 90.",
+      "nửa đầu những năm 90.",
+      "nửa đầu những năm 80."
+    ],
+    "text": "Câu 13. Liên Xô và Mỹ đẩy mạnh đối thoại hợp tác từ",
+    "key": "A",
+    "why": "nửa sau những năm 80."
+  },
+  {
+    "id": 39,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 0,
+    "items": [
+      "Tuyên bố chung về vũ khí chiến lược.",
+      "Ký nhiều hiệp định thương mại tự do.",
+      "Tuyên bố chấm dứt Chiến tranh lạnh.",
+      "Cam kết hòa bình giữa Mỹ và Liên Xô."
+    ],
+    "text": "Câu 14. Năm 1989, tại đảo Man-ta Mỹ và Liên Xô đã có hành động nào sau đây?",
+    "key": "C",
+    "why": "Tuyên bố chấm dứt Chiến tranh lạnh."
+  },
+  {
+    "id": 40,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 0,
+    "items": [
+      "Ảnh hưởng của Mĩ và Liên Xô bị thu hẹp ở nhiều nơi.",
+      "Tác động lớn đến thế giới, đưa tới xu thế phát triển mới.",
+      "Quan hệ Xô-Mĩ chuyển từ đối đầu sang đối thoại.",
+      "So sánh lực lượng trên thế giới tạm thời có lợi cho Tư bản."
+    ],
+    "text": "Câu 15. Trật tự thế giới hai cực I-an-ta sụp đổ năm 1991, tác động như thế nào đến quan hệ quốc tế?",
+    "key": "B",
+    "why": "Tác động lớn đến thế giới, đưa tới xu thế phát triển mới."
+  },
+  {
+    "id": 41,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 0,
+    "items": [
+      "Trật tự thế giới mới đang dần hình thành theo xu thế đa cực.",
+      "Phạm vi ảnh hưởng của Mĩ và Liên Xô bị thu hẹp ở nhiều nơi",
+      "Quan hệ Liên Xô và Mĩ chuyển từ đối đầu sang đối thoại.",
+      "So sánh lực lượng trên thế giới tạm thời có lợi cho Tư bản."
+    ],
+    "text": "Câu 16. Trật tự thế giới hai cực I-an-ta sụp đổ năm 1991, tác động như thế nào đến quan hệ quốc tế?",
+    "key": "A",
+    "why": "Trật tự thế giới mới đang dần hình thành theo xu thế đa cực."
+  },
+  {
+    "id": 42,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 0,
+    "items": [
+      "Mở ra chiều hướng và điều kiện giải quyết hòa bình các cuộc tranh chấp xung đột.",
+      "Phạm vi ảnh hưởng của Mĩ và Liên Xô bị thu hẹp ở nhiều nơi trên thế giới.",
+      "Quan hệ Liên Xô và Mĩ chuyển từ đối đầu sang đối thoại.",
+      "So sánh lực lượng trên thế giới tạm thời có lợi cho Tư bản."
+    ],
+    "text": "Câu 17. Trật tự thế giới hai cực I-an-ta sụp đổ năm 1991, tác động như thế nào đến quan hệ quốc tế?",
+    "key": "A",
+    "why": "Mở ra chiều hướng và điều kiện giải quyết hòa bình các cuộc tranh chấp xung đột."
+  },
+  {
+    "id": 43,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 0,
+    "items": [
+      "Tạo điều kiện cho các cường quốc mới nổi có vị trí vai trò lớn hơn trong quan hệ quốc tế.",
+      "Phạm vi ảnh hưởng của Mĩ và Liên Xô bị thu hẹp ở nhiều nơi trên thế giới.",
+      "Quan hệ Liên Xô và Mĩ chuyển từ đối đầu sang đối thoại.",
+      "So sánh lực lượng trên thế giới tạm thời có lợi cho Tư bản."
+    ],
+    "text": "Câu 18. Trật tự thế giới hai cực I-an-ta sụp đổ năm 1991, tác động như thế nào đến quan hệ quốc tế?",
+    "key": "A",
+    "why": "Tạo điều kiện cho các cường quốc mới nổi có vị trí vai trò lớn hơn trong quan hệ quốc tế."
+  },
+  {
+    "id": 44,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 0,
+    "items": [
+      "Tác động đến vấn đề dân tộc, bản sắc cộng đồng dân tộc, tôn giáo…đặc biệt châu Âu.",
+      "Phạm vi ảnh hưởng của Mĩ và Liên Xô bị thu hẹp ở nhiều nơi trên thế giới.",
+      "Quan hệ Liên Xô và Mĩ chuyển từ đối đầu sang đối thoại.",
+      "So sánh lực lượng trên thế giới tạm thời có lợi cho tư bản."
+    ],
+    "text": "Câu 19. Trật tự thế giới hai cực I-an-ta sụp đổ năm 1991, tác động như thế nào đến quan hệ quốc tế?",
+    "key": "A",
+    "why": "Tác động đến vấn đề dân tộc, bản sắc cộng đồng dân tộc, tôn giáo…đặc biệt châu Âu."
+  },
+  {
+    "id": 45,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 0,
+    "items": [
+      "Do sự lớn mạnh của Trung Quốc.",
+      "Sự vươn lên mạnh mẽ của Nhật Bản.",
+      "Sự phát triển mạnh mẽ của Tây Âu.",
+      "Sự vươn lên của các cường quốc."
+    ],
+    "text": "Câu 20. Vì sao khi Trật tự thế giới hai cực I-an-ta sụp đổ năm 1991, giới cầm quyền Mĩ ra sức thiết lập trật tự thế giới “một cực” nhưng không thực hiện được?",
+    "key": "D",
+    "why": "Sự vươn lên của các cường quốc."
+  },
+  {
+    "id": 46,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "Các quốc gia đều tập trung lấy phát triển quân sự làm trọng điểm.",
+      "Trật tự thế giới đơn cực được xác lập trong quan hệ quốc tế.",
+      "Mỹ nắm vai trò là siêu cường duy nhất chi phối quan hệ quốc tế",
+      "Các nước điều chỉnh quan hệ theo hướng hòa hoãn, đối thoại, hợp tác"
+    ],
+    "text": "Câu 1. Nội dung nào sau đây phản ánh đúng xu thế phát triển của thế giới từ sau khi Chiến tranh lạnh chấm dứt?",
+    "key": "D",
+    "why": "Các nước điều chỉnh quan hệ theo hướng hòa hoãn, đối thoại, hợp tác"
+  },
+  {
+    "id": 47,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "chiến tranh thế giới thứ hai kết thúc.",
+      "Chiến tranh lạnh chấm dứt.",
+      "xu thế hòa hoãn Đông – Tây xuất hiện.",
+      "Mỹ phát động chiến tranh lạnh."
+    ],
+    "text": "Câu 2. Trật tự thế giới đa cực được hình thành sau khi",
+    "key": "B",
+    "why": "Chiến tranh lạnh chấm dứt."
+  },
+  {
+    "id": 48,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "triệt tiêu cạnh tranh trong phát triển kinh tế.",
+      "xây dựng nền kinh tế vững mạnh.",
+      "xóa bỏ hoàn toàn hệ thống thuộc địa.",
+      "khôi phục lại trật tự thế giới hai cực."
+    ],
+    "text": "Câu 3. Sau Chiến tranh lạnh, một trong những mục tiêu của các quốc gia là",
+    "key": "B",
+    "why": "xây dựng nền kinh tế vững mạnh."
+  },
+  {
+    "id": 49,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "đối thoại, hợp tác trong quan hệ quốc tế.",
+      "hình thành trật tự thế giới mới đơn cực.",
+      "ráo riết chuẩn bị chiến tranh toàn cầu.",
+      "hạn chế tình trạng cạnh tranh giữa các nước."
+    ],
+    "text": "Câu 4. Sau khi chiến tranh lạnh chấm dứt, một trong những xu thế phát triển chính của thế giới là",
+    "key": "A",
+    "why": "đối thoại, hợp tác trong quan hệ quốc tế."
+  },
+  {
+    "id": 50,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "hai cực Ianta.",
+      "Vecxai-Oasinhtơn.",
+      "đơn cực.",
+      "đa cực."
+    ],
+    "text": "Câu 5 . “Một trật tự thế giới mới có sự tham gia của các quốc gia, các trung tâm khác nhau, trong đó không có một quốc gia nào có quyền lực áp đảo ác quốc gia khác, chi phối sự phát triển của thế giới” là khái niệm về trật tự thế giới",
+    "key": "D",
+    "why": "đa cực."
+  },
+  {
+    "id": 51,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "xu thế đa cực.",
+      "xu thế đơn cực.",
+      "xu thế hòa hoãn.",
+      "xu thế hòa giải."
+    ],
+    "text": "Câu 6. Một trong những xu thế phát triển chính của thế giới sau Chiến tranh lạnh là",
+    "key": "A",
+    "why": "xu thế đa cực."
+  },
+  {
+    "id": 52,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "sự hình thành trật tự thế giới đa cực.",
+      "xu thế đơn cực vươn lên mạnh mẽ.",
+      "các trung tâm quyền lực đối đầu gay gắt.",
+      "Nga, Mỹ chi phối mọi quan hệ quốc tế."
+    ],
+    "text": "Câu 7. Một trong những xu thế phát triển chính của thế giới sau Chiến tranh lạnh là",
+    "key": "A",
+    "why": "sự hình thành trật tự thế giới đa cực."
+  },
+  {
+    "id": 53,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "trật tự thế giới “đơn cực” đang dần được hình thành.",
+      "trật tự thế giới “đa cực” đang dần được hình thành.",
+      "cuộc cách mạng khoa học kĩ thuật phát triển nhanh chóng.",
+      "hệ thống đế quốc chủ nghĩa có những chuyển biến quan trọng."
+    ],
+    "text": "Câu 8 . Một trong những xu thế phát triển chính của thế giới sau khi Chiến tranh lạnh chấm dứt là",
+    "key": "B",
+    "why": "trật tự thế giới “đa cực” đang dần được hình thành."
+  },
+  {
+    "id": 54,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "Sự gia tăng sức mạnh, tầm ảnh hưởng và vị thế kinh tế, chính trị...của các nước lớn.",
+      "Các nước tăng cường chạy đua về kinh tế và quân sự, hình thành các liên minh lớn.",
+      "Sự vươn lên mạnh mẽ của Trung Quốc, đe doạ đến vị trí số một của Mỹ.",
+      "Các nước trong khối NATO liên kết với nhau tạo ra sức mạnh quân sự vượt trội."
+    ],
+    "text": "Câu 9. Nội dung nào sau đây là biểu hiện của xu thế đa cực?",
+    "key": "A",
+    "why": "Sự lớn mạnh của nhiều trung tâm và sự vươn lên của Trung Quốc đều thể hiện xu thế đa cực.",
+    "also": [
+      "C"
+    ]
+  },
+  {
+    "id": 55,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "Sự vươn lên mạnh mẽ của Trung Quốc, đe doạ đến vị trí số một của Mỹ.",
+      "Các nước tăng cường chạy đua về kinh tế và quân sự, hình thành các liên minh lớn.",
+      "Mĩ suy giảm sức mạnh tương đối trong tương quan so sánh với các cường quốc khác.",
+      "Các nước trong khối NATO liên kết với nhau tạo ra sức mạnh quân sự vượt trội."
+    ],
+    "text": "Câu 10. Nội dung nào sau đây là biểu hiện của xu thế đa cực?",
+    "key": "C",
+    "why": "Sự vươn lên của Trung Quốc làm thay đổi tương quan sức mạnh giữa Mỹ và các cường quốc.",
+    "also": [
+      "A"
+    ]
+  },
+  {
+    "id": 56,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "sự ra đời các công ty xuyên quốc gia.",
+      "cuộc cách mạng khoa học - công nghệ.",
+      "quá trình thống nhất thị trường thế giới.",
+      "sự phụ thuộc giữa các quốc gia trên thế giới."
+    ],
+    "text": "Câu 11. Xu thế toàn cầu hóa là hệ quả của",
+    "key": "B",
+    "why": "cuộc cách mạng khoa học - công nghệ."
+  },
+  {
+    "id": 57,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "trạng thái địa - văn hoá toàn cầu với nhiều trung tâm quyền lực chi phối.",
+      "một trật tự mới với vai trò vượt trội của Mỹ, chi phối các nước khác.",
+      "một trật tự thế giới mà các nước vừa và nhỏ có vai trò quyết định.",
+      "một trật tự thế giới có sự tham gia của các quốc gia, các trung tâm khác nhau."
+    ],
+    "text": "Câu 12. Xu thế “đa cực” được hiểu là",
+    "key": "D",
+    "why": "một trật tự thế giới có sự tham gia của các quốc gia, các trung tâm khác nhau."
+  },
+  {
+    "id": 58,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "hợp tác chính trị - văn hóa là xu thế chủ đạo.",
+      "hai siêu cường Xô - Mĩ đối thoại, hợp tác.",
+      "hòa bình, hợp tác trở thành xu thế chủ đạo.",
+      "hai siêu cường Xô - Mĩ đối đầu gay gắt."
+    ],
+    "text": "Câu 13. Đặc điểm nổi bật trong quan hệ quốc tế sau khi chiến tranh lạnh chấm dứt là",
+    "key": "C",
+    "why": "hòa bình, hợp tác trở thành xu thế chủ đạo."
+  },
+  {
+    "id": 59,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "Giảm dần sự cạnh tranh về kinh tế.",
+      "Thiết lập quan hệ đối tác chiến lược.",
+      "Hòa hoãn, đối thoại, cùng phát triển.",
+      "Giảm dần cuộc chạy đua vũ trang."
+    ],
+    "text": "Câu 14. Nội dung nào phản ánh đúng sự điều chỉnh quan hệ giữa các nước có chế độ chính trị khác nhau sau khi Chiến tranh lạnh chấm dứt?",
+    "key": "C",
+    "why": "Hòa hoãn, đối thoại, cùng phát triển."
+  },
+  {
+    "id": 60,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "Xu thế đối thoại.",
+      "Xu thế hòa hoãn.",
+      "Xu thế đa cực.",
+      "Xu thế toàn cầu hóa."
+    ],
+    "text": "Câu 15. Sự phát triển nhanh chóng của nền thương mại thế giới với vai trò ngày càng lớn của các công ty xuyên quốc gia là biểu hiện của xu thế nào sau khi chiến tranh lạnh chấm dứt?",
+    "key": "D",
+    "why": "Xu thế toàn cầu hóa."
+  },
+  {
+    "id": 61,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "Các nước giải quyết bất đồng và mâu thuẫn bằng thương lượng hòa bình.",
+      "Các nước xây dựng quan hệ hợp tác lâu dài trên cơ sở hai bên cùng có lợi.",
+      "Các nước liên minh với nhau hình thành các tổ chức quân sự lớn ở các châu lục.",
+      "Các nước điều chỉnh quan hệ theo hướng hòa hoãn, đối thoại đa phương hóa."
+    ],
+    "text": "Câu 16. Nội dung nào không phản ánh đúng xu thế đối thoại, hợp tác trong quan hệ quốc tế sau khi CT lạnh chấm dứt?",
+    "key": "C",
+    "why": "Các nước liên minh với nhau hình thành các tổ chức quân sự lớn ở các châu lục."
+  },
+  {
+    "id": 62,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "Xu thế đa cực.",
+      "Xu thế lấy phát triển kinh tế là trọng tâm.",
+      "Xu thế toàn cầu hóa.",
+      "Xu thế đối thoại, hợp tác trong quan hệ quốc tế."
+    ],
+    "text": "Câu 17. “Các nước điều chỉnh quan hệ với nhau theo hướng hòa hoãn, đối thoại đa dạng hóa, đa phương hóa, XD quan hệ hợp tác chiến lược ổn định và lâu dài” là một trong những nội dung của xu thế nào sau khi Chiến tranh lạnh kết thúc?",
+    "key": "D",
+    "why": "Xu thế đối thoại, hợp tác trong quan hệ quốc tế."
+  },
+  {
+    "id": 63,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "muốn có điều kiện thuận lợi để vươn lên xác lập vị thế quốc tế.",
+      "các tổ chức chính trị tăng cường can thiệp vào quan hệ quốc tế.",
+      "tác động tích cực của các tập đoàn tư bản đối với nền chính trị.",
+      "hoạt động hiệu quả của các tổ chức liên kết thương mại quốc tế."
+    ],
+    "text": "Câu 18. Trong giai đoạn sau Chiến tranh lạnh, các cường quốc điều chỉnh quan hệ theo xu hướng đối thoại, thỏa hiệp, tránh xung đột trực tiếp chủ yếu là do",
+    "key": "A",
+    "why": "muốn có điều kiện thuận lợi để vươn lên xác lập vị thế quốc tế."
+  },
+  {
+    "id": 64,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "sự phát triển nhanh chóng của quan hệ thương mại giữa các quốc gia trên thế giới.",
+      "sự sáp nhập và hợp nhất các công ty thành những tập đoàn lớn trên toàn cầu.",
+      "sự tăng lên mạnh mẽ những mối liên hệ, tác động, phụ thuộc lẫn nhau giữa các nước.",
+      "sự ra đời của các tổ chức liên kết kinh tế, thương mại, tài chính quốc tế và khu vực"
+    ],
+    "text": "Câu 19. Xét về bản chất, toàn cầu hóa là",
+    "key": "C",
+    "why": "sự tăng lên mạnh mẽ những mối liên hệ, tác động, phụ thuộc lẫn nhau giữa các nước."
+  },
+  {
+    "id": 65,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "Trật tự thế giới đơn cực được xác lập trong quan hệ quốc tế.",
+      "Các quốc gia đều tập trung lấy phát triển kinh tế làm trọng điểm.",
+      "Hòa bình, hợp tác và phát triển là xu thế chủ đạo của thế giới.",
+      "Xu thế toàn cầu hóa diễn ra ngày càng mạnh mẽ trên nhiều lĩnh vực."
+    ],
+    "text": "Câu 20 . Nội dung nào sau đây không phản ánh đúng xu thế phát triển của thế giới sau khi Chiến tranh lạnh chấm dứt?",
+    "key": "A",
+    "why": "Trật tự thế giới đơn cực được xác lập trong quan hệ quốc tế."
+  },
+  {
+    "id": 66,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "Nhật Bản.",
+      "Ấn Độ.",
+      "Inđônêxia.",
+      "Mianma."
+    ],
+    "text": "Câu 21. Trong xu thế đa cực, quốc gia nào vẫn tiếp tục khẳng định tiềm lực kinh tế và vị thế của mình?",
+    "key": "A",
+    "why": "Nhật Bản."
+  },
+  {
+    "id": 67,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "Ấn Độ.",
+      "Mỹ.",
+      "Inđônêxia.",
+      "Mianma."
+    ],
+    "text": "Câu 22. Trong xu thế đa cực, quốc gia nào vẫn giữ vị trí số 1 thế giới về kinh tế, nhưng đang ngày càng bị giảm dần trước sự nổi lên của các trung tâm khác?",
+    "key": "B",
+    "why": "Mỹ."
+  },
+  {
+    "id": 68,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "Trung Quốc và Nhật Bản.",
+      "Mỹ và Trung Quốc.",
+      "Liên bang Nga và Ấn Độ.",
+      "Liên minh châu Âu (EU)."
+    ],
+    "text": "Câu 23. Trong xu thế đa cực, hai quốc gia có tầm ảnh hưởng lớn là",
+    "key": "B",
+    "why": "Mỹ và Trung Quốc."
+  },
+  {
+    "id": 69,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "chi phối các hoạt động kinh tế thế giới.",
+      "tăng cường hợp tác kinh tế, văn hoá, xã hội.",
+      "thúc đẩy sự phát triển kinh tế thế giới.",
+      "thúc đẩy hoà bình và ổn định khu vực."
+    ],
+    "text": "Câu 24. Năm 1999, nhóm 20 nền kinh tế lớn nhất thế giới (G20) được thành lập, trở thành trung tâm điều phối các nỗ lực quốc tế nhằm mục đích",
+    "key": "C",
+    "why": "thúc đẩy sự phát triển kinh tế thế giới."
+  },
+  {
+    "id": 70,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 0,
+    "items": [
+      "Đa dân tộc, ngôn ngữ.",
+      "Dân số trẻ và đông đảo.",
+      "Nền tài chính vững chắc.",
+      "Nền văn hóa truyền thống."
+    ],
+    "text": "Câu 25. Nội dung nào sau đây là nhân tố chủ yếu để tạo nên sức mạnh tổng hợp của mỗi quốc gia hiện nay?",
+    "key": "C",
+    "why": "Nền tài chính vững chắc."
+  },
+  {
+    "id": 71,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "In-đô-nê-xi-a, Ma-lai-xi-a, Phi-lip-pin, Xin-ga-po, Thái Lan.",
+      "In-đô-nê-xi-a, Bru-nây, Phi-lip-pin, Xin-ga-po, Thái Lan.",
+      "In-đô-nê-xi-a, Lào, Phi-lip-pin, Xin-ga-po, Thái Lan.",
+      "In-đô-nê-xi-a, Cam-pu-chia, Phi-lip-pin, Xin-ga-po, Thái Lan."
+    ],
+    "text": "Câu 1. Năm nước sáng lập ASEAN là",
+    "key": "A",
+    "why": "In-đô-nê-xi-a, Ma-lai-xi-a, Phi-lip-pin, Xin-ga-po, Thái Lan."
+  },
+  {
+    "id": 72,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "Xin-ga-po.",
+      "Ma-lai-xi-a.",
+      "In-đô-nê-xi-a.",
+      "Thái Lan."
+    ],
+    "text": "Câu 2. Tổ chức ASEAN được thành lập tại quốc gia nào sau đây?",
+    "key": "D",
+    "why": "Thái Lan."
+  },
+  {
+    "id": 73,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "tại Băng Cốc, ngày 8/8/1967.",
+      "tại Gia-các-ta, năm 6/8/1966.",
+      "tại Cua-la Lăm-pơ, tháng 11/1971.",
+      "tại Hà Nội, ngày 28/7/1965."
+    ],
+    "text": "Câu 3. Hiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập",
+    "key": "A",
+    "why": "tại Băng Cốc, ngày 8/8/1967."
+  },
+  {
+    "id": 74,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "Thái Lan.",
+      "Nhật Bản.",
+      "Ca-na-đa.",
+      "Đan Mạch."
+    ],
+    "text": "Câu 4. Một trong những nước tham gia sáng lập Hiệp hội các quốc gia Đông Nam Á(ASEAN) là",
+    "key": "A",
+    "why": "Thái Lan."
+  },
+  {
+    "id": 75,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "Bru-nây.",
+      "Lào.",
+      "Cam-pu-chia.",
+      "Mi-an-ma."
+    ],
+    "text": "Câu 5. Thành viên thứ 10 của ASEAN là",
+    "key": "C",
+    "why": "Cam-pu-chia."
+  },
+  {
+    "id": 76,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "Việt Nam, In-đô-nê-xi-a, Lào, Mi-an-ma, Cam-pu-chia.",
+      "Bru-nây, Việt Nam, Lào, Mi-an-ma, Cam-pu-chia.",
+      "Bru-nây, Phi-lip-pin, Việt Nam, Lào, Cam-pu-chia.",
+      "Phi-lip-pin, Việt Nam, Lào, Cam-pu-chia, Mi-an-ma."
+    ],
+    "text": "Câu 6. Năm nước gia nhập ASEAN từ năm 1984 đến năm 1999 là",
+    "key": "B",
+    "why": "Bru-nây, Việt Nam, Lào, Mi-an-ma, Cam-pu-chia."
+  },
+  {
+    "id": 77,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "Gia-các-ta.",
+      "Xin-ga-po.",
+      "Viêng Chăn.",
+      "Ma-ni-la."
+    ],
+    "text": "Câu 7. Ban Thư kí ASEAN có trụ sở tại",
+    "key": "A",
+    "why": "Gia-các-ta."
+  },
+  {
+    "id": 78,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "Việt Nam",
+      "Lào",
+      "Bru-nây",
+      "Mi-an-ma"
+    ],
+    "text": "Câu 8. Quốc gia nào sau đây trở thành thành viên thứ 6 của tổ chức ASEAN?",
+    "key": "C",
+    "why": "Bru-nây"
+  },
+  {
+    "id": 79,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "Việt Nam",
+      "Cam-pu-chia",
+      "Bru-nây",
+      "Mi-an-ma"
+    ],
+    "text": "Câu 9. Quốc gia nào sau đây trở thành thành viên thứ 7 của tổ chức ASEAN?",
+    "key": "A",
+    "why": "Việt Nam"
+  },
+  {
+    "id": 80,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "1968 - 1984.",
+      "1961 - 1976.",
+      "1967 - 1999.",
+      "1995 - 2003."
+    ],
+    "text": "Câu 10. ASEAN đã phát triển từ ASEAN 5 lên ASEAN 10 trong giai đoạn",
+    "key": "C",
+    "why": "1967 - 1999."
+  },
+  {
+    "id": 81,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "Hiệp hội các quốc gia Đông Nam Á (ASEAN).",
+      "Hiệp hội Đông Nam Á (ASA).",
+      "Tổ chức MAPHILINDO.",
+      "Cộng đồng kinh tế ASEAN (AEC)."
+    ],
+    "text": "Câu 11. Năm 1961, Ma-lai-xi-a, Thái Lan và Phi-líp-pin thỏa thuận thành lập",
+    "key": "B",
+    "why": "Hiệp hội Đông Nam Á (ASA)."
+  },
+  {
+    "id": 82,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "Tháng 8-1968, tại Gia-cac-ta (In-đô-nê-xi-a).",
+      "Tháng 8-1968, tại Ba-li (In-đô-nê-xi-a).",
+      "Tháng 8-1967, tại Băng Cốc (Thái Lan).",
+      "Tháng 10-1967, tại Xin-ga-po."
+    ],
+    "text": "Câu 12. Hiệp hội các quốc gia Đông Nam Á được thành lập vào thời gian nào và ở đâu",
+    "key": "C",
+    "why": "Tháng 8-1967, tại Băng Cốc (Thái Lan)."
+  },
+  {
+    "id": 83,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "In-đô-nê-xi-a, Lào, Cam-pu-chia.",
+      "Phi-líp-pin, Thái Lan, Việt Nam.",
+      "Đông-ti-mo, Ma-lai-xi-a, In-đô-nê-xi-a.",
+      "Ma-lai-xi-a, Phi-líp-pin, In-đô-nê-xi-a."
+    ],
+    "text": "Câu 13. Tổ chức MAPHILINDO (1963) gồm những nước nào?",
+    "key": "D",
+    "why": "Ma-lai-xi-a, Phi-líp-pin, In-đô-nê-xi-a."
+  },
+  {
+    "id": 84,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "Việt Nam.",
+      "Cam-pu-chia.",
+      "Bru-nây.",
+      "Mi-an-ma."
+    ],
+    "text": "Câu 14. Quốc gia nào sau đây sau khi tuyên bố độc lập đã được kết nạp ngay vào ASEAN chỉ sau 1 tuần?",
+    "key": "C",
+    "why": "Bru-nây."
+  },
+  {
+    "id": 85,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "Toàn cầu hóa.",
+      "Quốc tế hóa.",
+      "Liên kết khu vực.",
+      "lấy hợp tác làm chủ đạo."
+    ],
+    "text": "Câu 15. ASEAN được thành lập là biểu hiện rõ nét của xu thế nào sau đây?",
+    "key": "C",
+    "why": "Liên kết khu vực."
+  },
+  {
+    "id": 86,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "Đông Bắc Á.",
+      "Nam Á.",
+      "Tây Á.",
+      "Đông Nam Á."
+    ],
+    "text": "Câu 16. ASEAN là một liên minh hợp tác kinh tế- chính trị của các nước thuộc khu vực",
+    "key": "D",
+    "why": "Đông Nam Á."
+  },
+  {
+    "id": 87,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "Liên minh châu Âu (EU) đã phát triển mạnh.",
+      "tất cả các nước châu Á đã giành được độc lập.",
+      "xu hướng khu vực hóa trên thế giới phát triển.",
+      "cuộc chiến tranh lạnh đã chấm dứt hoàn toàn."
+    ],
+    "text": "Câu 17. ASEAN ra đời khi",
+    "key": "C",
+    "why": "xu hướng khu vực hóa trên thế giới phát triển."
+  },
+  {
+    "id": 88,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "Liên minh châu Âu (EU)",
+      "Liên minh châu Phi (AU).",
+      "LHQ (UN).",
+      "Cộng đồng kinh tế châu Âu (EEC)."
+    ],
+    "text": "Câu 18. Sự ra đời và thành công bước đầu của tổ chức khu vực nào đã cổ vũ các nước ĐNÁ liên kết hợp tác với nhau?",
+    "key": "D",
+    "why": "Cộng đồng kinh tế châu Âu (EEC)."
+  },
+  {
+    "id": 89,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "Sau khi giành độc lập dân tộc, các nước Đông Nam Á có nhu cầu hợp tác khu",
+      "xu thế khu vực hóa trên thế giới xuất hiện từ những năm 50, 60 của thế kỉ XX.",
+      "Nhiều nước Đông Nam Á muốn hạn chế ảnh hưởng của các quốc bên ngoài.",
+      "Xung đột giữa các nước trong khu vực Đông Nam Á ngày càng gia tăng."
+    ],
+    "text": "Câu 19. Nội dung nào không phải là bối cảnh, yêu cầu lịch sử dẫn đến sự hình thành lập của ASEAN?",
+    "key": "D",
+    "why": "Xung đột giữa các nước trong khu vực Đông Nam Á ngày càng gia tăng."
+  },
+  {
+    "id": 90,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "Quá trình giải phóng dân tộc ở Đông Nam Á.",
+      "Sự ra đời của tổ chức Hiệp ước Đông Nam Á (SEATO).",
+      "Các nước Đông Nam Á muốn hạn chế hợp tác với bên ngoài.",
+      "Xu thế liên kết khu vực trên thế giới đang phát triển."
+    ],
+    "text": "Câu 20. Yếu tố quốc tế nào sau đây tác động đến quá trình hình thành của tổ chức ASEAN?",
+    "key": "D",
+    "why": "Xu thế liên kết khu vực trên thế giới đang phát triển."
+  },
+  {
+    "id": 91,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "các nước trong khu vực ĐNÁ giành độc lập hoàn toàn.",
+      "cuộc chiến tranh xâm lược Việt Nam của Mĩ thất bại.",
+      "một số tổ chức khu vực đã ra đời ở Đông Nam Á",
+      "Liên Xô và Mĩ đã tuyên bố chấm dứt Ctranh lạnh."
+    ],
+    "text": "Câu 21. Hiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập năm 1967 sau khi",
+    "key": "C",
+    "why": "một số tổ chức khu vực đã ra đời ở Đông Nam Á"
+  },
+  {
+    "id": 92,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "Thúc đẩy việc nghiên cứu Đông Nam Á.",
+      "Thúc đẩy hợp tác quân sự, tạo ra một liên minh quân sự trong khu vực.",
+      "Thúc đấy hợp tác, giúp đỡ lẫn nhau về kinh tể, xã hội, văn hoá.",
+      "Thúc đẩy hoà bình, ổn định và hợp tác khu vực."
+    ],
+    "text": "Câu 22. Nội dung nào sau đây không phải là mục đích thành lập của ASEAN?",
+    "key": "B",
+    "why": "Thúc đẩy hợp tác quân sự, tạo ra một liên minh quân sự trong khu vực."
+  },
+  {
+    "id": 93,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "xóa bỏ áp bức bóc lột và nghèo nàn lạc hậu.",
+      "xây dựng khối liên minh chính trị và quân sự.",
+      "xây dựng khối liên minh kinh tế và quân sự.",
+      "tăng cường hợp tác phát triển kinh tế và văn hóa."
+    ],
+    "text": "Câu 23. Một trong những mục tiêu quan trọng của tổ chức ASEAN là",
+    "key": "D",
+    "why": "tăng cường hợp tác phát triển kinh tế và văn hóa."
+  },
+  {
+    "id": 94,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 0,
+    "items": [
+      "tôn trọng công lý và luật pháp quốc tế.",
+      "đề cao công tác nghiên cứu Đông Nam Á.",
+      "giúp đỡ lẫn nhau về mặt kinh tế, văn hóa.",
+      "ra sức mở rộng quan hệ với các cường quốc."
+    ],
+    "text": "Câu 24. Tổ chức ASEAN xác định mục tiêu thúc đẩy hòa bình và ổn định khu vực thông qua việc",
+    "key": "A",
+    "why": "tôn trọng công lý và luật pháp quốc tế."
+  },
+  {
+    "id": 95,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "Tuyên bố Băng Cốc (1967).",
+      "Tuyên bố Kua-la-lăm-pơ (2015).",
+      "Hội nghị cấp cao ASEAN (1997).",
+      "Hiến chương ASEAN (2007)."
+    ],
+    "text": "Câu 1. Ý tưởng thành lập cộng đồng ASEAN bắt đầu xuất hiện khi nào?",
+    "key": "A",
+    "why": "Tuyên bố Băng Cốc (1967)."
+  },
+  {
+    "id": 96,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "Đảm bảo hòa bình, ổn định lâu dài, thịnh vượng của khu vực.",
+      "Thúc đẩy hợp tác kinh tế giữa các nước.",
+      "Bảo vệ môi trường và phát triển bền vững.",
+      "Tăng cường vị thế và vai trò của ASEAN trên trường quốc tế."
+    ],
+    "text": "Câu 2. Mục tiêu chính của cộng đồng ASEAN là gì?",
+    "key": "A",
+    "why": "Đảm bảo hòa bình, ổn định lâu dài, thịnh vượng của khu vực."
+  },
+  {
+    "id": 97,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "xây dựng một tổ chức hợp tác sâu rộng trên 3 trụ cột: Kinh tế- chính trị, văn hóa, xã hội.",
+      "xây dựng một tổ chức hợp tác sâu rộng trên 3 trụ cột: Kinh tế, chính trị, văn hóa - lịch sử.",
+      "xây dựng một tổ chức hợp tác sâu rộng trên 3 trụ cột: Kinh tế, chính trị - an ninh, văn hóa - xã hội.",
+      "xây dựng một tổ chức hợp tác sâu rộng trên 3 trụ cột: Kinh tế- xã hội, văn hóa - thể dục thể thao."
+    ],
+    "text": "Câu 3. Mục tiêu xây dựng cộng đồng ASEAN là",
+    "key": "C",
+    "why": "xây dựng một tổ chức hợp tác sâu rộng trên 3 trụ cột: Kinh tế, chính trị - an ninh, văn hóa - xã hội."
+  },
+  {
+    "id": 98,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "Lần thứ 10.",
+      "Lần thứ 15.",
+      "Lần thứ 20.",
+      "Lần thứ 25."
+    ],
+    "text": "Câu 4. Kế hoạch xây dựng Cộng đồng ASEAN được thông qua tại Hội nghị Cấp cao ASEAN lần thứ mấy?",
+    "key": "A",
+    "why": "Lần thứ 10."
+  },
+  {
+    "id": 99,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "Cộng đồng Chính trị - an ninh, Cộng đồng Kinh tế, Cộng đồng Văn hóa - xã hội.",
+      "Cộng đồng Chính trị-an ninh, Cộng đồng Kinh tế, Cộng đồng Khoa học công nghệ.",
+      "Cộng đồng Kinh tế, Cộng đồng Văn hóa - xã hội, Cộng đồng Môi trường.",
+      "Cộng đồng Chính trị - an ninh, Cộng đồng Kinh tế, Cộng đồng Giáo dục - đào tạo."
+    ],
+    "text": "Câu 5. Ba trụ cột của Cộng đồng ASEAN là",
+    "key": "A",
+    "why": "Cộng đồng Chính trị - an ninh, Cộng đồng Kinh tế, Cộng đồng Văn hóa - xã hội."
+  },
+  {
+    "id": 100,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "Điều phối sự hợp tác an ninh, chính trị trong khu vực.",
+      "Tạo khối phòng thủ chung.",
+      "Thúc đẩy hòa bình, ổn định, hợp tác trong khu vực.",
+      "Mở rộng an ninh bên ngoài."
+    ],
+    "text": "Câu 6. Đâu không phải là nội dung của Cộng đồng Chính trị - An ninh ASEAN?",
+    "key": "B",
+    "why": "Tạo khối phòng thủ chung."
+  },
+  {
+    "id": 101,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "thành lập tổ chức Hiệp hội các quốc gia ĐNÁ.",
+      "thành lập Cộng đồng ASEAN.",
+      "xác lập quan hệ ngoại giao với EU.",
+      "kết nạp Đông Timor vào Hiệp hội các quốc gia Đông Nam Á."
+    ],
+    "text": "Câu 7. Năm 2015, các nhà lãnh đạo ASEAN có quyết định chính thức",
+    "key": "B",
+    "why": "thành lập Cộng đồng ASEAN."
+  },
+  {
+    "id": 102,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "quyết định của Hội nghị thượng đỉnh ASEAN.",
+      "sự hoạt động của Diễn đàn khu vực ASEAN.",
+      "Hiến chương của ASEAN.",
+      "Hội đồng điều phối ASEAN."
+    ],
+    "text": "Câu 8. Trong Cộng đồng ASEAN để giải quyết các vấn đề xung đột cần dựa vào",
+    "key": "C",
+    "why": "Hiến chương của ASEAN."
+  },
+  {
+    "id": 103,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "Năm 2003, ra kế hoạch tổ chức tập trận chung.",
+      "Xây dựng một khu vực hòa bình, ổn định, phát triển.",
+      "Giải quyết các tranh chấp bằng biện pháp hòa bình.",
+      "Tăng cường hợp tác quốc tế trong các vấn đề an sinh."
+    ],
+    "text": "Câu 9. Phương án nào thể hiện mục tiêu của Cộng đồng Chính trị - An ninh ASEAN?",
+    "key": "B",
+    "why": "Xây dựng một khu vực hòa bình, ổn định, phát triển."
+  },
+  {
+    "id": 104,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "kế hoạch của Cộng đồng ASEAN.",
+      "nguyên tắc thực hiện của Cộng đồng ASEAN.",
+      "mục tiêu đối ngoại giữa ASEAN với các đối tác.",
+      "cơ chế hoạt động của cộng đồng."
+    ],
+    "text": "Câu 10. “XD ASEAN thành Cộng đồng gắn kết về chính trị, hợp tác kinh tế và có trách nhiệm xã hội với người dân” là",
+    "key": "A",
+    "why": "kế hoạch của Cộng đồng ASEAN."
+  },
+  {
+    "id": 105,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "tương đồng chính trị.",
+      "liên kết an ninh.",
+      "tương đồng về kinh tế.",
+      "lịch sử - văn hóa."
+    ],
+    "text": "Câu 11. Năm 2007, văn bản “Tầm nhìn ASEAN 2020” xác định Cộng đồng ASEAN được xây dựng dựa trên sự nhận thức rõ ràng về yếu tố",
+    "key": "D",
+    "why": "lịch sử - văn hóa."
+  },
+  {
+    "id": 106,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "Thúc đẩy hợp tác kinh tế và phòng chống tội phạm.",
+      "Giải quyết các quyền và bình đẳng xã hội.",
+      "Đảm bảo quyền lợi phát triển con người.",
+      "Thúc đẩy hợp tác an ninh và phòng chống khủng bố."
+    ],
+    "text": "Câu 12. Cộng đồng Chính trị - An ninh ASEAN có những ưu điểm gì?",
+    "key": "D",
+    "why": "Thúc đẩy hợp tác an ninh và phòng chống khủng bố."
+  },
+  {
+    "id": 107,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "Thúc đẩy hợp tác an ninh và phòng chống khủng bố.",
+      "Góp phần quan trọng duy trì hòa bình, ổn định trong khu vực.",
+      "Thúc đẩy sự hợp tác đối phó với các thách thức ở Biển Đông.",
+      "Cơ chế pháp lí phối hợp giữa các nước thành viên chưa hiệu quả."
+    ],
+    "text": "Câu 13. Đâu là điểm hạn chế của Cộng đồng Chính trị - An ninh ASEAN?",
+    "key": "D",
+    "why": "Cơ chế pháp lí phối hợp giữa các nước thành viên chưa hiệu quả."
+  },
+  {
+    "id": 108,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "Quyết định trong việc thúc đẩy hợp tác an ninh, phòng chống khủng bố.",
+      "Quyết định trực tiếp giải quyết các tranh chấp bằng biện pháp hòa bình.",
+      "Góp phần hạn chế sự tác động của các nước lớn đối với an ninh khu vực.",
+      "Xây dựng mối quan hệ song phương với các đối tác, thị trường tự do."
+    ],
+    "text": "Câu 14. Cđồng Chính trị-An ninh ASEAN có vai trò như thế nào trong việc duy trì hòa bình, ổn định ở khu vực ĐNÁ?",
+    "key": "C",
+    "why": "Góp phần hạn chế sự tác động của các nước lớn đối với an ninh khu vực."
+  },
+  {
+    "id": 109,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "Từng bước đa dạng hóa, thúc đẩy hợp tác quốc phòng ở khu vực.",
+      "Giải quyết các tranh chấp triệt để bằng biện pháp hòa bình.",
+      "Xây dựng được thị trường tự do, ổn định và phát triển.",
+      "Tăng cường hợp tác quốc tế trong các lĩnh vực an sinh xã hội."
+    ],
+    "text": "Câu 15. Cộng đồng Chính trị - An ninh ASEAN đã đạt được những thành tựu gì?",
+    "key": "A",
+    "why": "Từng bước đa dạng hóa, thúc đẩy hợp tác quốc phòng ở khu vực."
+  },
+  {
+    "id": 110,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "Thành lập lực lượng quân sự khu vực.",
+      "Bảo đảm hòa bình, ổn định khu vực.",
+      "Tạo rào cản kinh tế.",
+      "Thúc đẩy giao lưu văn hóa."
+    ],
+    "text": "Câu 16. Mục tiêu chính của Cộng đồng Chính trị - An ninh ASEAN (APSC) là gì?",
+    "key": "B",
+    "why": "Bảo đảm hòa bình, ổn định khu vực."
+  },
+  {
+    "id": 111,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "Hệ thống chính trị và trình độ kinh tế đa dạng.",
+      "Văn hóa và ngôn ngữ đồng nhất, phong phú.",
+      "Chính sách kinh tế thống nhất.",
+      "Thiếu tài nguyên thiên nhiên."
+    ],
+    "text": "Câu 17. Đâu là thách thức của Cộng đồng ASEAN trong việc đạt được sự hội nhập sâu rộng hơn?",
+    "key": "A",
+    "why": "Hệ thống chính trị và trình độ kinh tế đa dạng."
+  },
+  {
+    "id": 112,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "gây cản trở sự hợp tác, tăng trưởng kinh tế.",
+      "dẫn đến chính sách quốc phòng không nhất quán.",
+      "cản trở các chương trình giao lưu văn hóa.",
+      "làm giảm số lượng các hiệp định thương mại."
+    ],
+    "text": "Câu 18. Việc thiếu một lực lượng quân sự thống nhất được coi là hạn chế đối với Cđồng Chính trị-An ninh ASEAN vì",
+    "key": "B",
+    "why": "dẫn đến chính sách quốc phòng không nhất quán."
+  },
+  {
+    "id": 113,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "Cộng đồng ASEAN chú trọng nguyên tắc bỏ phiếu theo đa số.",
+      "Cộng đồng ASEAN nhấn mạnh sự đồng thuận.",
+      "ASEAN có cơ cấu chính trị tập trung, nhất thể hóa.",
+      "Cộng đồng ASEAN chỉ tập trung liên minh chính trị, kinh tế."
+    ],
+    "text": "Câu 19. Điểm khác biệt cơ bản giữa Cộng đồng ASEAN so với Liên minh Châu Âu là",
+    "key": "B",
+    "why": "Cộng đồng ASEAN nhấn mạnh sự đồng thuận."
+  },
+  {
+    "id": 114,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "Đều tập trung vào hợp tác an ninh, kinh tế kiến tạo môi trường hòa bình, ổn định.",
+      "Thành lập vào năm 1967, tập trung giải quyết các tranh chấp bằng giải pháp hòa bình.",
+      "Có vai trò quyết định trong việc duy trì hòa bình, ổn định và thịnh vượng ở khu vực Đông Nam Á.",
+      "Đều là trụ cột của Cộng đồng ASEAN, nhằm mục tiêu thúc đẩy sự hợp tác, phát triển giữa các nước thành viên."
+    ],
+    "text": "Câu 20. Đâu là điểm tương đồng của Cộng đồng Chính trị - An ninh ASEAN với Cộng đồng Kinh tế ASEAN?",
+    "key": "D",
+    "why": "Đều là trụ cột của Cộng đồng ASEAN, nhằm mục tiêu thúc đẩy sự hợp tác, phát triển giữa các nước thành viên."
+  },
+  {
+    "id": 115,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "Mục tiêu nhằm thúc đẩy hợp tác giữa các nước thành viên.",
+      "Thành lập vào năm 2015, tập trung vào việc thúc đẩy tăng trưởng kinh tế.",
+      "Tập trung vào việc thúc đẩy tăng trưởng kinh tế quốc tế.",
+      "Tập trung vào việc giải quyết các tranh chấp bằng biện pháp hòa bình."
+    ],
+    "text": "Câu 21. Đâu là điểm khác biệt giữa Cộng đồng Chính trị - An ninh ASEAN so với Cộng đồng Kinh tế ASEAN?",
+    "key": "D",
+    "why": "Tập trung vào việc giải quyết các tranh chấp bằng biện pháp hòa bình."
+  },
+  {
+    "id": 116,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "Sự gia tăng các cuộc khủng bố, tội phạm xuyên quốc gia.",
+      "Sự gia tăng căng thẳng và mâu thuẫn giữa các cường quốc.",
+      "Quan hệ quốc tế sâu rộng của ASEAN/ Sự vươn lên của khu vực Đông Nam Á.",
+      "Vấn đề quản trị lưu vực sông Mê Công."
+    ],
+    "text": "Câu 22. Trong bối cảnh hiện nay, nội dung nào không phải là thách thức của Cộng đồng Chính trị - An ninh ASEAN?",
+    "key": "C",
+    "why": "Quan hệ quốc tế sâu rộng của ASEAN/ Sự vươn lên của khu vực Đông Nam Á."
+  },
+  {
+    "id": 117,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "Thúc đẩy tăng trưởng kinh tế, giảm nghèo và phát triển bền vững.",
+      "Bảo vệ môi trường và phát triển bền vững.",
+      "Nâng cao vị thế và vai trò của Việt Nam trên trường quốc tế.",
+      "Loại bỏ hoàn toàn tham nhũng và tội phạm."
+    ],
+    "text": "Câu 23. Một trong những lợi ích của việc Việt Nam tham gia vào Cộng đồng ASEAN là gì?",
+    "key": "A",
+    "why": "Hợp tác ASEAN giúp Việt Nam phát triển kinh tế, phối hợp bảo vệ môi trường và nâng cao vị thế quốc tế.",
+    "also": [
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": 118,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "Sự cạnh tranh doanh nghiệp nhà nước.",
+      "Hợp tác với các nước lớn.",
+      "Ngoại giao đa phương linh hoạt.",
+      "Phát triển công nghiệp truyền thống."
+    ],
+    "text": "Câu 24. Để nâng cao vai trò của mình trong Cộng đồng ASEAN, Việt Nam cần tập trung ưu tiên thực hiện nội dung nào?",
+    "key": "C",
+    "why": "Ngoại giao đa phương linh hoạt."
+  },
+  {
+    "id": 119,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 0,
+    "items": [
+      "Diễn đàn An ninh khu vực ASEAN (ARF).",
+      "Hội nghị Bộ trưởng Quốc phòng ASEAN (ADMM).",
+      "Cộng đồng Chính trị - An ninh ASEAN (APSC).",
+      "Cơ chế hợp tác ASEAN+1, ASEAN+3."
+    ],
+    "text": "Câu 25. Cơ chế hợp tác nào đóng vai trò quan trọng trong việc tăng cường hợp tác an ninh quốc phòng giữa các nước ASEAN?",
+    "key": "B",
+    "why": "Hội nghị Bộ trưởng Quốc phòng ASEAN (ADMM)."
+  },
+  {
+    "id": 120,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 1,
+    "items": [
+      "Đoạn tư liệu thể hiện mục tiêu của Liên hợp quốc là duy trì hoà bình và an ninh quốc phòng cho tất cả các quốc gia.",
+      "Một trong những mục tiêu của LHQ là giải quyết các vụ tranh chấp quốc tế bằng pháp luật của các quốc gia.",
+      "Trong số các mục tiêu của Liên hợp quốc, duy trì hoà bình và an ninh quốc tế là mục tiêu được đặt lên hàng đầu.",
+      "Ngày nay, LHQ vẫn tiếp tục thực hiện mục tiêu giải quyết các vụ tranh chấp, xung đột quốc tế bằng biện pháp hoà bình"
+    ],
+    "text": "Câu 1. “Duy trì hoà bình và an ninh quốc tế, và để đạt được mục đích đó, thi hành những biện pháp tập thể có hiệu quả để phòng ngừa và loại trừ các mối đe doạ hoà bình, cấm mọi hành vi xâm lược và phá hoại hoà bình khác, điều chỉnh hoặc giải quyết các vụ tranh chấp hoặc những tình thế có tính chất quốc tế có thể đưa đến sự phá hoại hoà bình, bằng biện pháp hoà bình theo đúng nguyên tắc của công lí và pháp luật quốc tế”.(Trích: Điều 1, Hiến chương Liên hợp quốc)",
+    "key": [
+      false,
+      false,
+      true,
+      true
+    ],
+    "why": [
+      "Hiến chương nói đến an ninh quốc tế.",
+      "Căn cứ là luật pháp quốc tế.",
+      "Đây là mục tiêu đầu tiên trong Hiến chương.",
+      "LHQ tiếp tục thúc đẩy giải pháp hòa bình."
+    ]
+  },
+  {
+    "id": 121,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 1,
+    "items": [
+      "Liên hợp quốc đã đưa ra văn bản quan trọng nhằm thủ tiêu hệ thống thuộc địa của chủ nghĩa thực dân trên thế giới.",
+      "Bản Tuyên ngôn của LHQ đã có tác động tiêu cực đến ptrào đấu tranh gphóng ở các nước tđịa và phụ thuộc trên TG",
+      "Lực lượng gìn giữ hoà bình của LHQ giúp tổ chức này thực thi nhiệm vụ bảo vệ nền hoà bình của các nước thuộc địa.",
+      "Đây là một trong những văn bản quan trọng thể hiện vai trò và đóng góp của Liên hợp quốc vì sự tiến bộ của nhân loại."
+    ],
+    "text": "Câu 2. [Năm 1960] “Đại hội đồng Liên hợp quốc đã thông qua bản Tuyên ngôn về thủ tiêu hoàn toàn chủ nghĩa thực dân, trao trả độc lập cho các quốc gia và dân tộc thuộc địa. Đó là một sự kiện chính trị quan trọng. Như thế, Tuyên ngôn đã khẳng định các nước thực dân đã vi phạm nguyên tắc quan trọng nhất của luật pháp quốc tế; khắng định rõ ràng cơ sở pháp lí quốc tế của cuộc đấu tranh giành độc lập của các dân tộc bị áp bức”.(Nguyễn Quốc Hùng,Liên hợp quốc và Lực lượng gìn giữ hoà bình Liên hợp quốc, NXB Chính trị Quốc gia, Hà Nội, 2008, tr.46)",
+    "key": [
+      true,
+      false,
+      false,
+      true
+    ],
+    "why": [
+      "Tuyên ngôn năm 1960 ủng hộ trao trả độc lập.",
+      "Văn kiện cổ vũ phong trào giải phóng dân tộc.",
+      "Gìn giữ hòa bình có phạm vi rộng hơn vấn đề thuộc địa.",
+      "Quyền tự quyết góp phần thúc đẩy tiến bộ xã hội."
+    ]
+  },
+  {
+    "id": 122,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 1,
+    "items": [
+      "Theo Hiến chương, Liên hợp quốc không được can thiệp vào công việc nội bộ của bất kỳ quốc gia nào.",
+      "Tuyên ngôn về thủ tiêu hoàn toàn chủ nghĩa thực dân đã góp phần mở ra thời kỳ “phi thực dân hóa”.",
+      "Việc các thuộc địa giành được độc lập hoàn toàn phụ thuộc vào Tuyên ngôn về thủ tiêu chủ nghĩa thực dân.",
+      "Nguyên tắc không can thiệp vào công việc nội bộ được tất cả các thành viên thực hiện nghiêm chỉnh."
+    ],
+    "text": "Câu 3. Tư liệu 1: “Hiến chương này hoàn toàn không cho phép Liên hợp quốc được can thiệp vào những công việc thực chất thuộc thẩm quyền nội bộ của bất kỳ quốc gia nào, và không đòi hỏi các thành viên của Liên hợp quốc phải đưa những công việc này ra để giải quyết theo quy định của Hiến chương;..”(Trích: Điều 2, Hiến chương Liên hợp quốc)<br>Tư liệu 2: “Năm 1960, Đại hội đồng Liên hợp quốc đã thông qua bản Tuyên ngôn thủ tiêu hoàn toàn chủ nghĩa thực dân, trao trả độc lập cho các quốc gia và dân tộc thuộc địa. Đó là một sự kiện chính trị quan trọng.”(NQHùng, NHQuân, LHQ Nxb. Chính trị quốc gia Sự thật, Hà Nội, 2008, trang 46)",
+    "key": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "why": [
+      "Đây là nguyên tắc tại Điều 2 khoản 7 của Hiến chương.",
+      "Tuyên ngôn năm 1960 thúc đẩy phi thực dân hóa.",
+      "Đấu tranh của nhân dân thuộc địa giữ vai trò quyết định.",
+      "Thực tế vẫn có hành vi can thiệp."
+    ]
+  },
+  {
+    "id": 123,
+    "topic": "Bài 1 · Liên hợp quốc",
+    "type": 1,
+    "items": [
+      "Ở giai đoạn đầu 1945- những năm 80, Việt Nam gia nhập Liên Hợp Quốc nhằm góp phần bảo vệ sự nghiệp hòa bình, tạo điều kiện gia nhập ASEAN.",
+      "Giai đoạn những năm 80, mọi nỗ lực họat động của Việt Nam tại Liên Hợp Quốc đều ưu tiên tập trung cho đấu tranh phá thế bao vây cấm vận.",
+      "Giai đoạn những năm 90 đến nay, Việt Nam triển khai mạnh mẽ chính sách ngoại giao đa phương độc lập tự chủ tại Liên Hợp Quốc, chủ động từng bước hội nhập với khu vực và thế giới.",
+      "Việt Nam là quốc gia sử dụng hiệu quả các nguồn giúp đỡ viện trợ, các dự án dân số và trẻ em, bình đẳng giới, xóa đói giảm nghèo, xây dựng ngôi nhà chung của Liên Hợp Quốc"
+    ],
+    "table": [
+      [
+        "Thời gian",
+        "Nội dung chính của sự kiện"
+      ],
+      [
+        "26-6-1945",
+        "LHQ(The United Nations-UN) là tổ chức quốc tế liên chính phủ (liên quốc gia) được thành lập và hoạt động trên cơ sở điều ước quốc tế (Hiến chương Liên hợp quốc)"
+      ],
+      [
+        "24-10-1945",
+        "Ngày thành lập Liên Hợp Quốc."
+      ],
+      [
+        "20-9-1977",
+        "Việt Nam là thành viên thứ 149 của Liên hợp quốc."
+      ],
+      [
+        "2008-2009",
+        "Ủy viên không thường trực Hội đồng Bảo an của Liên hợp quốc."
+      ],
+      [
+        "2016-2018",
+        "Thành viên Hội đồng kinh tế- xã hội."
+      ],
+      [
+        "2020-2021",
+        "Ủy viên không thường trực Hội đồng Bảo an của Liên hợp quốc."
+      ],
+      [
+        "11-10-2022",
+        "Thành viên của Hội đồng Nhân quyền nhiệm kỳ 2023 – 2025"
+      ]
+    ],
+    "text": "Câu 4. Dựa bảng thống kê về hoạt động của Việt Nam tại Liên hợp quốc từ 1945- 2022.{table}",
+    "key": [
+      false,
+      false,
+      true,
+      true
+    ],
+    "why": [
+      "Việt Nam gia nhập năm 1977 để mở rộng hợp tác và phục hồi sau chiến tranh.",
+      "Việt Nam còn tranh thủ hỗ trợ phát triển.",
+      "Đổi mới thúc đẩy đa phương hóa quan hệ đối ngoại.",
+      "Các chương trình hợp tác hỗ trợ nhiều lĩnh vực phát triển."
+    ]
+  },
+  {
+    "id": 124,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 1,
+    "items": [
+      "Hnghị Ianta diễn ra đầu 1945 với sự tham dự của ba cường quốc trụ cột trong phe Đồng minh gồm Liên Xô, Mỹ, Anh.",
+      "Những quyết định Hội nghị I-an-ta đưa ra nhằm giải quyết những vấn đề quan trọng và cấp bách đặt ra cho các nước Đồng minh vào giai đoạn cuối của Chiến tranh thế giới thứ hai.",
+      "Một trong những quyết định quan trọng, gây nhiều tranh cãi tại hội nghị Ianta là việc tổ chức lại thế giới sau CTTGII.",
+      "Trật tự hai cực I-an-ta được hình thành trên cơ sở một số hội nghị quốc tế lớn do các cường quốc Đồng minh tổ chức."
+    ],
+    "text": "Câu 1. “Đầu năm 1945, cục diện Chiến tranh thế giới thứ hai bước vào giai đoạn kết thúc. Nhiều vấn đề quan trọng và cấp bách đặt ra trước các cường quốc Đồng minh.<br>Trong bối cảnh đó, một hội nghị quốc tế được triệu tập tại I-an-ta (Liên Xô) từ ngày 4 đến ngày 11-2-1945 với sự tham dự của nguyên thủ 3 cường quốc là, I. Xtalin (Liên Xô), Ph. Rudơven (Mỹ) và U. Sơcsin (Anh).<br>Hội nghị đã đưa ra những quyết định quan trọng: thống nhất mục tiêu chung là tiêu diệt tận gốc chủ nghĩa phát xít Đức và chủ nghĩa quân phiệt Nhật Bản. Để nhanh chóng kết thúc CT, trong thời gian từ 2 đến 3 tháng sau khi đánh bại phát xít Đức, Liên Xô sẽ tham chiến chống Nhật ở châu Á; thành lập tổ chức LHQ nhằm duy trì hòa bình và an ninh thế giới; thỏa thuận việc đóng quân ở các nước nhằm giải giáp quân đội phát xít, phân chia phạm vi ảnh hưởng ở châu Âu, châu Á.<br>Toàn bộ những quyết định của Hội nghị I-an-ta cùng những thỏa thuận sau đó của ba cường quốc đã trở thành khuôn khổ của trật tự thế giới mới, thường được gọi là Trật tự thế giới hai cực I-an-ta.<br>(Sách giáo khoa Lịch sử 12 (Cơ Bản), NXB Giáo Dục Việt Nam, Hà Nội, 2021, tr. 5-6)",
+    "key": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "why": [
+      "Ba nước dự họp từ ngày 4 đến 11 tháng 2 năm 1945.",
+      "Chiến tranh đang bước vào giai đoạn kết thúc.",
+      "Các nước phải thỏa thuận cách tổ chức thế giới sau chiến tranh.",
+      "Các thỏa thuận tiếp theo góp phần định hình trật tự mới."
+    ]
+  },
+  {
+    "id": 125,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 1,
+    "items": [
+      "Phân chia thành quả thắng lợi giữa các cường quốc trong khối Đồng minh chống phát xít là một nội dung quan trọng khiến hội nghị I-an-ta diễn ra căng thẳng, quyết liệt.",
+      "Trật tự hai cực I-an-ta được hình thành sau CTTGII khẳng định vị thế chi phối thế giới của hai siêu cường Mỹ LXô.",
+      "Trong hội nghị I-an-ta, Liên Xô giành được nhiều quyền lợi, thông qua đó, mở rộng được hệ thống thuộc địa của mình ở châu Âu và châu Á.",
+      "Những quyết định của hội nghị I-an-ta đã đánh dấu thắng lợi mang tính bước ngoặt của Mỹ trong quá trình thực hiện tham vọng “bá chủ toàn cầu”."
+    ],
+    "text": "Câu 2. Thực chất của hội nghị I-an-ta là cuộc đấu tranh nhằm phân chia những thành quả thắng lợi giữa các lực lượng trong khối Đồng minh chống phát xít. Các quyết định ở I- an-ta có quan hệ rất lớn đến hòa bình, an ninh và trật tự thế giới về sau. Chính vì thế, hội nghị đã diễn ra trong không khí căng thẳng và quyết liệt, nhất là vấn đề thống nhất thành lập tổ chức Liên hợp quốc và thông qua Hiến chương Liên hợp quốc trong tương lai, vấn đề Liên Xô tham chiến (có điều kiện kèm theo) ở châu Á - Thái Bình Dương. Tuy nhiên, quan trọng nhất vẫn là việc giải giáp quân đội phát xít và phân chia phạm vi ảnh hưởng của các cường quốc, chủ yếu là giữa Liên Xô và Mỹ ở châu Âu và châu Á.<br>Ở trật tự mới này, Liên Xô không những bảo vệ vững chắc sự tồn tại, phát triển của nhà nước xã hội chủ nghĩa Xô viết mà còn thu hồi lại được những đất đai của đế chế Nga trước đây bị chiếm đoạt trong cuộc chiến tranh Nga-Nhật (1904 -1905), mở rộng phạm vi ảnh hưởng ở châu Âu, châu Á, qua đó thiết lập một vành đai an toàn bao quanh phía Tây, phía Đông và phía Nam đất nước. Về phía Mỹ, ở trật tự mới này, Mỹ đã lấn át, khuynh đảo được các cường quốc Tây Âu, Nhật Bản, chi phối được cục diện quốc tế mới, thực hiện từng bước tham vọng “bá chủ toàn cầu” của mình.<br>(Đào Minh Hồng – Lê Hồng Hiệp (Chủ biên), Sổ tay thuật ngữ Quan hệ quốc tế, Khoa Quan hệ quốc tế, Đại học Khoa học xã hội và nhân văn Thành phố Hồ Chí Minh, 2013)",
+    "key": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "why": [
+      "Các cường quốc có lợi ích khác nhau.",
+      "Mỹ và Liên Xô đứng đầu hai cực.",
+      "Phạm vi ảnh hưởng khác với hệ thống thuộc địa.",
+      "Thế giới hình thành hai cực đối trọng."
+    ]
+  },
+  {
+    "id": 126,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 1,
+    "items": [
+      "Tại hội nghị I-an-ta, các cường quốc Đồng minh đã thỏa thuận về việc phân chia phạm vi ảnh hưởng sau Chiến tranh thế giới thứ hai tại châu Âu và châu Á.",
+      "Theo quyết định của hội nghị I-an-ta, bán đảo Triều Tiên sẽ bị chia cắt thành 2 miền theo vĩ tuyến 38 do quân đội Liên Xô và Mĩ chiếm đóng.",
+      "Liên Xô khôi phục lại những quyền lợi của nước Nga bị mất sau chiến tranh Nga - Nhật (1904 – 1905) là do chia sẻ nghĩa vụ với các cường quốc Đồng minh ở châu Âu và châu Á.",
+      "Quyết định Đông Nam Á thuộc phạm vi ảnh hưởng truyền thống của các nước phương Tây của hội nghị I-an-ta đã cản trở tiến trình giành độc lập của nhân dân Việt Nam sau chiến tranh thế giới thứ hai."
+    ],
+    "table": [
+      [
+        "Nước",
+        "Tại châu Âu",
+        "Tại châu Á"
+      ],
+      [
+        "Liên Xô",
+        "-Quân đội Liên Xô đóng ở Đông Đức, Đông Béc-lin và các nước Đông Âu -Vùng Đông Âu thuộc phạm vi ảnh hưởng của Liên Xô",
+        "-Khôi phục lại quyền lợi nước Nga bị mất sau chiến tranh Nga - Nhật (1904 - 1905). Đây là điều kiện để Liên Xô tham gia chống Nhật ở châu Á. -Liên Xô có một số quyền lợi ở Trung Quốc - Kiểm soát phía bắc vĩ tuyến 38 ở Triều Tiên"
+      ],
+      [
+        "Mỹ",
+        "- Mỹ, Anh, Pháp chiếm đóng ở Tây Đức, Tây Béc – lin và các nước Tây Âu",
+        "-Sau khi Nhật đầu hàng, quân Đồng minh (chủ yếu là Mỹ) sẽ đóng quân. - Kiểm soát phía nam vĩ tuyến 38 ở Triều Tiên - Phần còn lại của châu Á (Đông Nam Á, Nam Á, Tây Á…) thuộc phạm vi ảnh hưởng của các nước phương Tây."
+      ]
+    ],
+    "text": "Câu 3. Cho bảng dữ kiện sau về thỏa thuận của Liên Xô, Mỹ và các nước phương Tây tại hội nghị I-an-ta trong việc phân chia phạm vi ảnh hưởng sau Chiến tranh thế giới thứ hai.{table}",
+    "key": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "why": [
+      "Bảng nêu thỏa thuận ở cả hai châu lục.",
+      "Vĩ tuyến 38 chia hai khu vực tiếp nhận đầu hàng của Nhật.",
+      "Đây là điều kiện để Liên Xô tham chiến chống Nhật.",
+      "Các nước thực dân tìm cách khôi phục quyền kiểm soát."
+    ]
+  },
+  {
+    "id": 127,
+    "topic": "Bài 2 · Trật tự hai cực I-an-ta",
+    "type": 1,
+    "items": [
+      "Cuộc chạy đua vũ trang kéo dài hơn bốn thập kỉ đã làm cho nền kinh tế của Mĩ và Liên Xô lâm vào tình trạng khủng hoảng trầm trọng, buộc hai nước phải từng bước hạn chế căng thẳng, đối đầu.",
+      "Sự vươn lên mạnh mẽ của Nhật Bản và các nước Tây Âu sau CTTGII không làm ảnh hưởng tới quan hệ Xô – Mĩ.",
+      "Yếu tố ktế và khoa học kĩ thuật là một nhân tố quan trọng dẫn đến sự xói mòn và sụp đổ của ttự thế giới hai cực Ianta.",
+      "Có nhiều nguyên nhân dẫn đến sự sụp đổ của trật tự thế giới hai cực I-an-ta, trong đó xuất phát từ cả nhận thức của Mỹ và Liên Xô lẫn tác động của tình hình thế giới vào thập kỉ 70, 80 của thế kỉ XX."
+    ],
+    "text": "Câu 4. Cuối năm 1989, tại cuộc gặp gỡ không chính thức giữa Busơ và Goocbachôp trên đảo Manta, Mĩ và Liên Xô đã tuyên bố chấm dứt cuộc “Chiến tranh lạnh” kéo dài trên 40 năm giữa hai nước này. Sở dĩ Mĩ và Liên Xô tuyên bố chấm dứt “Chiến tranh lạnh”, vì:<br>Thứ nhất, trải qua hơn 40 năm, với gánh nặng “chạy đua vũ trang” và “bao” về chi tiêu quân sự hầu khắp thế giới (thời gian này hai nước Xô – Mĩ phải gánh chịu từ 50 đến 55% chi tiêu quân sự của toàn thế giới), bản thân hai nước này bị suy giảm thế mạnh của họ về nhiều mặt so với các cường quốc khác.<br>Thứ hai, Mĩ và Liên Xô đều đứng trước những khó khăn, thách thức hết sức to lớn: hai nước Đức và Nhật Bản – hai nước phát xít chiến bại nay vươn lên mạnh mẽ, trở thành đối thủ nguy hiểm của đối với Mĩ và Liên Xô; các nước trong “Khối thị trường chung Châu Âu” (EEC) trở nên rất mạnh; cuộc “Chiến tranh kinh tế” mang tính toàn cầu mà cả thế giới đang ra sức chạy đua; cuộc cách mạng công nghệ và kĩ thuật đang diễn ra sôi nổi….. Do vậy, muốn vươn lên kịp các nước khác, cả 2 nước cần phải thoát khỏi thế đối đầu với nhau và có cục diện ổn định.<br>Thứ ba, Kinh tế Mĩ và Liên Xô đều giảm sút so với Nhật bản và Tây Âu.<br>(Nguyễn Anh Thái (Chủ biên), Lịch sử thế giới hiện đại, NXB Giáo Dục Việt Nam, Hà Nội, 2000, tr. 414 – 415)",
+    "key": [
+      false,
+      false,
+      true,
+      true
+    ],
+    "why": [
+      "Tư liệu nói đến suy giảm sức mạnh tương đối của hai nước.",
+      "Nhật Bản và Tây Âu tạo áp lực cạnh tranh.",
+      "Sức mạnh kinh tế và công nghệ tác động đến tương quan lực lượng.",
+      "Cả yếu tố bên trong và bên ngoài đều có tác động."
+    ]
+  },
+  {
+    "id": 128,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 1,
+    "items": [
+      "Sau Chiến tranh lạnh, thế giới vẫn xảy ra những xung đột “lợi ích dân tộc” ở nhiều nơi.",
+      "Nhìn chung, thế giới sau Chiến tranh lạnh là “thời kỳ hỗn loạn” với những bạo loạn bùng nổ.",
+      "“…những lợi ích dân tộc đấu tranh với nhau” đã đưa đến sự rạn nứt giữa dân tộc và quốc gia ngày càng lớn.",
+      "Sự phức tạp của vấn đề dân tộc do hậu quả thực dân phương Tây phân chia thuộc địa, khu vực ảnh hưởng dựa trên sự phân bố dân cư các chủng tộc, dân tộc."
+    ],
+    "text": "Câu 1. “Nguy cơ chiến tranh thế giới bị đẩy lùi, song hòa bình ở nhiều khu vực vẫn bị đe dọa, thậm chí có nơi xung đột diễn ra nghiêm trọng và chiều hướng ngày càng rối loạn. Có người còn tỏ ra bi quan cho rằng đây là “thời kỳ hỗn loạn”, “thế giới ngày nay bạo loạn bùng nổ, cắt không đứt, dẹp vẫn loạn”. Bởi \"xiềng xích của cuộc xung đột Đông - Tây đã mất đi, chỉ còn lại những lợi ích dân tộc đấu tranh với nhau”.<br>(Lý Thực Cốc - Mỹ thay đổi lớn chiến lược toàn cầu, NXB Chính trị Quốc gia Hà Nội, 1996, tr.25)",
+    "key": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "why": [
+      "Xung đột lợi ích vẫn diễn ra ở nhiều khu vực.",
+      "Đây là nhận định của một số người bi quan.",
+      "Tư liệu không khẳng định sự rạn nứt này.",
+      "Nhiều đường biên thuộc địa từng bỏ qua phân bố dân cư."
+    ]
+  },
+  {
+    "id": 129,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 1,
+    "items": [
+      "Chiến tranh lạnh thực sự kết thúc khi Liên Xô tan rã và trật tự hai cực sụp đổ.",
+      "Sự chấm dứt Chiến tranh lạnh mở ra xu thế toàn cầu hóa và một thời kỳ hội nhập quốc tế toàn cầu thực sự.",
+      "Hòa bình, hợp tác và phát triển là dòng chảy chính của thời đại, phổ biến của sự phát triển thế giới.",
+      "Chấm dứt sự đối đầu giữa hai hệ thống chính trị, kinh tế, xã hội đã đưa đến sự xác lập của trật tự thế giới đa cực nhiều trung tâm."
+    ],
+    "text": "Câu 2. “Sự chấm dứt Chiến tranh lạnh và sự sụp đổ của hệ thống xã hội chủ nghĩa (XHCN) thế giới đã kết thúc thời kỳ thế giới hai cực, chấm dứt sự đối đầu giữa hai hệ thống chính trị, kinh tế, xã hội, mở ra một thời kỳ hội nhập kinh tế toàn cầu thực sự với sự chuyển đổi của hầu hết các quốc gia đã từng là XHCN, các quốc gia đang phát triển sang kinh tế thị trường, mở cửa hội nhập kinh tế quốc tế, xu thế hòa bình, hợp tác phát triển đã trở thành xu thế chính của thời đại. Đây là đặc trưng cực kỳ quan trọng. (Võ Đại Lược: Những vấn đề lớn về toàn cầu hoá kinh tế, Tạp chí Những vấn đề kinh tế và chính trị thế giới, số 9(125)-2006, tr.9.)",
+    "key": [
+      false,
+      false,
+      true,
+      false
+    ],
+    "why": [
+      "Hai bên tuyên bố chấm dứt Chiến tranh lạnh năm 1989.",
+      "Toàn cầu hóa đã phát triển từ trước khi Chiến tranh lạnh kết thúc.",
+      "Hòa bình và hợp tác tạo điều kiện cho phát triển.",
+      "Trật tự đa cực đang trong quá trình hình thành."
+    ]
+  },
+  {
+    "id": 130,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 1,
+    "items": [
+      "Đoạn tư liệu đề cập đến bối cảnh hình thành và đặc điểm nổi bật của cục diện thế giới hiện nay.",
+      "Sau Chiến tranh lạnh, trật tự đa cực nhiều trung tâm dần hình thành với ưu thế tuyệt đối thuộc về Mỹ và Trung Quốc.",
+      "Tương quan llượng giữa các cường quốc là một trong những nhân tố tác động đến việc hình thành ttự TG sau CT lạnh.",
+      "Từ năm 1991, cuộc cạnh tranh chiến lược giữa các cường quốc trong thời kì Chiến tranh lạnh là chạy đua vũ trang được thay thế bằng cuộc chạy đua về sức mạnh tổng hợp."
+    ],
+    "text": "Câu 3. “Cục diện thế giới hiện nay (từ đầu thế kỷ XXI đến nay), vừa chứa đựng một số đặc điểm kế thừa từ các cục diện trước đó, vừa có biểu hiện mới của đặc điểm cũ và cả những đặc điểm mới. Rõ nhất là đặc điểm đa cực, đa trung tâm: hiển nhiên đã từng xuất hiện từ những năm cuối thế kỷ XX, nhưng từ khi Trung Quốc trở thành nền kinh tế thứ hai thế giới (năm 2010), tương quan quyền lực giữa các cực, các trung tâm đã khác hẳn, tạo cơ sở cho quyết định chấm dứt thời kỳ “giấu mình, chờ thời\" (năm 2017) của cường quốc đang trỗi dậy. Cuộc cạnh tranh chiến lược Mỹ - Trung ở khu vực châu Á - Thái Bình Dương trong những năm vừa qua có thể được xem như đặc điểm mới của cục diện thế giới hiện nay, mặc dù đã manh nha từ nhiều năm trước”. (Nguyễn Viết Thảo, Bối cảnh hình thành và đặc điểm nổi bật của cục diện thế giới hiện nay, Tạp chí lí luận chính trị Số 541 (3/2023), tr.151)",
+    "key": [
+      true,
+      false,
+      true,
+      true
+    ],
+    "why": [
+      "Tư liệu nêu sự chuyển biến và đặc điểm đa trung tâm.",
+      "Quyền lực phân bổ giữa nhiều trung tâm.",
+      "Thực lực của các nước lớn ảnh hưởng đến trật tự mới.",
+      "Cạnh tranh mở rộng sang kinh tế, công nghệ và nhiều lĩnh vực khác."
+    ]
+  },
+  {
+    "id": 131,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 1,
+    "items": [
+      "Trật tự thế giới mới được hình thành sau Chiến tranh lạnh phụ thuộc nhiều nhân tố.",
+      "Trong cuộc chạy đua về sức mạnh quốc gia tổng hợp quốc gia, yếu tố quyết định là một nền kinh tế vững chắc, một nền tài chính phồn vinh.",
+      "Cuộc cách mạng công nghiệp lần thứ hai sẽ còn tiếp tục tạo ra những “đột phá” và biển chuyển trên cục diện thế giới”.",
+      "Các trung tâm, tổ chức kinh tế, tài chính quốc tế, khu vực ngày thể hiện vai trò chi phối trong quan hệ quốc tế"
+    ],
+    "text": "Câu 4. “Trật tự thế giới mới này được hình thành như thế nào, còn tuỳ thuộc ở nhiều nhân tố: Sự phát triển về thực lực kinh tế, chính trị, quân sự của các cường quốc Mỹ, Nga, Trung Quốc, Anh, Pháp, Nhật Bản, Đức trong cuộc chạy đua về sức mạnh quốc gia tổng hợp..... Sự lớn mạnh của lực lượng cách mạng thế giới (sự thành bại của công cuộc cải cách, đổi mới ở các nước xã hội chủ nghĩa....); Sự phát triển của cách mạng khoa học – kĩ thuật sẽ còn tiếp tục tạo ra những “đột phá” và biển chuyển trên cục diện thế giới”.(Nguyễn Anh Thái (Chủ biên), Lịch sử thế giới hiện đại, NXB Giáo dục Việt Nam, Hà Nội, 2021, tr.424)",
+    "key": [
+      true,
+      true,
+      false,
+      true
+    ],
+    "why": [
+      "Tư liệu liệt kê nhiều yếu tố.",
+      "Kinh tế và tài chính là nền tảng sức mạnh quốc gia.",
+      "Cách mạng công nghiệp lần hai diễn ra từ cuối thế kỉ XIX.",
+      "Các tổ chức kinh tế và tài chính ngày càng có ảnh hưởng."
+    ]
+  },
+  {
+    "id": 132,
+    "topic": "Bài 3 · Sau Chiến tranh lạnh",
+    "type": 1,
+    "items": [
+      "Ngày nay hòa bình, hợp tác, liên kết và phát triển vẫn là xu thế lớn.",
+      "Quan hệ đối ngoại của các nước trong xu thế đa cực diễn biến khó lường.",
+      "Xu thế Toàn cầu hóa và hội nhập quốc tế gặp nhiều cản trở nên không phát triển được.",
+      "Cục diện đơn cực nhiều trung tâm ngày càng được định hình rõ nét."
+    ],
+    "text": "Câu 5. “Hòa bình, hữu nghị, hợp tác, liên kết và phát triển kinh tế vẫn là xu thế lớn nhưng cạnh tranh chiến lược giữa các nước lớn rất phức tạp, gay gắt, cục diện đa cực ngày càng rõ nét. Toàn cầu hóa và hội nhập quốc tế tiếp tục tiến triển nhưng gặp nhiều trở ngại, thách thức; chủ nghĩa dân tộc, bảo hộ có xu hướng tăng lên; sự điều chỉnh cính sách, quan hệ đối ngoại của các nước lớn trong khu vực và trên thế giới có những diễn biến khó lường.”<br>(Đảng Cộng Sản Việt Nam văn kiện đại hội XIII, trang 206-207, NXB Chính trị quốc gia)",
+    "key": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "why": [
+      "Tư liệu nêu xu thế hợp tác và phát triển.",
+      "Quan hệ giữa các nước đan xen hợp tác và cạnh tranh.",
+      "Hội nhập vẫn tiếp tục dù gặp trở ngại.",
+      "Đa trung tâm gắn với xu thế đa cực."
+    ]
+  },
+  {
+    "id": 133,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 1,
+    "items": [
+      "Để thực hiện mục tiêu mở rộng thành viên bao gồm tất cả các nước trong khu vực, ASEAN đã trải qua hành trình hơn 30 năm để đưa ASEAN 5 trở thành ASEAN 10.",
+      "Quá trình mở rộng ASEAN phù hợp với mong muốn, lợi ích của mỗi thành viên, đảm bảo hoà bình, ổn định của cả khu vực, đồng thời nâng cao vị thế của Hiệp hội trên trường quốc tế.",
+      "Việc Bru-nây tham gia ASEAN đã giúp cho tổ chức này lớn mạnh cả về quy mô, tiềm lực và tổ chức, giúp ASEAN trở thành một tổ chức khu vực vững mạnh.",
+      "Việc các nước Đông Dương gia nhập ASEAN đã chấm dứt sự nghi kỵ, chia rẽ, đối đầu, mở ra một thời kỳ phát triển mới của hòa bình, ổn định, hợp tác và phát triển trong khu vực."
+    ],
+    "table": [
+      [
+        "Thời gian",
+        "Sự kiện"
+      ],
+      [
+        "1967",
+        "ASEAN 5 gồm: Thái Lan, Ma-lai-xi-a, In-đô-nê-xi-a, Xin-ga-po, Phi-líp-pin"
+      ],
+      [
+        "1984",
+        "Bru-nây gia nhập và trở thành thành viên thứ 6 của ASEAN"
+      ],
+      [
+        "1995",
+        "Việt Nam gia nhập và trở thành thành viên thứ 7 của ASEAN"
+      ],
+      [
+        "1997",
+        "Lào và Mi-an-ma gia nhập ASEAN"
+      ],
+      [
+        "1999",
+        "Cam-pu-chia gia nhập và trở thành thành viên thứ 10 của ASEAN"
+      ]
+    ],
+    "text": "Câu 1. Khai thác thông tin và tư liệu trong bảng dưới đây về Quá trình phát triển từ ASEAN 5 đến ASEAN 10, trong mỗi ý a, b, c, d, học sinh chọn đúng hoăc sai{table}",
+    "key": [
+      true,
+      true,
+      false,
+      true
+    ],
+    "why": [
+      "Từ 1967 đến 1999 là 32 năm.",
+      "Mở rộng tăng cường liên kết khu vực.",
+      "Việc kết nạp Bru-nây mới là bước mở rộng đầu tiên.",
+      "Các nước Đông Dương gia nhập thúc đẩy hợp tác toàn khu vực."
+    ]
+  },
+  {
+    "id": 134,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 1,
+    "items": [
+      "ASEAN mở rộng cho tất cả các nước trong và ngoài khu vực Đông Nam Á.",
+      "Hội nghị Ngoại trưởng là cơ chế quyền lực hàng đầu giải quyết các vấn đề của ASEAN.",
+      "Hội nghị Ngoại trưởng diễn ra không theo định kì.",
+      "Hiệp hội hoạt động trên cơ sở đồng thuận giữa các quốc gia."
+    ],
+    "text": "Câu 2. “Thứ ba, đế thực hiện các tôn chỉ và mục đích của ASEAN, sẽ thiết lập bộ máy dưới đây: Hội nghị hàng năm của các Ngoại trưởng sẽ được tiến hành trên cơ sở luân phiên và được gọi là Hội nghị cấp Bộ trưởng ASEAN...<br>Thứ tư, Hiệp hội này mở rộng cho tất cả các quốc gia ở khu vực Đông Nam A tán thành tôn chỉ, nguyên tắc và mục đích nói trên tham gia”.(Tuyên bố Hội nghị Bộ trưởng Ngoại giao ASEAN (Tuyên bố Băng Cốc), ngày 8- 8-1967)",
+    "key": [
+      false,
+      true,
+      false,
+      true
+    ],
+    "why": [
+      "Tuyên bố giới hạn ở các nước Đông Nam Á.",
+      "Theo cơ cấu năm 1967, hội nghị này giữ vai trò hàng đầu.",
+      "Hội nghị họp hằng năm.",
+      "Đồng thuận là nguyên tắc hoạt động của ASEAN."
+    ]
+  },
+  {
+    "id": 135,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 1,
+    "items": [
+      "Tuyên bố ZOPFAN có mục tiêu biến Đông Nam Á thành khu vực không có vũ khí hạt nhân.",
+      "SEANWFZ là tên viết tắt của Hiệp ước Đông Nam Á không có vũ khí hạt nhân.",
+      "SEANWFZ được kí kết vào tháng 12-1987 tại Ma-ni-la.",
+      "Nội dung đoạn tư liệu trên phản ánh quá trình hợp tác an ninh và ngăn chặn phổ biến vũ khí hạt nhân ở ĐNÁ của ASEAN"
+    ],
+    "text": "Câu 3. “Trong thập niên 1990, các nước ASEAN đã xúc tiến việc thực hiện những mục tiêu của Tuyên bố ZOPFAN nhằm biến Đông Nam Á thành khu vực tự do, hoà bình và trung lập. Từ tháng 12-1987, Hội nghị cấp cao ASEAN-3 tại Ma-ni-la, các nước ASEAN đã khẳng định quyết tâm biến Đông Nam Á thành khu vực phi vũ khí hạt nhân. Sau đó, tại Hội nghị cấp cao ASEAN-5 ở Băng Cốc (12-1995), các nhà lãnh đạo ASEAN đã kí kết Hiệp ước Đông Nam Á không có vũ khí hạt nhân (SEANWFZ)”.(Lương Ninh (Chủ biên), Đông Nam Á: Lịch sử từ nguyên thủy đến nay, NXB Chính trị quốc gia Sự thật, Hà Nội, 2018, tr.839)",
+    "key": [
+      false,
+      true,
+      false,
+      true
+    ],
+    "why": [
+      "ZOPFAN hướng đến hòa bình, tự do và trung lập.",
+      "SEANWFZ chỉ khu vực Đông Nam Á không có vũ khí hạt nhân.",
+      "Hiệp ước được ký năm 1995 ở Băng Cốc.",
+      "Tư liệu nói về hợp tác an ninh khu vực."
+    ]
+  },
+  {
+    "id": 136,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 1,
+    "items": [
+      "Chính trị và an ninh là một trong ba trụ cột của Cộng đồng ASEAN.",
+      "Cộng đồng ASEAN được chính thức thành lập năm 2007.",
+      "Cộng đồng ASEAN được thành lập 10 năm sau khi ASEAN chính thức thông qua Hiến chương.",
+      "Một trong những mục đích của việc thành lập Cộng đồng ASEAN là hướng đến một khu vực Đông Nam Á cùng phát triển thịnh vượng."
+    ],
+    "text": "Câu 4. “Cộng đồng ASEAN sẽ được thành lập gồm ba trụ cột là hợp tác chính trị và an ninh, hợp tác kinh tế và hợp tác văn hóa – xã hội, được gắn kết chặt chẽ và cùng tăng cường cho mục đích bảo đảm hòa bình, ổn định lâu dài và cùng thịnh vượng trong khu vực”. (Trích: Tuyên bố Ba-li II, năm 2003)",
+    "key": [
+      true,
+      false,
+      false,
+      true
+    ],
+    "why": [
+      "APSC là một trong ba trụ cột.",
+      "Cộng đồng ra đời cuối năm 2015.",
+      "Từ 2007 đến 2015 là 8 năm.",
+      "Thịnh vượng chung là mục tiêu của Cộng đồng."
+    ]
+  },
+  {
+    "id": 137,
+    "topic": "Bài 4 · Sự ra đời và phát triển của ASEAN",
+    "type": 1,
+    "items": [
+      "Nội dung tư liệu đề cập sự kiện các nước Đông Nam Á thành lập khu vực hòa bình, tự do, trung lập.",
+      "Nội dung tuyên bố nhấn mạnh việc ASEAN không chấp nhận sự can thiệp của các nước ngoài khu vực.",
+      "Văn kiện trên có vai trò quyết định trong việc duy trì hòa bình, thống nhất và trung lập của Đông Nam Á.",
+      "Tuyên bố về khu vực hòa bình, tự do và trung lập vẫn có giá trị đối với tổ chức ASEAN ngày nay."
+    ],
+    "text": "Câu 5. “Quyết tâm sử dụng những cố gắng cần thiết bước đầu để bảo đảm việc công nhận và tôn trọng Đông Nam Á là một khu vực hòa bình, tự do và trung lập, không có sự can thiệp dưới bất kì hình thức và phương cách nào của các nước ngoài khu vực. Các nước Đông Nam Á cần phối hợp nỗ lực nhằm mở rộng các lĩnh vực hợp tác để góp phần tăng cường sức mạnh, tình đoàn kết, mối quan hệ gắn bó hơn nữa”.<br>(ASEAN, Tuyên bố về khu vực hòa bình, tự do và trung lập, ngày 27-11-1971)",
+    "key": [
+      true,
+      true,
+      false,
+      true
+    ],
+    "why": [
+      "Đây là nội dung Tuyên bố ZOPFAN.",
+      "Tuyên bố đề cao độc lập và tự chủ khu vực.",
+      "Hòa bình còn phụ thuộc nhiều yếu tố khác.",
+      "Các nguyên tắc này tiếp tục có ý nghĩa."
+    ]
+  },
+  {
+    "id": 138,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 1,
+    "items": [
+      "Nội dung đoạn tư liệu trên hướng ASEAN thành Cộng đồng khu vực với ba trụ cột chính.",
+      "Hội nghị cấp cao ASEAN-9 đưa ra lộ trình Tầm nhìn ASEAN trong giai đoạn mới ở thế kỉ XX.",
+      "Năm 2003, lần đầu tiên khái niệm Cộng đồng an ninh ASEAN(ASC) được Indonesia đưa ra.",
+      "Ý tưởng thành lập Cộng đồng ASEAN không vì sự phát triển và tăng cường hợp tác quốc tế."
+    ],
+    "text": "Câu 1. “Tháng 11/2003, hội nghị cấp cao ASEAN-9 ở Bali (Indonesia) đã đưa ra lộ trình thực hiện Tầm nhìn ASEAN 2020, hướng tới Cộng đồng ASEAN đoàn kết, phát triển vững mạnh dựa trên ba trụ cột chính là hợp tác an ninh, kinh tế và văn hóa - xã hội”.(Nguyễn Thành Văn, “Sự tiến triển quan điểm của ASEAN về Cộng đồng ASEAN”, Tạp chí nghiên cứu Đông Nam Á, 1/2008, tr. 34-46, tr. 35).",
+    "key": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "why": [
+      "Ba trụ cột gồm chính trị – an ninh, kinh tế và văn hóa – xã hội.",
+      "Năm 2003 thuộc thế kỉ XXI.",
+      "Indonesia đề xuất ý tưởng ASC năm 2003.",
+      "Hợp tác và phát triển là mục tiêu của Cộng đồng."
+    ]
+  },
+  {
+    "id": 139,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 1,
+    "items": [
+      "Cộng đồng an ninh ASEAN là khung hợp tác về an ninh - chính trị toàn diện nhằm nâng cao vấn đề chính trị - an ninh lên một tầm cao mới.",
+      "Cộng đồng kinh tế, không thống nhất cao của các nước thành viên trong khu vực đã đề ra mục tiêu làm thay đổi ASEAN.",
+      "Cộng đồng Văn hóa - xã hội có mục tiêu xây dựng một cộng đồng các dân tộc ASEAN hài hòa, đoàn kết, sống đùm bọc và chia sẻ.",
+      "Ba trụ cột sau khi thành lập đã không tạo thành thế ba chân vững chắc cho Cộng đồng ASEAN phát triển."
+    ],
+    "text": "Câu 2. “Cộng đồng ASEAN không phải là tổ chức siêu quốc gia, cũng không phải là tổ chức khép kín của các nước trong khu vực mà được nhìn nhận như là tổ chức mở rộng hợp tác ra bên ngoài. Cộng đồng ASEAN được hình thành dựa trên ba trụ cột: Cộng đồng an ninh (ASC), Cộng đồng kinh tế (AEC), Cộng đồng văn hóa - xã hội (ASCC)”.<br>(Nguyễn Thu Mỹ (CB) (2012), Lịch sử Đông Nam Á, tập VI, NXB Khoa học xã hội, Hà Nội, tr. 660",
+    "key": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "why": [
+      "ASC thúc đẩy hợp tác chính trị và an ninh.",
+      "AEC dựa trên thỏa thuận hội nhập kinh tế của các thành viên.",
+      "Đoàn kết và chia sẻ là mục tiêu của ASCC.",
+      "Ba trụ cột hỗ trợ và bổ sung cho nhau."
+    ]
+  },
+  {
+    "id": 140,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 1,
+    "items": [
+      "Nội dung đoạn tư liệu nói về một số vấn đề mà ASEAN và APSC phải đối mặt trong hiện tại và tương lai đến năm 2030.",
+      "Cộng đồng Chính trị - An ninh ASEAN không hề có những mâu thuẫn trong nội tại ASEAN và vấn đề Biển Đông.",
+      "Cộng đồng Chính trị - An ninh ASEAN (APSC) được thành lập không nhằm giải quyết các vấn đề xung đột tranh chấp.",
+      "APSC thành lập vì những thay đổi về chính trị và xung đột trong khu vực; và những thách thức liên quốc gia."
+    ],
+    "text": "Câu 3. “Cộng đồng Chính trị - An ninh ASEAN (APSC) được thành lập để hoạt động và hợp tác trong 9 lĩnh vực chính là: chính trị; xây dựng và chia sẻ chuẩn mực; ngăn ngừa xung đột, xây dựng lòng tin; giải quyết xung đột và tranh chấp một cách hòa bình; xây dựng hòa bình sau xung đột; an ninh phi truyền thống; vấn đề thiên tai; các vấn đề khẩn cấp; và quan hệ với bên ngoài” (Nguyễn Thị Thanh Thủy, “Cộng đồng Chính trị - An ninh ASEAN: Cơ hội và thách thức ở phía trước”, Tạp chí Khoa học xã hội và nhân văn, 1/2017, tr. 32-41, tr. 32)",
+    "key": [
+      false,
+      false,
+      false,
+      true
+    ],
+    "why": [
+      "Đoạn trích liệt kê chín lĩnh vực hợp tác của APSC.",
+      "Bất đồng và tranh chấp vẫn tồn tại.",
+      "Giải quyết tranh chấp hòa bình là một lĩnh vực hợp tác.",
+      "Hợp tác an ninh nhằm ứng phó các thách thức chung."
+    ]
+  },
+  {
+    "id": 141,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 1,
+    "items": [
+      "Nội dung tư liệu ghi nhận vai trò của ASEAN về kinh tế, chính trị và xã hội.",
+      "ASEAN là tổ chức khu vực thành công nhất thế giới.",
+      "ASEAN là tổ chức hợp tác chính trị, quân sự toàn cầu.",
+      "ASEAN đóng vai trò quan trọng đối với nền kinh tế toàn cầu."
+    ],
+    "text": "Câu 4. “Liên hợp quốc đánh giá cao sự tham dự và cam kết vững chắc của ASEAN đối với chủ nghĩa đa phương và hợp tác khu vực. ASEAN có vai trò cốt lõi trong việc thúc đẩy nhân quyền, các quyền cơ bản và sự tham dự chính trị rộng rãi như các thành tố để xây dựng các xã hội thực sự hoà bình, ổn định. Và ASEAN cũng đóng vai trò nòng cốt trong sự phát triển của một nền kinh tế toàn cầu vững mạnh”. (Trích: Phát biểu khai mạc Hội nghị cấp cao ASEAN của Tổng Thư kí Liên hợp quốc An-tôn-ni-ô Gu-tê-rết (Phnôm Pênh, 2022))",
+    "key": [
+      true,
+      false,
+      false,
+      true
+    ],
+    "why": [
+      "Tư liệu đề cao đóng góp của ASEAN.",
+      "Tư liệu không xếp hạng ASEAN đứng đầu thế giới.",
+      "ASEAN là tổ chức hợp tác khu vực.",
+      "Phát biểu nhấn mạnh đóng góp vào kinh tế toàn cầu."
+    ]
+  },
+  {
+    "id": 142,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 1,
+    "items": [
+      "Nội dung tư liệu khẳng định vai trò của Cộng đồng ASEAN được thành lập từ năm 2015.",
+      "Nội dung tư liệu ghi nhận Cộng đồng Văn hóa - Xã hội ASEAN (ASCC) là nội dung hội nhập quan trọng nhất.",
+      "Nền kinh tế Việt Nam có nhiều cơ hội hội nhập toàn diện với nền kinh tế các nước ASEAN.",
+      "Cộng đồng Kinh tế ASEAN (AEC) là tổ chức hợp tác kinh tế - chính trị toàn diện."
+    ],
+    "text": "Câu 5. “ASEAN đang trên đà hội nhập mạnh mẽ khi thành lập Cộng đồng chung năm 2015. Trong ba trụ cột của Cộng đồng, thì “cột trụ” Cộng đồng Kinh tế ASEAN (AEC) là nội dung hội nhập quan trọng nhất. AEC ra đời là một bước ngoặt đánh dấu sự hội nhập khu vực một cách toàn diện của các nền kinh tế Đông Nam Á và đặt ra nhiều cơ hội đối với đối với kinh tế các nước ASEAN, trong đó có Việt Nam”. (Hồng Phong, Tìm hiểu về ASEAN, NXB Chính trị Quốc gia Sự thật, Hà Nội, 2018, tr.150)",
+    "key": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "why": [
+      "Đoạn trích nói về hội nhập từ năm 2015.",
+      "Tư liệu nhấn mạnh trụ cột kinh tế AEC.",
+      "Việt Nam có thêm cơ hội hội nhập khu vực.",
+      "AEC tập trung vào liên kết kinh tế."
+    ]
+  },
+  {
+    "id": 143,
+    "topic": "Bài 5 · Cộng đồng ASEAN",
+    "type": 1,
+    "items": [
+      "Nội dung tư liệu khẳng định triển vọng phát triển của Cộng đồng ASEAN trong tương lai.",
+      "Tháng 11-2015, cùng với việc tuyên bố thành lập Cộng đồng ASEAN, các nhà lãnh đạo ASEAN đã thông qua văn kiện Tầm nhìn Cộng đồng ASEAN năm 2025.",
+      "Tầm nhìn Cộng đồng ASEAN năm 2025 nhằm xây dựng ASEAN thành cộng đồng mạnh về kinh tế và quân sự.",
+      "Trong những thập niên đầu của thế kỉ XXI, ASEAN sẽ trở thành một tổ chức khu vực mạnh nhất toàn cầu."
+    ],
+    "text": "Câu 6. “Nhằm định hướng cho giai đoạn phát triển tiếp theo, các nhà lãnh đạo ASEAN đã thông qua Tầm nhìn Cộng đồng ASEAN năm 2025, cam kết xây dựng cộng đồng hòa bình, ổn định và tự cường, ứng phó hiệu quả với các thách thức.<br>Chúng ta hoàn toàn có cơ sở tin tưởng rằng, hình ảnh một ASEAN hòa bình, ổn định và phát triển bền vững nhất định sẽ trở thành hiện thực trong những thập niên đầu của thế kỉ XXI”<br>(Hồng Phong, Tìm hiểu về ASEAN, NXB Chính trị Quốc gia Sự thật, Hà Nội, 2018, tr.151)",
+    "key": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "why": [
+      "Đoạn trích thể hiện niềm tin vào tương lai ASEAN.",
+      "Tầm nhìn 2025 được thông qua tháng 11 năm 2015.",
+      "ASEAN hướng đến hòa bình, ổn định và tự cường.",
+      "Tư liệu không dự báo vị trí đứng đầu thế giới."
+    ]
+  }
+];
+
+</script>
+  <script>
 const english = [
   {
     "id": 1,
@@ -4839,7 +7173,7 @@ function complete(q,a){
 }
 function correct(q,a){
   if(!complete(q,a)) return false;
-  if(q.type===0) return a===q.key;
+  if(q.type===0) return a===q.key || !!q.also?.includes(a);
   if(q.type===1) return q.key.every((k,i)=>k===a[i]);
   if(q.word){
     const value=a.trim().toLowerCase().replace(/’/g,"'").replace(/\s+/g,' ')
@@ -4901,15 +7235,17 @@ function presentation(q){
   if(!order || q.type)return q;
   const items=order.map(i=>q.items[i]);
   const key=letters[order.indexOf(letters.indexOf(q.key))];
-  return {...q,items,key};
+  const also=q.also?.map(letter=>letters[order.indexOf(letters.indexOf(letter))]);
+  return {...q,items,key,also};
 }
 function feedback(q,a){
   const right=correct(q,a);
   const binary=q.type===1;
   const count=binary ? q.key.filter((k,i)=>k===a?.[i]).length : 0;
   const title=binary ? 'Đúng '+count+'/4 ý' : right ? 'Chính xác!' : complete(q,a)?'Chưa chính xác':'Chưa trả lời';
+  const shown=presentation(q);
   const solution=binary ? q.key.map((k,i)=>'<p><b class="'+(k===a?.[i]?'positive':'negative')+'">'+'abcd'[i]+') '+(k?'Đúng':'Sai')+'</b> · '+q.why[i]+'</p>').join('') :
-    '<p><b>Đáp án '+presentation(q).key+'</b></p><p>'+q.why+'</p>';
+    '<p><b>Đáp án '+[shown.key,...(shown.also||[])].join(' hoặc ')+'</b></p><p>'+q.why+'</p>';
   const note=subject==='ktpl'?'<p class="hint">Đáp án tham khảo · Đề cương không kèm đáp án</p>'+sourceLink(q.id):'';
   return '<section class="feedback '+(right?'':'missed')+'" role="status"><h3>'+icon(right?'CircleCheck':'Lightbulb')+title+'</h3>'+solution+note+'</section>';
 }
@@ -4917,7 +7253,7 @@ function renderAnswers(q){
   const a=answer(q), fixed=locked(q);
   if(q.type===0) return presentation(q).items.map((item,i)=>{
     const val=letters[run().mix?.[q.id]?.[i]??i], chosen=a===val;
-    const cls=fixed && val===q.key ? 'good' : chosen ? (fixed?'bad':'selected') : '';
+    const cls=fixed && correct(q,val) ? 'good' : chosen ? (fixed?'bad':'selected') : '';
     const mark=cls==='good'?icon('CircleCheck'):cls==='bad'?icon('CircleX'):chosen?icon('Check'):'';
     return '<button class="option '+cls+'" data-act="select" data-value="'+val+'" aria-pressed="'+chosen+'" aria-disabled="'+fixed+'"><span class="letter">'+letters[i]+'</span><span>'+item+'</span>'+mark+'</button>';
   }).join('');
@@ -5216,7 +7552,8 @@ function savePrefs(){
 }
 const subjects=()=>[
   {id:'ktpl',name:'Kinh tế và Pháp luật 12',short:'KTPL 12'},
-  {id:'hoa',name:'Hóa học 12',short:'Hóa 12'},{id:'anh',name:'Tiếng Anh 12 · Không chọn',short:'Anh 12'},...library,...prefs.custom
+  {id:'hoa',name:'Hóa học 12',short:'Hóa 12'},{id:'anh',name:'Tiếng Anh 12 · Không chọn',short:'Anh 12'},
+  {id:'su',name:'Lịch sử 12 · Bài 1–5',short:'Sử 12'},...library,...prefs.custom
 ];
 const keyFor=id=>id==='hoa'?'hoalab-hk1-v1':'onlab-'+id+'-v1';
 let cards=[],active,back=false,writing=false,draft='',undoState=null;
@@ -5230,10 +7567,10 @@ function makeCards(){
     id:q.id,kind:0,label:'Câu '+q.id,topic:q.topic,front:q.text,
     parts:[q.word?q.key:q.key+'. '+q.why]
   }));
-  if(subject==='hoa')return questions.map(q=>({
+  if(subject==='hoa'||subject==='su')return bank.map(q=>({
     id:q.id,kind:0,label:'Câu '+q.id,topic:q.topic,front:q.text,
     parts:q.type===1?q.why.map((w,i)=>'abcd'[i]+') '+(q.key[i]?'Đúng':'Sai')+'. '+w):
-      [(q.type===0?q.items[letters.indexOf(q.key)]:q.key)+' — '+q.why]
+      subject==='su'?[q.why]:[(q.type===0?q.items[letters.indexOf(q.key)]:q.key)+' — '+q.why]
   }));
   return active.pairs.map(([front,part],i)=>({id:i+1,label:'Thẻ '+(i+1),kind:0,topic:active.name,front,parts:[part]}));
 }
@@ -5243,7 +7580,7 @@ function openSubject(id){
   subject=active.id;
   prefs.selected=subject;
   savePrefs();
-  bank=subject==='anh'?english:subject==='hoa'?questions:subject==='ktpl'?ktpl.quiz:customQuestions(active.pairs,active.shared);
+  bank=subject==='su'?history12:subject==='anh'?english:subject==='hoa'?questions:subject==='ktpl'?ktpl.quiz:customQuestions(active.pairs,active.shared);
   allIds=bank.map(x=>x.id);
   cards=makeCards();
   storeKey=keyFor(subject);
@@ -5258,7 +7595,7 @@ function openSubject(id){
       primary.deckSize=bank.length;
     }
   }
-  state.mode=bank.length?(state.mode||(['hoa','anh'].includes(subject)?'quiz':'cards')):'cards';
+  state.mode=bank.length?(state.mode||(['hoa','anh','su'].includes(subject)?'quiz':'cards')):'cards';
   state.study??={kind:0,topic:'',queue:[],records:{},saved:[],logs:[],seconds:0,filter:'all',size:10};
   state.dark=prefs.dark??state.dark;
   review=null;
@@ -5291,7 +7628,7 @@ function shell(){
   $('#saveCount').textContent=(isCards?memory().saved:state.saved).length||'';
   if(isCards){
     $('#total').textContent=cards.length+' thẻ học';
-    $('#types').textContent=subject==='ktpl'?'13 câu tự luận':subject==='hoa'?'3 dạng bài':subject==='anh'?'8 chủ đề':active.shared?'Thư viện chung':'Tự biên soạn';
+    $('#types').textContent=subject==='ktpl'?'13 câu tự luận':subject==='hoa'?'3 dạng bài':subject==='su'?'5 bài':subject==='anh'?'8 chủ đề':active.shared?'Thư viện chung':'Tự biên soạn';
   }
   updateClock();
 }
@@ -5369,7 +7706,7 @@ function newSession(changes={},random=false,ids=null){
   focusCard();
 }
 function cardText(c){
-  if(subject!=='hoa'&&subject!=='anh')return esc(c.front);
+  if(!['hoa','anh','su'].includes(subject))return esc(c.front);
   const q=byId(c.id);
   return questionHTML(q)+(q.items?'<div class="chemChoices">'+q.items.map((item,i)=>'<p>'+(q.type===1?'abcd':letters)[i]+'. '+item+'</p>').join('')+'</div>':'');
 }
@@ -5579,7 +7916,7 @@ function checkBackup(data){
   const requireOk=ok=>{if(!ok)throw Error('Bản sao không hợp lệ')};
   const uint=n=>Number.isSafeInteger(n)&&n>=0;
   requireOk(data.version===1 && Array.isArray(data.prefs.custom)&&Array.isArray(data.sessions)&&data.sessions.length);
-  const sizes=new Map([['anh',english.length],['hoa',50],['ktpl',127]]);
+  const sizes=new Map([['su',history12.length],['anh',english.length],['hoa',50],['ktpl',127]]);
   for(const obj of data.prefs.custom){
     requireOk(/^user\d+$/.test(obj.id)&&typeof obj.name==='string'&&obj.name.length<=55&&Array.isArray(obj.pairs)&&obj.pairs.length&&obj.pairs.length<=2000);
     requireOk(obj.pairs.every(p=>Array.isArray(p)&&p.length===2&&p.every(s=>typeof s==='string'&&s.length)));
@@ -5592,7 +7929,7 @@ function checkBackup(data){
   }
   requireOk(sizes.has(data.prefs.selected));
   for(const [id,s] of data.sessions){
-    const count=sizes.get(id),qcount=id==='anh'?english.length:id==='hoa'?50:id==='ktpl'?108:sharedSizes.get(id)??customQuestions(data.prefs.custom.find(x=>x.id===id).pairs).length;
+    const count=sizes.get(id),qcount=id==='su'?history12.length:id==='anh'?english.length:id==='hoa'?50:id==='ktpl'?108:sharedSizes.get(id)??customQuestions(data.prefs.custom.find(x=>x.id===id).pairs).length;
     const valid=(list,size)=>Array.isArray(list)&&new Set(list).size===list.length&&list.every(x=>uint(x)&&x>=1&&x<=size);
     requireOk(count&&valid(s.saved,qcount)&&Array.isArray(s.history));
     for(const r of [s.run,...(s.main?[s.main]:[]),...s.history]){
@@ -5813,7 +8150,7 @@ function syncNote(){
 }
 function libraryRow(d){
   const personal=d.id.startsWith('user');
-  const count=d.id==='anh'?english.length+' thẻ · 55 trắc nghiệm · 34 điền từ':d.id==='ktpl'?'127 thẻ · 108 câu chấm điểm':d.id==='hoa'?'50 thẻ · 50 câu chấm điểm':
+  const count=d.id==='su'?history12.length+' thẻ · 119 trắc nghiệm · 24 đúng/sai':d.id==='anh'?english.length+' thẻ · 55 trắc nghiệm · 34 điền từ':d.id==='ktpl'?'127 thẻ · 108 câu chấm điểm':d.id==='hoa'?'50 thẻ · 50 câu chấm điểm':
     d.pairs.length+' thẻ'+(personal?' cá nhân':customQuestions(d.pairs).length?' · Có trắc nghiệm':' · Học thẻ');
   const attr='data-value="'+d.id+'"';
   return `<div class="subjectLine">
