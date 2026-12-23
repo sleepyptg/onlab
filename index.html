@@ -497,6 +497,11 @@ dialog #formError{color:var(--red);font-size:14px}
 
 
 .reading{font-size:1rem;font-weight:400;line-height:1.6;margin-bottom:1em;border-bottom:1px solid currentColor;padding-bottom:1em;letter-spacing:normal}
+
+[data-subject=dia] .scrolltable table{display:table;min-width:420px;white-space:normal}
+[data-subject=dia] .scrolltable tbody{display:table-row-group}
+[data-subject=dia] .scrolltable tr{display:table-row}
+[data-subject=dia] .scrolltable :is(th,td){display:table-cell;padding:7px;height:auto}
 </style>
 </head>
 <body>
@@ -3681,6 +3686,724 @@ const ktpl={
   }
  ]
 };
+
+</script>
+  <script>
+const geography = [
+  {
+    "id": 1,
+    "topic": "Dân số và dân cư",
+    "type": 0,
+    "key": "D",
+    "text": "Tỉ trọng nhóm tuổi từ 65 trở lên ở nước ta có xu hướng tăng là do",
+    "items": [
+      "tuổi thọ trung bình thấp.",
+      "hệ quả của tăng dân số.",
+      "tỉ lệ gia tăng dân số giảm.",
+      "mức sống được nâng cao."
+    ],
+    "why": "mức sống được nâng cao."
+  },
+  {
+    "id": 2,
+    "topic": "Lao động và việc làm",
+    "type": 0,
+    "key": "C",
+    "text": "Khu vực nào sau đây ở nước ta có tỉ lệ lao động thất nghiệp cao nhất?",
+    "items": [
+      "Đồi trung du.",
+      "Cao nguyên.",
+      "Thành thị.",
+      "Nông thôn."
+    ],
+    "why": "Thành thị."
+  },
+  {
+    "id": 3,
+    "topic": "Đô thị hóa",
+    "type": 0,
+    "key": "D",
+    "text": "Quá trình đô thị hoá diễn ra mạnh mẽ nhất ở nước ta trong thời kỳ nào sau đây?",
+    "items": [
+      "Pháp thuộc.",
+      "1954 - 1975.",
+      "1975 - 1986.",
+      "1986 đến nay."
+    ],
+    "why": "1986 đến nay."
+  },
+  {
+    "id": 4,
+    "topic": "Dân số và dân cư",
+    "type": 0,
+    "key": "C",
+    "text": "Việc phát triển kinh tế - xã hội vùng dân tộc ít người ở nước ta cần được chú trọng hơn nữa do",
+    "items": [
+      "các dân tộc ít người có kinh nghiệm sản xuất phong phú.",
+      "Nhà nước chưa chú trọng vấn đề phát triển kinh tế ở đây.",
+      "đời sống vật chất và tinh thần của các dân tộc thiểu số còn hạn chế.",
+      "các dân tộc ít người có vai trò lớn nhất trong phát triển kinh tế - xã hội."
+    ],
+    "why": "đời sống vật chất và tinh thần của các dân tộc thiểu số còn hạn chế."
+  },
+  {
+    "id": 5,
+    "topic": "Đô thị hóa",
+    "type": 0,
+    "key": "C",
+    "text": "Quá trình đô thị hóa ở nước ta hiện nay có đặc điểm",
+    "items": [
+      "gắn chặt với đầu tư nước ngoài.",
+      "diễn ra chậm chạp.",
+      "gắn chặt với quá trình công nghiệp hóa.",
+      "tập trung nhiều ở vùng trung du."
+    ],
+    "why": "gắn chặt với quá trình công nghiệp hóa."
+  },
+  {
+    "id": 6,
+    "topic": "Lao động và việc làm",
+    "type": 0,
+    "key": "A",
+    "text": "Nguồn lao động nước ta hiện nay có đặc điểm nào sau đây ?",
+    "items": [
+      "Qui mô lớn và đang tăng.",
+      "Qui mô lớn và đang giảm.",
+      "Qui mô nhỏ và đang tăng.",
+      "Qui mô nhỏ và đang giảm."
+    ],
+    "why": "Qui mô lớn và đang tăng."
+  },
+  {
+    "id": 7,
+    "topic": "Lao động và việc làm",
+    "type": 0,
+    "key": "D",
+    "text": "Lao động trong lĩnh vực nông nghiệp, lâm nghiệp và thuỷ sản có đặc điểm nào sau đây?",
+    "items": [
+      "Chiếm tỉ trọng thấp và đang tăng.",
+      "Chiếm tỉ trọng cao và đang tăng.",
+      "Chiếm tỉ trọng thấp và đang giảm.",
+      "Chiếm tỉ trọng cao và đang giảm."
+    ],
+    "why": "Chiếm tỉ trọng cao và đang giảm."
+  },
+  {
+    "id": 8,
+    "topic": "Dân số và dân cư",
+    "type": 0,
+    "key": "A",
+    "text": "Dân số Việt Nam đứng thứ ba Đông Nam Á sau các quốc gia nào sau đây?",
+    "items": [
+      "In-đô-nê-xi-a và Phi-lip-pin.",
+      "In-đô-nê-xi-a và Ma-lai-xi-a.",
+      "In-đô-nê-xi-a và Thái Lan.",
+      "In-đô-nê-xi-a và Mi-an-ma."
+    ],
+    "why": "In-đô-nê-xi-a và Phi-lip-pin."
+  },
+  {
+    "id": 9,
+    "topic": "Đô thị hóa",
+    "type": 0,
+    "key": "B",
+    "text": "Để hạn chế ảnh hưởng tiêu cực của đô thị hóa, thì quá trình đô thị hóa cần",
+    "items": [
+      "diễn ra chậm vừa phải.",
+      "gắn liền với công nghiệp hóa.",
+      "mở rộng lối sống nông thôn.",
+      "hạn chế di dân ra thành thị."
+    ],
+    "why": "gắn liền với công nghiệp hóa."
+  },
+  {
+    "id": 10,
+    "topic": "Đô thị hóa",
+    "type": 0,
+    "key": "A",
+    "text": "Tác động tích cực của đô thị hóa đến chuyển dịch cơ cấu kinh tế ở nước ta là",
+    "items": [
+      "thúc đẩy công nghiệp và dịch vụ phát triển.",
+      "làm thay đổi sự phân bố dân cư và lao động.",
+      "tăng nhanh cả về số lượng và quy mô đô thị.",
+      "tạo nhiều việc làm và thu nhập cho nhân dân."
+    ],
+    "why": "thúc đẩy công nghiệp và dịch vụ phát triển."
+  },
+  {
+    "id": 11,
+    "topic": "Dân số và dân cư",
+    "type": 0,
+    "key": "C",
+    "text": "Gia tăng dân số tự nhiên nước ta có xu hướng giảm chủ yếu do",
+    "items": [
+      "sự thay đổi của điều kiện tự nhiên.",
+      "xóa bỏ được nhiều hủ tục lạc hậu.",
+      "thực hiện tốt chính sách dân số kế hoạch hóa gia đình.",
+      "trình độ nhận thức của người dân dần được nâng cao."
+    ],
+    "why": "thực hiện tốt chính sách dân số kế hoạch hóa gia đình."
+  },
+  {
+    "id": 12,
+    "topic": "Lao động và việc làm",
+    "type": 0,
+    "key": "B",
+    "text": "Biện pháp chủ yếu để giải quyết tình trạng thiếu việc làm ở nước ta hiện nay là",
+    "items": [
+      "tập trung thâm canh tăng vụ.",
+      "đa dạng hóa các hoạt động kinh tế.",
+      "tập trung lao động vào đô thị.",
+      "phát triển các ngành trình độ cao."
+    ],
+    "why": "đa dạng hóa các hoạt động kinh tế."
+  },
+  {
+    "id": 13,
+    "topic": "Dân số và dân cư",
+    "type": 0,
+    "key": "B",
+    "text": "Tốc độ tăng dân số nước ta đã giảm nhưng số người tăng thêm mỗi năm vẫn nhiều chủ yếu do",
+    "items": [
+      "chính sách chuyển cư và tuổi thọ ngày càng cao.",
+      "sinh vẫn nhiều hơn tử và quy mô dân số lớn.",
+      "tác động của quá trình công nghiệp hóa và đô thị hóa.",
+      "có mức sinh cao và giảm chậm, mức tử thấp và ổn định."
+    ],
+    "why": "sinh vẫn nhiều hơn tử và quy mô dân số lớn."
+  },
+  {
+    "id": 14,
+    "topic": "Lao động và việc làm",
+    "type": 0,
+    "key": "D",
+    "text": "Cơ cấu lao động theo ngành của nước ta hiện nay",
+    "items": [
+      "khu vực dịch vụ có xu hướng giảm.",
+      "chuyển biến nhanh so với các nước.",
+      "đồng đều giữa các khu vực kinh tế.",
+      "thay đổi theo hướng công nghiệp hóa."
+    ],
+    "why": "thay đổi theo hướng công nghiệp hóa."
+  },
+  {
+    "id": 15,
+    "topic": "Đô thị hóa",
+    "type": 0,
+    "key": "C",
+    "text": "Đô thị nước ta có khả năng đẩy mạnh tăng trưởng kinh tế chủ yếu do",
+    "items": [
+      "thị trường tiêu thụ rộng, mức sống cao.",
+      "cơ sở vật chất kĩ thuật, hạ tầng khá tốt.",
+      "có sức hút với đầu tư trong, ngoài nước.",
+      "quy mô dân số lớn, có lao động kĩ thuật."
+    ],
+    "why": "có sức hút với đầu tư trong, ngoài nước."
+  },
+  {
+    "id": 16,
+    "topic": "Đô thị hóa",
+    "type": 0,
+    "key": "A",
+    "text": "Để cải thiện đáng kể điều kiện sống và môi trường ở các đô thị cần phải",
+    "items": [
+      "quy hoạch hoàn chỉnh và đồng bộ đô thị.",
+      "đảm bảo quy mô dân số, lao động đô thị.",
+      "phát triển kinh tế với kết cấu hạ tầng đô thị.",
+      "chú ý việc hình thành các đô thị quy mô lớn."
+    ],
+    "why": "quy hoạch hoàn chỉnh và đồng bộ đô thị."
+  },
+  {
+    "id": 17,
+    "topic": "Dân số và dân cư",
+    "type": 0,
+    "key": "B",
+    "text": "Cơ cấu dân số nước ta đang",
+    "items": [
+      "giảm nhanh tỉ trọng nhóm từ 15 đến 64 tuổi.",
+      "giảm nhanh tỉ trọng nhóm dưới 15 tuổi.",
+      "giảm nhanh tỉ trọng nhóm 65 tuổi trở lên.",
+      "đạt đến ngưỡng của sự thay đổi tỉ trọng."
+    ],
+    "why": "giảm nhanh tỉ trọng nhóm dưới 15 tuổi."
+  },
+  {
+    "id": 18,
+    "topic": "Lao động và việc làm",
+    "type": 0,
+    "key": "D",
+    "text": "Biện pháp chủ yếu để giải quyết tình trạng thất nghiệp ở thành thị nước ta hiện nay là",
+    "items": [
+      "xây dựng các nhà máy công nghiệp quy mô lớn.",
+      "hợp tác lao động quốc tế để xuất khẩu lao động.",
+      "phân bố lại lực lượng lao động trên quy mô cả nước.",
+      "đẩy mạnh phát triển công nghiệp và dịch vụ ở đô thị."
+    ],
+    "why": "đẩy mạnh phát triển công nghiệp và dịch vụ ở đô thị."
+  },
+  {
+    "id": 19,
+    "topic": "Dân số và dân cư",
+    "type": 0,
+    "key": "D",
+    "text": "Nguyên nhân chính tạo nên sự khác biệt về mật độ dân số giữa Đồng bằng sông Hồng và Đồng bằng sông Cửu Long là",
+    "items": [
+      "Điều kiện tự nhiên.",
+      "Trình độ phát triển kinh tế.",
+      "Tính chất của nền kinh tế.",
+      "Lịch sử khai thác lãnh thổ."
+    ],
+    "why": "Lịch sử khai thác lãnh thổ."
+  },
+  {
+    "id": 20,
+    "topic": "Lao động và việc làm",
+    "type": 0,
+    "key": "A",
+    "text": "Nguyên nhân nào sau đây là chủ yếu làm cho thu nhập bình quân của lao động nước ta thuộc loại thấp so với thế giới?",
+    "items": [
+      "Năng suất lao động chưa cao.",
+      "Tỉ lệ lao động nông nghiệp còn lớn.",
+      "Hệ thống cơ sở hạ tầng lạc hậu.",
+      "Lao động thiếu tác phong công nghiệp."
+    ],
+    "why": "Năng suất lao động chưa cao."
+  },
+  {
+    "id": 21,
+    "topic": "Đô thị hóa",
+    "type": 0,
+    "key": "D",
+    "text": "Mức độ đô thị hóa ở vùng núi nước ta thấp hơn đồng bằng chủ yếu do",
+    "items": [
+      "địa hình khó khăn cho xây dựng đô thị, số dân ít.",
+      "quá trình công nghiệp hóa diễn ra muộn, số dân ít.",
+      "chất lượng cuộc sống thấp, cơ sở hạ tầng hạn chế.",
+      "trình độ phát triển kinh tế - xã hội thấp, thưa dân."
+    ],
+    "why": "trình độ phát triển kinh tế - xã hội thấp, thưa dân."
+  },
+  {
+    "id": 22,
+    "topic": "Đô thị hóa",
+    "type": 0,
+    "key": "A",
+    "text": "Đô thị nước ta là nơi tiêu thụ mạnh các sản phẩm hàng hóa chủ yếu do",
+    "items": [
+      "dân cư tập trung đông, chất lượng sống cao.",
+      "cơ sở hạ tầng khá tốt, giao thương thuận lợi.",
+      "mật độ dân số cao, thu hút nhiều vốn đầu tư.",
+      "dịch vụ đa dạng, việc kinh doanh phát triển."
+    ],
+    "why": "dân cư tập trung đông, chất lượng sống cao."
+  },
+  {
+    "id": 23,
+    "topic": "Lao động và việc làm",
+    "type": 0,
+    "key": "D",
+    "text": "Sự thay đổi cơ cấu lao động trong các ngành kinh tế nước ta hiện nay chủ yếu do tác động của",
+    "items": [
+      "việc thực hiện chính sách dân số và kế hoạch hóa gia đình.",
+      "cơ giới hóa nên sản xuất nông nghiệp cần ít lao động hơn.",
+      "phân bố dân cư, lao động giữa các vùng ngày càng hợp lí.",
+      "chuyển dịch cơ cấu kinh tế theo hướng công nghiệp hóa."
+    ],
+    "why": "chuyển dịch cơ cấu kinh tế theo hướng công nghiệp hóa."
+  },
+  {
+    "id": 24,
+    "topic": "Dân số và dân cư",
+    "type": 0,
+    "key": "C",
+    "text": "Dù có lịch sử khai thác còn trẻ nhưng Đông Nam Bộ có mật độ dân số cao thứ 2 nước ta, nguyên nhân chính là",
+    "items": [
+      "không có thiên tai.",
+      "giàu tài nguyên thiên nhiên.",
+      "kinh tế phát triển mạnh.",
+      "giáo dục, y tế phát triển mạnh."
+    ],
+    "why": "kinh tế phát triển mạnh."
+  },
+  {
+    "id": 25,
+    "topic": "Dân số và dân cư",
+    "type": 0,
+    "key": "A",
+    "text": "Tỉ số giới tính nước ta hiện nay khá cân bằng, điều này có tác động quan trọng nhất đến",
+    "items": [
+      "sự ổn định xã hội.",
+      "phát triển quân đội.",
+      "sự ổn định kinh tế.",
+      "phát triển văn hóa."
+    ],
+    "why": "sự ổn định xã hội."
+  },
+  {
+    "id": 26,
+    "topic": "Lao động và việc làm",
+    "type": 0,
+    "key": "C",
+    "text": "Tỉ trọng lao động trong khu vực có vốn đầu tư nước ngoài tăng nhanh chủ yếu do",
+    "items": [
+      "tình hình phát triển kinh tế trong nước.",
+      "quá trình đô thị hóa, công nghiệp hóa.",
+      "xu hướng mở cửa, hội nhập quốc tế.",
+      "phát triển các ngành nghề truyền thống."
+    ],
+    "why": "xu hướng mở cửa, hội nhập quốc tế."
+  },
+  {
+    "id": 27,
+    "topic": "Đô thị hóa",
+    "type": 0,
+    "key": "B",
+    "text": "Các đô thị ở nước ta hiện nay có đặc điểm",
+    "items": [
+      "là những trung tâm du lịch nổi tiếng.",
+      "không gian mở rộng theo chiều cao, chiều sâu.",
+      "di dời về vùng nông thôn để môi trường trong lành hơn.",
+      "phân bố thành những vùng đô thị."
+    ],
+    "why": "không gian mở rộng theo chiều cao, chiều sâu."
+  },
+  {
+    "id": 28,
+    "topic": "Lao động và việc làm",
+    "type": 0,
+    "key": "B",
+    "text": "Việc mở rộng, đa dạng hóa các loại hình đào tạo, các ngành nghề nhằm mục đích",
+    "items": [
+      "thu hút đầu tư, đẩy mạnh hợp tác quốc tế về xuất khẩu lao động.",
+      "để người lao động tự tạo hoặc tìm kiếm việc làm thuận lợi hơn.",
+      "đây mạnh chuyển dịch cơ cấu dân số nông thôn và thành thị.",
+      "thực hiện kế hoạch hóa gia đình, kiềm chế tốc độ tăng dân số."
+    ],
+    "why": "để người lao động tự tạo hoặc tìm kiếm việc làm thuận lợi hơn."
+  },
+  {
+    "id": 29,
+    "topic": "Dân số và dân cư",
+    "type": 0,
+    "key": "A",
+    "text": "Giải pháp phân bố hợp lí dân cư và lao động trên phạm vi cả nước chủ yếu nhằm",
+    "items": [
+      "Khai thác tốt tài nguyên, sử dụng lao động hợp lí.",
+      "Thay đổi cơ cấu tuổi, khai thác hợp lí tài nguyên.",
+      "Giảm bớt số lao động, nâng cao chất lượng sống.",
+      "Giải quyết vấn đề việc làm, giảm gia tăng dân số."
+    ],
+    "why": "Khai thác tốt tài nguyên, sử dụng lao động hợp lí."
+  },
+  {
+    "id": 30,
+    "topic": "Đô thị hóa",
+    "type": 0,
+    "key": "D",
+    "text": "Phát biểu nào sau đây thể hiện tác động quan trọng nhất của quá trình đô thị hóa tới sự phát triển kinh tế - xã hội nước ta?",
+    "items": [
+      "Tăng thu nhập cho người lao động.",
+      "Tạo thêm nhiều việc làm cho lao động.",
+      "Phổ biến rộng rãi lối sống thành thị.",
+      "Thúc đẩy sự chuyển dịch cơ cấu kinh tế."
+    ],
+    "why": "Thúc đẩy sự chuyển dịch cơ cấu kinh tế."
+  },
+  {
+    "id": 31,
+    "topic": "Bảng số liệu và tính toán",
+    "type": 0,
+    "key": "C",
+    "text": "Số trường và số học sinh phổ thông tại thời điểm 30/9/2021 ở một số vùng nước ta {table} Theo bảng số liệu, để thể hiện quy mô số trường và số học sinh phổ thông tại thời điểm 30/9/2021 ở một số vùng của nước ta, dạng biểu đồ nào sau đây là thích hợp nhất?",
+    "items": [
+      "Kết hợp.",
+      "Miền.",
+      "Cột.",
+      "Đường."
+    ],
+    "why": "Biểu đồ cột giúp so sánh quy mô giữa các vùng. Hai chỉ tiêu dùng hai đơn vị khác nhau.",
+    "table": [
+      [
+        "Vùng",
+        "Đồng bằng sông Hồng",
+        "Đông Nam Bộ",
+        "Đồng bằng sông Cửu Long"
+      ],
+      [
+        "Số trường (Trường)",
+        "5586",
+        "2688",
+        "4506"
+      ],
+      [
+        "Số học sinh (Người)",
+        "4375879",
+        "2958350",
+        "2943862"
+      ]
+    ]
+  },
+  {
+    "id": 32,
+    "topic": "Bảng số liệu và tính toán",
+    "type": 0,
+    "key": "A",
+    "text": "Biết diện tích tự nhiên của Khánh Hòa là 8555,86 km², số dân năm 2025 là 2243,6 nghìn người. Vậy mật độ dân số Khánh Hòa năm 2025 là bao nhiêu người/km²? (làm tròn kết quả đến hàng đơn vị)",
+    "items": [
+      "262.",
+      "263.",
+      "264.",
+      "265."
+    ],
+    "why": "Mật độ = dân số ÷ diện tích = 2 243 600 ÷ 8 555,86 ≈ 262 người/km²."
+  },
+  {
+    "id": 33,
+    "topic": "Bảng số liệu và tính toán",
+    "type": 0,
+    "key": "B",
+    "text": "Số dân Nam và số dân Nữ của nước ta. Giai đoạn 2017 – 2021 (Đơn vị: Nghìn người) {table} Tỉ số giới tính năm 2021 nước ta là",
+    "items": [
+      "99,3.",
+      "99,4.",
+      "98,3.",
+      "98,4."
+    ],
+    "why": "Tỉ số giới tính = 49 097,09 ÷ 49 409,11 × 100 ≈ 99,4 nam trên 100 nữ.",
+    "table": [
+      [
+        "Năm",
+        "2017",
+        "2019",
+        "2020",
+        "2021"
+      ],
+      [
+        "Nam",
+        "46848",
+        "48017,7",
+        "48625,99",
+        "49097,09"
+      ],
+      [
+        "Nữ",
+        "47438",
+        "48466,3",
+        "48956,71",
+        "49409,11"
+      ]
+    ]
+  },
+  {
+    "id": 34,
+    "topic": "Bảng số liệu và tính toán",
+    "type": 0,
+    "key": "C",
+    "text": "Số dân thành thị và nông thôn nước ta, giai đoạn 2015 - 2021 (Đơn vị: triệu người) {table} Tỉ lệ dân nông thôn nước ta năm 2017 là (làm tròn kết quả đến một số thập phân)",
+    "items": [
+      "66,0.",
+      "66,1.",
+      "66,2.",
+      "66,3."
+    ],
+    "why": "Tỉ lệ dân nông thôn = 62,4 ÷ (31,9 + 62,4) × 100 ≈ 66,2%.",
+    "table": [
+      [
+        "Năm",
+        "2015",
+        "2017",
+        "2019",
+        "2020",
+        "2021"
+      ],
+      [
+        "Thành thị",
+        "30,9",
+        "31,9",
+        "33,8",
+        "35,9",
+        "36,6"
+      ],
+      [
+        "Nông thôn",
+        "61,3",
+        "62,4",
+        "62,7",
+        "61,7",
+        "61,9"
+      ]
+    ]
+  },
+  {
+    "id": 35,
+    "topic": "Bảng số liệu và tính toán",
+    "type": 0,
+    "key": "D",
+    "text": "Số dân thành thị và nông thôn nước ta, giai đoạn 2015 - 2021 (Đơn vị: triệu người) {table} Theo bảng số liệu, để thể hiện sự thay đổi cơ cấu dân số phân theo thành thị và nông thôn của nước ta giai đoạn 2015 - 2021, các dạng biểu đồ nào sau đây là thích hợp?",
+    "items": [
+      "Tròn, kết hợp, miền.",
+      "Đường, kết hợp, cột.",
+      "Cột, miền, kết hợp.",
+      "Miền, cột, tròn."
+    ],
+    "why": "Biểu đồ miền, cột chồng 100% và tròn đều thể hiện được cơ cấu. Biểu đồ miền phù hợp để theo dõi thay đổi qua nhiều năm.",
+    "table": [
+      [
+        "Năm",
+        "2015",
+        "2017",
+        "2019",
+        "2020",
+        "2021"
+      ],
+      [
+        "Thành thị",
+        "30,9",
+        "31,9",
+        "33,8",
+        "35,9",
+        "36,6"
+      ],
+      [
+        "Nông thôn",
+        "61,3",
+        "62,4",
+        "62,7",
+        "61,7",
+        "61,9"
+      ]
+    ]
+  },
+  {
+    "id": 36,
+    "topic": "Bảng số liệu và tính toán",
+    "type": 0,
+    "key": "A",
+    "text": "Năm 2021, dân số thành thị của nước ta là 36,6 triệu người chiếm tỉ lệ 37,2% tổng số dân của nước ta. Vậy năm 2021 dân số nước ta là bao nhiêu triệu người? (làm tròn kết quả đến một chữ số thập phân)",
+    "items": [
+      "98,4.",
+      "101,6.",
+      "98,3.",
+      "101,7."
+    ],
+    "why": "Tổng dân số = 36,6 ÷ 0,372 ≈ 98,4 triệu người."
+  },
+  {
+    "id": 37,
+    "topic": "Bảng số liệu và tính toán",
+    "type": 0,
+    "key": "D",
+    "text": "Tỉ lệ sinh và tỉ lệ tử của nước ta, giai đoạn 2010 – 2022 (Đơn vị : ‰) {table} Tỉ lệ gia tăng dân số tự nhiên của nước ta năm 2022 là bao nhiêu ‰? (làm tròn kết quả đến 1 số thập phân)",
+    "items": [
+      "9,2.",
+      "9,6.",
+      "9,3.",
+      "9,1."
+    ],
+    "why": "Gia tăng tự nhiên = tỉ suất sinh − tỉ suất tử = 15,2‰ − 6,1‰ = 9,1‰.",
+    "table": [
+      [
+        "Năm",
+        "2010",
+        "2015",
+        "2019",
+        "2020",
+        "2021",
+        "2022"
+      ],
+      [
+        "Tỉ lệ sinh",
+        "17,1",
+        "16,2",
+        "16,3",
+        "16,3",
+        "15,7",
+        "15,2"
+      ],
+      [
+        "Tỉ lệ tử",
+        "6,8",
+        "6,8",
+        "6,3",
+        "6,06",
+        "6,4",
+        "6,1"
+      ]
+    ]
+  },
+  {
+    "id": 38,
+    "topic": "Bảng số liệu và tính toán",
+    "type": 0,
+    "key": "A",
+    "text": "Năm 2023, mật độ dân số nước ta là 302,8 người/km². Dân số nước ta năm 2023 là bao nhiêu triệu người? (làm tròn kết quả đến một chữ số thập phân). Biết diện tích nước ta là 331212 km².",
+    "items": [
+      "100,3.",
+      "100,4.",
+      "100,2.",
+      "100,1."
+    ],
+    "why": "Dân số = mật độ × diện tích = 302,8 × 331 212 ≈ 100,3 triệu người."
+  },
+  {
+    "id": 39,
+    "topic": "Bảng số liệu và tính toán",
+    "type": 0,
+    "key": "C",
+    "text": "Tỉ lệ sinh và tỉ lệ tử của nước ta, giai đoạn 2010 – 2022 (Đơn vị : ‰) {table} Tỉ lệ gia tăng dân số tự nhiên của nước ta năm 2010 là bao nhiêu% (làm tròn kết quả đến 2 số thập phân)",
+    "items": [
+      "10,3.",
+      "9,4.",
+      "1,03.",
+      "0,94."
+    ],
+    "why": "17,1‰ − 6,8‰ = 10,3‰. Chia cho 10 để đổi sang phần trăm, được 1,03%.",
+    "table": [
+      [
+        "Năm",
+        "2010",
+        "2015",
+        "2019",
+        "2020",
+        "2021",
+        "2022"
+      ],
+      [
+        "Tỉ lệ sinh",
+        "17,1",
+        "16,2",
+        "16,3",
+        "16,3",
+        "15,7",
+        "15,2"
+      ],
+      [
+        "Tỉ lệ tử",
+        "6,8",
+        "6,8",
+        "6,3",
+        "6,06",
+        "6,4",
+        "6,1"
+      ]
+    ]
+  },
+  {
+    "id": 40,
+    "topic": "Bảng số liệu và tính toán",
+    "type": 0,
+    "key": "B",
+    "text": "Năm 2020, dân tộc Việt (Kinh) của nước ta có 82,9 triệu người, các dân tộc khác là 13,18 triệu người. Như vậy người Kinh chiếm tỉ trọng là bao nhiêu % trong tổng số dân? (làm tròn kết quả đến một chữ số thập phân)",
+    "items": [
+      "86,2.",
+      "86,3.",
+      "13,8.",
+      "13,7."
+    ],
+    "why": "Tỉ trọng dân tộc Kinh = 82,9 ÷ (82,9 + 13,18) × 100 ≈ 86,3%."
+  }
+];
 
 </script>
   <script>
@@ -7553,7 +8276,8 @@ function savePrefs(){
 const subjects=()=>[
   {id:'ktpl',name:'Kinh tế và Pháp luật 12',short:'KTPL 12'},
   {id:'hoa',name:'Hóa học 12',short:'Hóa 12'},{id:'anh',name:'Tiếng Anh 12 · Không chọn',short:'Anh 12'},
-  {id:'su',name:'Lịch sử 12 · Bài 1–5',short:'Sử 12'},...library,...prefs.custom
+  {id:'su',name:'Lịch sử 12 · Bài 1–5',short:'Sử 12'},
+  {id:'dia',name:'Địa lí 12 · Cuối kì I',short:'Địa 12'},...library,...prefs.custom
 ];
 const keyFor=id=>id==='hoa'?'hoalab-hk1-v1':'onlab-'+id+'-v1';
 let cards=[],active,back=false,writing=false,draft='',undoState=null;
@@ -7563,7 +8287,7 @@ const frontCard=()=>cardAt(memory().queue[0]);
 const kinds=['Kiến thức','Tự luận','Tình huống'];
 function makeCards(){
   if(subject==='ktpl')return ktpl.cards;
-  if(subject==='anh')return english.map(q=>({
+  if(subject==='anh'||subject==='dia')return bank.map(q=>({
     id:q.id,kind:0,label:'Câu '+q.id,topic:q.topic,front:q.text,
     parts:[q.word?q.key:q.key+'. '+q.why]
   }));
@@ -7580,7 +8304,7 @@ function openSubject(id){
   subject=active.id;
   prefs.selected=subject;
   savePrefs();
-  bank=subject==='su'?history12:subject==='anh'?english:subject==='hoa'?questions:subject==='ktpl'?ktpl.quiz:customQuestions(active.pairs,active.shared);
+  bank=subject==='dia'?geography:subject==='su'?history12:subject==='anh'?english:subject==='hoa'?questions:subject==='ktpl'?ktpl.quiz:customQuestions(active.pairs,active.shared);
   allIds=bank.map(x=>x.id);
   cards=makeCards();
   storeKey=keyFor(subject);
@@ -7595,7 +8319,7 @@ function openSubject(id){
       primary.deckSize=bank.length;
     }
   }
-  state.mode=bank.length?(state.mode||(['hoa','anh','su'].includes(subject)?'quiz':'cards')):'cards';
+  state.mode=bank.length?(state.mode||(['hoa','anh','su','dia'].includes(subject)?'quiz':'cards')):'cards';
   state.study??={kind:0,topic:'',queue:[],records:{},saved:[],logs:[],seconds:0,filter:'all',size:10};
   state.dark=prefs.dark??state.dark;
   review=null;
@@ -7628,7 +8352,7 @@ function shell(){
   $('#saveCount').textContent=(isCards?memory().saved:state.saved).length||'';
   if(isCards){
     $('#total').textContent=cards.length+' thẻ học';
-    $('#types').textContent=subject==='ktpl'?'13 câu tự luận':subject==='hoa'?'3 dạng bài':subject==='su'?'5 bài':subject==='anh'?'8 chủ đề':active.shared?'Thư viện chung':'Tự biên soạn';
+    $('#types').textContent=subject==='ktpl'?'13 câu tự luận':subject==='hoa'?'3 dạng bài':subject==='dia'?'4 chủ đề':subject==='su'?'5 bài':subject==='anh'?'8 chủ đề':active.shared?'Thư viện chung':'Tự biên soạn';
   }
   updateClock();
 }
@@ -7706,7 +8430,7 @@ function newSession(changes={},random=false,ids=null){
   focusCard();
 }
 function cardText(c){
-  if(!['hoa','anh','su'].includes(subject))return esc(c.front);
+  if(!['hoa','anh','su','dia'].includes(subject))return esc(c.front);
   const q=byId(c.id);
   return questionHTML(q)+(q.items?'<div class="chemChoices">'+q.items.map((item,i)=>'<p>'+(q.type===1?'abcd':letters)[i]+'. '+item+'</p>').join('')+'</div>':'');
 }
@@ -7916,7 +8640,7 @@ function checkBackup(data){
   const requireOk=ok=>{if(!ok)throw Error('Bản sao không hợp lệ')};
   const uint=n=>Number.isSafeInteger(n)&&n>=0;
   requireOk(data.version===1 && Array.isArray(data.prefs.custom)&&Array.isArray(data.sessions)&&data.sessions.length);
-  const sizes=new Map([['su',history12.length],['anh',english.length],['hoa',50],['ktpl',127]]);
+  const sizes=new Map([['dia',geography.length],['su',history12.length],['anh',english.length],['hoa',50],['ktpl',127]]);
   for(const obj of data.prefs.custom){
     requireOk(/^user\d+$/.test(obj.id)&&typeof obj.name==='string'&&obj.name.length<=55&&Array.isArray(obj.pairs)&&obj.pairs.length&&obj.pairs.length<=2000);
     requireOk(obj.pairs.every(p=>Array.isArray(p)&&p.length===2&&p.every(s=>typeof s==='string'&&s.length)));
@@ -7929,7 +8653,7 @@ function checkBackup(data){
   }
   requireOk(sizes.has(data.prefs.selected));
   for(const [id,s] of data.sessions){
-    const count=sizes.get(id),qcount=id==='su'?history12.length:id==='anh'?english.length:id==='hoa'?50:id==='ktpl'?108:sharedSizes.get(id)??customQuestions(data.prefs.custom.find(x=>x.id===id).pairs).length;
+    const count=sizes.get(id),qcount=id==='dia'?geography.length:id==='su'?history12.length:id==='anh'?english.length:id==='hoa'?50:id==='ktpl'?108:sharedSizes.get(id)??customQuestions(data.prefs.custom.find(x=>x.id===id).pairs).length;
     const valid=(list,size)=>Array.isArray(list)&&new Set(list).size===list.length&&list.every(x=>uint(x)&&x>=1&&x<=size);
     requireOk(count&&valid(s.saved,qcount)&&Array.isArray(s.history));
     for(const r of [s.run,...(s.main?[s.main]:[]),...s.history]){
@@ -8150,7 +8874,7 @@ function syncNote(){
 }
 function libraryRow(d){
   const personal=d.id.startsWith('user');
-  const count=d.id==='su'?history12.length+' thẻ · 119 trắc nghiệm · 24 đúng/sai':d.id==='anh'?english.length+' thẻ · 55 trắc nghiệm · 34 điền từ':d.id==='ktpl'?'127 thẻ · 108 câu chấm điểm':d.id==='hoa'?'50 thẻ · 50 câu chấm điểm':
+  const count=d.id==='dia'?geography.length+' thẻ · 40 trắc nghiệm':d.id==='su'?history12.length+' thẻ · 119 trắc nghiệm · 24 đúng/sai':d.id==='anh'?english.length+' thẻ · 55 trắc nghiệm · 34 điền từ':d.id==='ktpl'?'127 thẻ · 108 câu chấm điểm':d.id==='hoa'?'50 thẻ · 50 câu chấm điểm':
     d.pairs.length+' thẻ'+(personal?' cá nhân':customQuestions(d.pairs).length?' · Có trắc nghiệm':' · Học thẻ');
   const attr='data-value="'+d.id+'"';
   return `<div class="subjectLine">
